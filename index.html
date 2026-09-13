@@ -915,15 +915,19 @@
        ========================================= */
     .opt {
       position: fixed;
-      left: 80px;
+      left: max(12px, env(safe-area-inset-left, 0px));
       right: auto;
       top: calc(20px + env(safe-area-inset-top, 0px));
       z-index: 9999;
       display: flex;
-      flex-direction: row;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 12px;
-      pointer-events: none;
+      width: clamp(112px, 13vw, 176px);
+      max-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px));
+      overflow-y: auto;
+      padding: 0 8px 8px 0;
+      pointer-events: auto;
     }
 
     .opt-toggle {
@@ -941,6 +945,7 @@
       overflow: hidden;
       position: relative;
       z-index: 3;
+      flex-shrink: 0;
     }
 
     .opt-toggle img {
@@ -955,41 +960,32 @@
       box-shadow: calc(var(--menu-shadow-x) * 0.6) calc(var(--menu-shadow-y) * 0.6) 0 0 var(--menu-ink);
     }
 
-    .opt-toggle.spin {
-      animation: spin .45s ease both;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(-360deg);
-      }
-    }
-
     .opt-item {
       position: relative;
-      transform: scale(.92) translateX(-15px);
+      transform: none;
       transform-origin: left center;
 
-      min-width: min(calc(150px * var(--menu-scale)), 72vw);
-      max-width: 72vw;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      flex-shrink: 0;
 
-      padding: var(--menu-pad-y) var(--menu-pad-x);
+      padding: 10px 8px;
 
       color: var(--menu-ink);
       background: var(--menu-bg);
       text-decoration: none;
       font-weight: 900;
 
-      font-size: clamp(calc(12px * var(--menu-scale)),
-          calc(3.4vw * var(--menu-scale)),
-          calc(14px * var(--menu-scale)));
+      font-size: clamp(13px, 1.3vw, 18px);
 
       border: var(--menu-stroke) solid var(--menu-ink);
       border-radius: var(--menu-radius);
       box-shadow: var(--menu-shadow-x) var(--menu-shadow-y) 0 0 var(--menu-ink);
 
-      opacity: 0;
-      pointer-events: none;
+      opacity: 1;
+      pointer-events: auto;
 
       transition:
         opacity .22s ease,
@@ -1013,10 +1009,9 @@
       transform: scale(.98);
     }
 
-    .opt.open .opt-item {
-      opacity: 1;
-      pointer-events: auto;
-      transform: scale(1) translateX(0);
+    .opt a:focus-visible {
+      outline: 3px solid var(--sea-accent);
+      outline-offset: -5px;
     }
 
     /* Back to top button */
@@ -5396,18 +5391,18 @@
     </div>
   </div>
 
-  <div aria-label="Quick menu" class="opt" id="opt">
-    <button aria-label="Options" class="opt-toggle" id="optBtn" type="button">
+  <nav aria-label="Quick menu" class="opt" id="opt">
+    <a aria-label="Back to top" class="opt-toggle" href="#layout-1" data-target="#layout-1">
       <img alt="Menu" draggable="false"
         src="https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/146141ca87df3a663bf7006af05083f308d47c8d/My%20p%E1%BB%8Dt%20fo%20li%20%E1%BB%93.png" />
-    </button>
+    </a>
     <a class="opt-item" style="--id: 1;" data-target="#layout-2" href="#layout-2">About Me!</a>
     <a class="opt-item" style="--id: 2;" data-target="#layout-3" href="#layout-3">My Project</a>
     <a class="opt-item" style="--id: 3;" data-target="#layout-4" href="#layout-4">My Work</a>
     <a class="opt-item" style="--id: 4;" data-target="#layout-5" href="#layout-5">My Skill</a>
     <a class="opt-item" style="--id: 5;" data-target="#layout-6" href="#layout-6">My Cer</a>
     <a class="opt-item" style="--id: 6;" data-target="#layout-7" href="#layout-7">Contact Me!</a>
-  </div>
+  </nav>
   <a aria-label="Back to top" class="btn-top" href="#layout-1" id="backTop">↑</a>
             <button aria-label="Bật hoặc tắt chế độ trời đêm" aria-pressed="false" id="theme-btn">
               <svg id="icon-water" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -6407,30 +6402,19 @@
 
     (function () {
       const opt = document.getElementById('opt');
-      const optBtn = document.getElementById('optBtn');
-      if (!opt || !optBtn) return;
+      if (!opt) return;
 
-      optBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        opt.classList.toggle('open');
-
-        optBtn.classList.remove('spin');
-        void optBtn.offsetWidth;
-        optBtn.classList.add('spin');
-      });
-
-      opt.querySelectorAll('.opt-item').forEach(a => {
+      opt.querySelectorAll('a[data-target]').forEach(a => {
         a.addEventListener('click', (e) => {
           e.preventDefault();
           const targetSel = a.getAttribute('data-target') || a.getAttribute('href');
           const target = targetSel ? document.querySelector(targetSel) : null;
-          if (target) { history.replaceState(null, '', targetSel); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-          opt.classList.remove('open');
+          if (target) {
+            history.replaceState(null, '', targetSel);
+            const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+            target.scrollIntoView({ behavior, block: 'start' });
+          }
         });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!opt.contains(e.target)) opt.classList.remove('open');
       });
     })();
 
