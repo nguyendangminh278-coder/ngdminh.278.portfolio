@@ -1,0 +1,27 @@
+# Kiểm thử Dang Minh Diaries
+
+Chạy từ thư mục portfolio. Bộ kiểm thử mở chính tệp `index.html` với mạng tắt và dùng Chrome đã cài trên máy.
+
+```powershell
+npm install --prefix tests
+npm test --prefix tests
+```
+
+Nếu dùng Edge, đặt `$env:PLAYTEST_BROWSER = 'msedge'` trước khi chạy.
+
+## Các ca tự động
+
+1. Mở START và kiểm tra bản đồ chiếm đủ chiều rộng lẫn chiều cao ở cửa sổ 1440 × 900 và điện thoại 390 × 844.
+2. Bấm đốm sáng About Me ngay khi đang ở xa. Mở được cả My Story và My Workflow với ảnh tải từ đĩa.
+3. Bấm lần lượt cả sáu địa điểm. Mèo chạy trước và chờ ở cửa. Phép thử theo dõi vùng di chuyển của cả mèo lẫn nhân vật trong từng khung hình. Bấm đốm sáng ở cửa để vào đủ sáu phòng.
+4. Nhấn phím mũi tên giữa lúc tự đi để giành lại điều khiển. Từ điểm xuất phát, tự đi qua My Work rồi dùng phím mũi tên và E vào được My Cer lẫn Contact.
+5. Tải lại và kiểm tra nhật ký giữ hai quyển sách đã mở. Lặp luồng tự đi và vào About Me bằng thao tác chạm.
+
+## Thử bằng tay
+
+| Thao tác | Kết quả mong đợi |
+| --- | --- |
+| Bấm **My Cer** hoặc **Contact** phía trên | Mèo chạy trước, nhân vật theo đến đúng cửa |
+| Bấm đốm sáng cửa đang thấy | Vào phòng ngay. **Ra ngoài** đưa nhân vật về trước cửa |
+| Đi về phía đoạn cầu hoặc vòng đường đã xóa | Thấy bờ suối và bãi cỏ liền, đường chính vẫn dẫn sang khu bên phải |
+| Dừng cạnh suối hoặc vườn hoa | Có dòng chảy, cá trong nước, bướm và cánh hoa. Ánh đèn thay đổi nhẹ |

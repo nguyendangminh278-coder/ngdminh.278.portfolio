@@ -1,1 +1,32 @@
-# ngdminh.278.portfolio
+# Dang Minh Diaries
+
+Mở `index.html` hoặc `Nền portfolio/index.html` rồi bấm **START**. Bản đồ ngoài trời nối hai khu vực liền nhau. Nhân vật có thể vào từng tòa nhà và quay lại đúng điểm đã vào.
+
+| Phím | Tác dụng |
+| --- | --- |
+| Mũi tên hoặc WASD | Đi |
+| E | Vào cửa, xem kỷ vật hoặc ngồi bàn trà |
+| Nút địa điểm phía trên | Đi theo mèo tới cửa |
+| Đốm sáng ở cửa hoặc kỷ vật | Vào phòng hoặc mở kỷ vật ngay |
+| J | Mở nhật ký và chỉ đường |
+| M | Bật hoặc tắt tiếng |
+| Esc | Đóng sách hoặc ra ngoài |
+| ← và → khi đọc | Lật trang |
+
+Nhật ký lưu tiến độ tìm **17 kỷ vật** trên trình duyệt. Khi trình duyệt hạn chế lưu dữ liệu từ file cục bộ, tiến độ vẫn hoạt động trong phiên hiện tại. Liên kết tới các website, email và tài liệu trực tuyến mở bằng trình duyệt.
+
+- **Thư phòng Trăng** có hai sách My Story và My Workflow. Một sách giữ năm trang ảnh gốc. Sách còn lại có hai trang Visual Story và các mốc Work Journey.
+- **Kho bản thảo** có dự án nhóm, dự án cá nhân, truyền thông, phân tích và website.
+- **Phòng hành trình**, **Xưởng tinh thạch**, **Phòng trưng bày** và **Trạm bưu tín** chứa kinh nghiệm, kỹ năng, chứng chỉ và liên hệ.
+
+`Giao diện chính/game-content.js` gắn nội dung vào các kỷ vật. `game-rooms.js` định nghĩa phòng, đạo cụ và va chạm khi đi trong nhà. `game-desk.js` phụ trách lật trang và nhật ký. `world.js` giữ bản đồ ngoài trời và các cửa. `rooms/` chứa nội thất, sprite và bản lưu tư liệu gốc.
+
+Có thể mở file trực tiếp hoặc chạy máy chủ tĩnh từ thư mục dự án.
+
+```powershell
+python -m http.server 8769 --bind 127.0.0.1
+```
+
+Hình ảnh nội thất và atlas được tạo bằng ImageGen rồi xuất về kích thước pixel của game. [Hồ sơ hình ảnh](Giao%20di%E1%BB%87n%20ch%C3%ADnh/rooms/ART.md)
+
+[Ca kiểm thử tự động và thử bằng tay](tests/README.md)

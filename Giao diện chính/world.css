@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#101329;--surface:#181e37;--line:#343d61;--text:#f4f1ec;--muted:#bdc6dd;--mint:#8be4da;--gold:#ffcc8d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.58 'Be Vietnam Pro',system-ui,sans-serif}
+a{color:var(--mint);text-underline-offset:4px}
+button,a{touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.shell{width:min(1320px,calc(100% - 72px));margin-inline:auto}
+.topbar{background:#11152b;border-bottom:1px solid var(--line)}
+.topbar-inner{min-height:67px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{color:var(--text);text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand img{width:29px;height:29px;object-fit:contain;image-rendering:pixelated}
+nav{display:flex;flex-wrap:wrap;gap:16px;font-size:.88rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover,.accent{color:var(--mint)}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:29px 0 19px}
+.kicker{color:var(--gold);font-size:.78rem;letter-spacing:.17em;font-weight:800;margin:0 0 4px}
+h1,h2,p{margin-top:0}
+h1{font:700 clamp(2.15rem,4.35vw,3.7rem)/1.02 'Space Grotesk','Be Vietnam Pro',sans-serif;letter-spacing:-.055em;margin-bottom:0}
+.tabs{display:flex;border:1px solid var(--line);background:#141831;padding:4px;gap:3px}
+.tabs button{background:transparent;border:0;padding:8px 12px;color:var(--muted);font-size:.86rem;font-weight:700}
+.tabs button[aria-pressed=true]{background:#263a51;color:var(--mint)}
+.world-layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:17px;align-items:start}
+.game-shell,.directory{border:1px solid var(--line);background:var(--surface);box-shadow:5px 5px 0 #080b1a}
+.game-title,.game-footer{min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 13px}
+.game-title strong{font-size:.89rem;color:var(--gold)}
+.game-title>span{font-size:.84rem;color:var(--muted)}
+.map-view{position:relative;background:#182c34}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+#markers{position:absolute;inset:0;pointer-events:none}
+.marker{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffe3ad;background:#161b39e8;color:#ffdb8f;font-weight:800;font-size:1.1rem;box-shadow:2px 2px 0 #181b31;pointer-events:auto}
+.marker:hover,.marker.near{background:#ffd18f;color:#161b39}
+.game-footer{justify-content:flex-start;gap:18px;padding-block:11px;color:var(--muted);font-size:.84rem;flex-wrap:wrap}
+.game-footer span span{margin-left:5px}
+kbd{font:inherit;font-size:.78rem;display:inline-flex;min-width:21px;min-height:23px;justify-content:center;align-items:center;padding:1px 4px;background:#242d4c;color:#f1f5ff;border:1px solid #46527d;margin-right:2px}
+.touch-controls{display:none;gap:6px;flex-wrap:wrap}
+.touch-controls button{min-height:41px;min-width:39px;background:#242d4c;border:1px solid #46527d;font-weight:700;font-size:.87rem}
+.touch-controls button:active{background:var(--mint);color:var(--bg)}
+.directory{padding:17px}
+.directory h2{font-size:1.27rem;margin:0 0 4px}
+.directory p{color:var(--muted);font-size:.87rem;margin-bottom:14px}
+.directory-list{display:grid;gap:5px}
+.directory-list a{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 9px;color:var(--text);text-decoration:none;font-size:.89rem;font-weight:600;background:#1e2542;border:1px solid #343f64}
+.directory-list a:hover{background:#283554;border-color:#90a5c9}
+.directory-list a span{min-width:18px;color:var(--gold);text-align:center}
+.arcade-link{display:block;margin-top:14px;padding:10px 11px;border:1px solid #4f7d82;background:#213644;text-decoration:none;color:var(--mint)}
+.arcade-link small{display:block;color:var(--muted);font-size:.8rem}
+.site-footer{color:var(--muted);font-size:.84rem;padding:22px 0;overflow-wrap:anywhere}
+.site-footer span{margin-inline:5px}
+dialog{width:min(620px,calc(100% - 28px));max-height:85svh;padding:26px;border:1px solid #6375a1;background:var(--surface);color:var(--text);box-shadow:7px 7px 0 #090b1c}
+dialog::backdrop{background:#070b20cc}
+dialog article{padding-right:12px}
+dialog h2{font-size:1.7rem;line-height:1.25;margin-bottom:14px;padding-right:20px}
+dialog p:last-child{margin-bottom:0}
+.close{position:absolute;right:13px;top:13px;border:1px solid #46527d;background:#242d4c;width:34px;height:34px;font-size:1.24rem;line-height:1}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;font:700 .88rem 'Be Vietnam Pro',system-ui;padding:7px 12px;text-decoration:none;background:#25304e;border:1px solid #566891;color:var(--text);cursor:pointer}
+.button:hover{border-color:var(--mint)}
+.button.primary{background:var(--mint);color:#101729;border-color:#bff5e8}
+.entry-actions{display:flex;gap:9px;flex-wrap:wrap}
+.entries{list-style:none;padding:0;display:grid;gap:8px}
+.entries li{background:#202946;border:1px solid #3b466b;padding:9px 12px}
+.entries small{display:block;color:var(--muted);font-size:.84rem}
+.entries a{font-size:.86rem}
+.contact-email{overflow-wrap:anywhere}
+@media(pointer:coarse),(max-width:800px){.touch-controls{display:flex}.desktop-help{display:none}}
+@media(max-width:920px){.shell{width:calc(100% - 36px)}.world-layout{grid-template-columns:minmax(0,1fr) 221px}.directory{padding:13px}}
+@media(max-width:690px){.shell{width:calc(100% - 22px)}.topbar-inner{min-height:56px;flex-wrap:wrap;gap:6px 11px;padding:8px 0}.brand,nav{font-size:.86rem}.brand img{width:24px;height:24px}.page-heading{display:grid;margin:18px 0 12px}.tabs{justify-self:start}.world-layout{grid-template-columns:1fr}.directory-list{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-list a{font-size:.86rem}.marker{width:25px;height:25px;font-size:.83rem}.game-title{min-height:41px}.game-title>span{font-size:.74rem;text-align:right}.game-footer{padding:8px}.site-footer{padding-block:17px}}

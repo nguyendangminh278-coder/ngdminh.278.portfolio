@@ -1,0 +1,118 @@
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+const root = pathToFileURL(path.join(__dirname, "..", "index.html")).href;
+const places = {
+  about: "About Me", projects: "My Project", work: "My Work",
+  skills: "My Skill", certificates: "My Cer", contact: "Contact"
+};
+
+async function run() {
+  const browser = await chromium.launch({ channel: process.env.PLAYTEST_BROWSER || "chrome" });
+  try {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(root);
+    await page.getByRole("link", { name: "START", exact: true }).click();
+    await page.waitForFunction(() => typeof expedition !== "undefined" && terrainReady && effectWaterMask.naturalWidth);
+    assert(await page.evaluate(() => !canWalk(1530, 310) && !canWalk(766, 820) && !canWalk(2820, 825)));
+    const view = page.locator(".map-view");
+    assert.deepEqual(await view.boundingBox(), { x: 0, y: 0, width: 1440, height: 900 });
+    assert.equal(await page.getByRole("navigation", { name: "Địa điểm trên bản đồ" }).getByRole("button").count(), 6);
+
+    // A glint at the entrance opens a room even when the player is far from it.
+    assert.equal(await page.locator('[data-door="about"]').evaluate((door) => getComputedStyle(door).backgroundColor), "rgba(0, 0, 0, 0)");
+    await page.locator('[data-door="about"]').click();
+    await page.waitForFunction(() => interior?.id === "about");
+    for (const book of ["My Story", "My Workflow"]) {
+      await page.getByRole("button", { name: book, exact: true }).click();
+      await page.getByRole("dialog").waitFor();
+      await page.waitForFunction(() => document.querySelector(".artifact-image img")?.naturalWidth > 0);
+      await page.keyboard.press("Escape");
+    }
+    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    assert(await page.evaluate(() => canWalk(player.x, player.y)));
+
+    const steps = [];
+    for (const id of ["projects", "work", "skills", "certificates", "contact", "about"]) {
+      await page.locator('[data-travel="' + id + '"]').click();
+      await page.waitForFunction((id) => journey?.id === id, id);
+      const startX = await page.evaluate(() => player.x);
+      const result = await page.evaluate(() => new Promise((resolve) => {
+        let frames = 0, invalid = 0, leadFrames = 0, catBlocked = 0;
+        const observed = () => {
+          frames += 1;
+          if (!canWalk(player.x, player.y)) invalid += 1;
+          if (!journey) return resolve({ frames, invalid, leadFrames, catBlocked, waiting: !!restingCat, x: player.x, room: nearestLandmark()?.id });
+          if (journey.cat.distance - journey.runner.distance > 18) leadFrames += 1;
+          if (!canWalk(journey.cat.x, journey.cat.y)) catBlocked += 1;
+          requestAnimationFrame(observed);
+        };
+        requestAnimationFrame(observed);
+      }));
+      assert.equal(result.room, id);
+      assert.equal(result.invalid, 0, id + " entered blocked terrain: " + JSON.stringify(result));
+      assert(result.frames > 3 && Math.abs(result.x - startX) > 10);
+      assert(result.leadFrames > 3 && result.catBlocked === 0 && result.waiting, id + " cat guide did not complete safely");
+      await page.locator('[data-door="' + id + '"]').click();
+      await page.waitForFunction((name) => interior?.id === name, id);
+      steps.push(places[id]);
+      await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+      assert(await page.evaluate(() => canWalk(player.x, player.y)));
+    }
+
+    // Manual movement takes back control during an automated walk.
+    await page.locator('[data-travel="contact"]').click();
+    await page.waitForFunction(() => !!journey);
+    await page.keyboard.press("ArrowLeft");
+    await page.waitForFunction(() => !journey);
+    await page.reload();
+    await page.waitForFunction(() => typeof terrainReady !== "undefined" && terrainReady);
+    async function walk(key, condition, timeout = 6000) {
+      await page.keyboard.down(key);
+      try { await page.waitForFunction(condition, null, { timeout }); }
+      finally { await page.keyboard.up(key); }
+    }
+    await walk("ArrowRight", () => player.x >= 2820, 13000);
+    await walk("ArrowDown", () => player.y >= 727);
+    await walk("ArrowLeft", () => nearestLandmark()?.id === "certificates");
+    await page.keyboard.press("e");
+    await page.waitForFunction(() => interior?.id === "certificates");
+    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    await walk("ArrowRight", () => nearestLandmark()?.id === "contact");
+    await page.keyboard.press("e");
+    await page.waitForFunction(() => interior?.id === "contact");
+    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    assert(await page.evaluate(() => canWalk(player.x, player.y)));
+    await page.keyboard.press("j");
+    await page.getByRole("heading", { name: "Nhật ký khám phá" }).waitFor();
+    assert.equal(await page.locator("#discovery-count").textContent(), "2/17");
+
+    // The map fills a portrait display without hiding the six destinations.
+    const mobileContext = await browser.newContext({ offline: true, isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+    const mobile = await mobileContext.newPage();
+    mobile.on("pageerror", (error) => errors.push(error.message));
+    await mobile.goto(root);
+    await mobile.getByRole("link", { name: "START", exact: true }).tap();
+    await mobile.waitForFunction(() => typeof terrainReady !== "undefined" && terrainReady);
+    assert.deepEqual(await mobile.locator(".map-view").boundingBox(), { x: 0, y: 0, width: 390, height: 844 });
+    for (const name of Object.values(places)) {
+      assert(await mobile.getByRole("navigation", { name: "Địa điểm trên bản đồ" }).getByRole("button", { name, exact: true }).isVisible());
+    }
+    await mobile.locator('[data-travel="about"]').tap();
+    await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "about");
+    await mobile.locator('[data-door="about"]').tap();
+    await mobile.waitForFunction(() => interior?.id === "about");
+
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ desktopAndMobile: "edge to edge", visited: steps, automaticWalk: "cat led all six routes without crossing blocked terrain", directDoor: "all six", manualRoute: "My Cer and Contact entered with arrow keys and E", localFileOffline: true }, null, 2));
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,35 @@
+:root{background:var(--aqua-shadow);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#123d48,var(--aqua-shadow) 77%)}
+.cover{position:relative;isolation:isolate;width:min(100vw,calc(100svh * 1808 / 870));aspect-ratio:1808/870;overflow:hidden}
+.layer{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);z-index:var(--z);display:block;image-rendering:pixelated;user-select:none;pointer-events:none}
+.start{pointer-events:auto;min-height:24px;-webkit-tap-highlight-color:transparent}
+.start img{display:block;width:100%;height:100%;object-fit:fill;image-rendering:pixelated}
+
+.start:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:595px) and (orientation:portrait){
+  body{display:block;overflow:auto;background:var(--aqua-shadow)}
+  .cover{width:100%;min-height:100svh;aspect-ratio:auto;background:var(--aqua-depth)}
+  .layer{display:none}
+  .layer[data-layer="logo"]{display:block;left:5%;top:4%;width:11%;height:auto}
+  .layer[data-layer="character"]{display:block;left:50%;top:25.5%;width:min(64%,calc(52svh * 439 / 809));height:auto;transform:translateX(-50%)}
+  .layer[data-layer="name"]{display:block;left:50%;top:10%;width:65%;height:auto;transform:translateX(-50%)}
+  .layer[data-layer="title_port"],.layer[data-layer="title_folio"]{display:block;width:43%;height:auto;top:18%;z-index:55}
+  .layer[data-layer="title_port"]{left:6%}
+  .layer[data-layer="title_folio"]{left:51%}
+  .layer[data-layer="foreground_clouds"]{display:block;left:0;top:auto;bottom:0;width:100%;height:auto}
+  .start{display:block;left:50%;top:79%;width:64%;height:auto;z-index:60;transform:translateX(-50%)}
+}
+
+
+/* Grade decorative layers into Aqua Splash while keeping the pixel edges. */
+.cover [data-layer="background"]{filter:hue-rotate(-31deg) saturate(.88) brightness(1.2)}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 58% 35%,#479ca633,transparent 72%)}
+.cover [data-layer="title_port"],.cover [data-layer="title_folio"]{filter:hue-rotate(-25deg) drop-shadow(0 0 7px #87ced44f)}
+.cover [data-layer="foreground_clouds"],.cover [data-layer="start_ornaments"]{filter:hue-rotate(-20deg)}
+.start img{filter:hue-rotate(-29deg) drop-shadow(0 0 9px #87ced46e)}
+.start:hover img,.start:focus-visible img{filter:hue-rotate(-29deg) brightness(1.18) drop-shadow(0 0 13px #87ced4c4)}
+@media(max-width:595px) and (orientation:portrait){
+  .layer[data-layer="background"]{display:block;width:100%;height:100%;object-fit:cover}
+}

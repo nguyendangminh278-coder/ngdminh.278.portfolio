@@ -1,0 +1,27 @@
+const localArchiveAssets = {
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/481f053aa5c2dae5eb2dd40725dbb21252522c93/layout3/Vinamilk_Corporate_Presentation.pptx/1.png": "rooms/archive/9252f5d84c30d0c9.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/15efb42b933117115020e7e859edc3391fa0a099/%5BGDOC%5D%20Slide/1.png": "rooms/archive/cce5b319596b34fa.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/15efb42b933117115020e7e859edc3391fa0a099/%5BRBD26%20V%C3%92NG%201%5D%20Tr%E1%BA%BB%20ng%C6%B0%E1%BB%9Di%20nonstop/1.png": "rooms/archive/428e03824bbccdef.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/96d99b7ffe6e802a708ea978b4c89c362a295d51/%E1%BA%A2nh%20main/Project/%5BBLM%5D%20CLOSEUP/1.png": "rooms/archive/f5a4a1cef7505c2c.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/481f053aa5c2dae5eb2dd40725dbb21252522c93/layout3/Canifa%20S.png": "rooms/archive/b84198ce95564909.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/f7fd1a541a68008962b1468aedc1b3a81dbe0c6f/layout3/%5BZMKT6_529%5D_%5BBiti's%5D_%5BRound%201%5D/1.png": "rooms/archive/2d2627c9aa73255d.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/dfb7ea688d2370c05535a15751bb1244e7a1134a/%E1%BA%A2nh%20main/Project/Social%20Media/4.png": "rooms/archive/46c56e5ac2851fea.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/dfb7ea688d2370c05535a15751bb1244e7a1134a/%E1%BA%A2nh%20main/Project/Social%20Media/5.png": "rooms/archive/17d815501d44bebe.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/69935af61fb549f6d4de8273c8f0711584024b88/%E1%BA%A2nh%20main/Project/Social%20Media/6.png": "rooms/archive/13d32da619ece700.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/3d05bbf810f7dc2615f5898635158482db4bc866/%E1%BA%A2nh%20main/Project/Social%20Media/3.png": "rooms/archive/09c8c4e22dc68599.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/3d05bbf810f7dc2615f5898635158482db4bc866/%E1%BA%A2nh%20main/Project/Social%20Media/2.png": "rooms/archive/e18117f27d76459a.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/3d05bbf810f7dc2615f5898635158482db4bc866/%E1%BA%A2nh%20main/Project/Social%20Media/1.png": "rooms/archive/0a16808031e74272.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/e59ccb32485cbc7d07061afc32a18e89e89a5b85/layout6/Portlio/Result54675731235.jpg": "rooms/archive/4ee9012dc71b14ee.jpg",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/e59ccb32485cbc7d07061afc32a18e89e89a5b85/layout6/Portlio/Result6977585354.jpg": "rooms/archive/84458a2afab11955.jpg",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/a704846b07d717feafa3fdb7140192c8fd2f0a45/layout6/Portlio/TM.png": "rooms/archive/ebc89307ff6c5215.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/bf25e6cb0791219f27e8d4d1c6898ea380e82e25/Work/56.png": "rooms/archive/workflow-56.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ded88dd53da3be541f6e8309685b566146546238/layout6/8873c142b2616e3f3770.jpg": "rooms/archive/bf9d6c5498ebbf9e.jpg",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/a704846b07d717feafa3fdb7140192c8fd2f0a45/layout6/Portlio/Mistalent.png": "rooms/archive/2489bed09aeb6b81.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ab17b0438227cdd0be5436186f2a8060550bcdae/Work/anh/61.png": "rooms/archive/work-61.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ab17b0438227cdd0be5436186f2a8060550bcdae/Work/anh/62.png": "rooms/archive/work-62.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ab17b0438227cdd0be5436186f2a8060550bcdae/Work/anh/63.png": "rooms/archive/work-63.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ab17b0438227cdd0be5436186f2a8060550bcdae/Work/anh/64.png": "rooms/archive/work-64.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ab17b0438227cdd0be5436186f2a8060550bcdae/Work/anh/60.png": "rooms/archive/work-60.png",
+  "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/bf25e6cb0791219f27e8d4d1c6898ea380e82e25/Work/57.png": "rooms/archive/workflow-57.png"
+};
+function archivePreview(url) { return localArchiveAssets[url] || url; }

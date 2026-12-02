@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --aqua: #87ced4;
+  --aqua-light: #bef0f1;
+  --aqua-ice: #e8f9f8;
+  --aqua-muted: #a9ced2;
+  --aqua-line: #598f98;
+  --aqua-line-soft: #426978;
+  --aqua-ink: #071b24;
+  --aqua-depth: #0b2630;
+  --aqua-surface: #10303b;
+  --aqua-raised: #183e49;
+  --aqua-shadow: #06141e;
+}

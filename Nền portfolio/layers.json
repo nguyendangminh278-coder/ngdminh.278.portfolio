@@ -1,0 +1,158 @@
+{
+  "canvas": {
+    "width": 1808,
+    "height": 870
+  },
+  "layers": [
+    {
+      "id": "background",
+      "file": "assets/background.png",
+      "x": 0,
+      "y": 0,
+      "width": 1808,
+      "height": 870,
+      "z": 0,
+      "description": "Nền sao, phục dựng vùng bị che"
+    },
+    {
+      "id": "foreground_books_lantern",
+      "file": "assets/foreground_books_lantern.png",
+      "x": 0,
+      "y": 576,
+      "width": 590,
+      "height": 294,
+      "z": 10,
+      "description": "Sách, đèn, hoa và bệ đá bên trái"
+    },
+    {
+      "id": "foreground_clouds",
+      "file": "assets/foreground_clouds.png",
+      "x": 1144,
+      "y": 642,
+      "width": 664,
+      "height": 228,
+      "z": 10,
+      "description": "Mây pixel phía dưới bên phải"
+    },
+    {
+      "id": "card_reader",
+      "file": "assets/card_reader.png",
+      "x": 260,
+      "y": 333,
+      "width": 243,
+      "height": 367,
+      "z": 20,
+      "description": "The Reader"
+    },
+    {
+      "id": "card_zodiac",
+      "file": "assets/card_zodiac.png",
+      "x": 519,
+      "y": 333,
+      "width": 242,
+      "height": 366,
+      "z": 20,
+      "description": "Reader’s Zodiac"
+    },
+    {
+      "id": "card_marketing",
+      "file": "assets/card_marketing.png",
+      "x": 1085,
+      "y": 102,
+      "width": 244,
+      "height": 369,
+      "z": 20,
+      "description": "Social Media Marketing"
+    },
+    {
+      "id": "card_analytics",
+      "file": "assets/card_analytics.png",
+      "x": 1346,
+      "y": 102,
+      "width": 241,
+      "height": 369,
+      "z": 20,
+      "description": "Business Analytics"
+    },
+    {
+      "id": "name",
+      "file": "assets/name.png",
+      "x": 266,
+      "y": 99,
+      "width": 477,
+      "height": 43,
+      "z": 30,
+      "description": "Tên và họa tiết bên phải"
+    },
+    {
+      "id": "title_port",
+      "file": "assets/title_port.png",
+      "x": 269,
+      "y": 147,
+      "width": 477,
+      "height": 185,
+      "z": 30,
+      "description": "PORT"
+    },
+    {
+      "id": "title_folio",
+      "file": "assets/title_folio.png",
+      "x": 1095,
+      "y": 474,
+      "width": 481,
+      "height": 173,
+      "z": 30,
+      "description": "FOLIO"
+    },
+    {
+      "id": "logo",
+      "file": "assets/logo.png",
+      "x": 31,
+      "y": 15,
+      "width": 66,
+      "height": 65,
+      "z": 40,
+      "description": "Biểu tượng góc"
+    },
+    {
+      "id": "theme_icon",
+      "file": "assets/theme_icon.png",
+      "x": 1709,
+      "y": 15,
+      "width": 66,
+      "height": 65,
+      "z": 40,
+      "description": "Biểu tượng góc"
+    },
+    {
+      "id": "start_ornaments",
+      "file": "assets/start_ornaments.png",
+      "x": 1091,
+      "y": 667,
+      "width": 466,
+      "height": 133,
+      "z": 40,
+      "description": "Viền trang trí và họa tiết vàng cạnh nút"
+    },
+    {
+      "id": "start_button",
+      "file": "assets/start_button.png",
+      "x": 1154,
+      "y": 660,
+      "width": 340,
+      "height": 98,
+      "z": 45,
+      "description": "Nút START"
+    },
+    {
+      "id": "character",
+      "file": "assets/character.png",
+      "x": 675,
+      "y": 61,
+      "width": 439,
+      "height": 809,
+      "z": 50,
+      "description": "Nhân vật chính, nền trong suốt"
+    }
+  ]
+}

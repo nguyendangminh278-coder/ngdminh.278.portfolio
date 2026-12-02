@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2630">
+<meta name="description" content="Khám phá những câu chuyện, bản thảo và kỷ vật của Nguyễn Đăng Minh trong một thế giới pixel.">
+<title>Khám phá · Dang Minh Diaries</title>
+<link rel="icon" href="../Nền portfolio/assets/logo.png">
+<link rel="stylesheet" href="../aqua-theme.css">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="exploration.css">
+<link rel="stylesheet" href="game.css">
+<script src="../data.js" defer></script>
+<script src="rooms/archive-assets.js" defer></script>
+<script src="rooms/archive-decks.js" defer></script>
+<script src="rpg_map_layers/map-data.js" defer></script>
+<script src="world-effects.js" defer></script>
+<script src="game-content.js" defer></script>
+<script src="game-rooms.js" defer></script>
+<script src="world-travel.js" defer></script>
+<script src="guide-cat.js" defer></script>
+<script src="world.js" defer></script>
+<script src="game-desk.js" defer></script>
+</head>
+<body class="exploration">
+<header class="map-top">
+  <h1 class="game-sr-only">Khám phá Dang Minh Diaries</h1>
+  <nav class="destination-nav" aria-label="Địa điểm trên bản đồ">
+    <button type="button" class="map-zoom" data-travel="about">About Me</button>
+    <button type="button" class="map-zoom" data-travel="projects">My Project</button>
+    <button type="button" class="map-zoom" data-travel="work">My Work</button>
+    <button type="button" class="map-zoom" data-travel="skills">My Skill</button>
+    <button type="button" class="map-zoom" data-travel="certificates">My Cer</button>
+    <button type="button" class="map-zoom" data-travel="contact">Contact</button>
+  </nav>
+  <div class="map-tools">
+    <button type="button" id="room-back" class="map-zoom" hidden>Ra ngoài</button>
+    <button type="button" id="wide-camera" class="map-zoom" aria-pressed="true">Góc rộng</button>
+    <button type="button" id="sound-toggle" class="map-zoom" aria-pressed="false">Âm thanh tắt</button>
+    <button type="button" id="open-journal" class="map-zoom journal-button">Nhật ký <span id="discovery-count"></span></button>
+  </div>
+</header>
+<main class="map-game">
+  <div class="map-view">
+    <canvas id="map" width="900" height="471" aria-label="Thế giới pixel có thể khám phá với phím mũi tên và E" tabindex="0"></canvas>
+    <div id="markers"></div>
+    <div id="interior-markers"></div>
+    <div id="room-veil" aria-hidden="true"></div>
+  </div>
+  <footer class="map-controls">
+    <div class="map-location"><strong id="zone-name">Làng Khởi Đầu</strong><span id="map-status" aria-live="polite">Đang tải bản đồ…</span></div>
+    <div class="map-guide"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Đi <span aria-hidden="true">·</span> <kbd>E</kbd> Tương tác <span aria-hidden="true">·</span> <kbd>J</kbd> Nhật ký</div>
+    <div class="touch-controls" aria-label="Điều khiển cảm ứng">
+      <button data-key="ArrowLeft" aria-label="Trái">←</button>
+      <button data-key="ArrowUp" aria-label="Lên">↑</button>
+      <button data-key="ArrowDown" aria-label="Xuống">↓</button>
+      <button data-key="ArrowRight" aria-label="Phải">→</button>
+      <button id="interact">Tương tác</button>
+    </div>
+  </footer>
+  <dialog id="portfolio-dialog" aria-labelledby="entry-title" class="game-archive">
+    <form method="dialog" class="archive-close"><button class="close" aria-label="Đóng" value="close">×</button></form>
+    <article id="entry-content"></article>
+    <nav id="page-controls" aria-label="Lật trang" hidden>
+      <button type="button" id="page-prev" class="artifact-link">Trang trước</button>
+      <span id="page-label" aria-live="polite"></span>
+      <select id="page-picker" aria-label="Chọn chương"></select>
+      <button type="button" id="page-next" class="artifact-link">Trang sau</button>
+    </nav>
+  </dialog>
+</main>
+</body>
+</html>

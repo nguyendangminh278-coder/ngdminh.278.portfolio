@@ -1,0 +1,138 @@
+.game-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.exploration{--mint:var(--aqua);--gold:var(--aqua-light);--muted:var(--aqua-muted);background:var(--aqua-ink)}
+.map-top,.map-controls{background:var(--aqua-depth);border-color:var(--aqua-line-soft)}
+.map-top .brand{font-family:'Space Grotesk','Be Vietnam Pro',sans-serif;color:var(--aqua-ice);letter-spacing:.015em}
+.map-tools{gap:6px}
+.map-zoom,.artifact-link{background:var(--aqua-raised);color:var(--aqua-ice);box-shadow:2px 2px 0 var(--aqua-shadow);border:1px solid var(--aqua-line-soft);border-radius:0}
+.map-zoom{font-size:.78rem;min-height:31px;padding:4px 9px}
+.map-zoom:hover,.artifact-link:hover{border-color:var(--aqua);color:var(--aqua-light)}
+.map-zoom[aria-pressed=true],.journal-button{background:var(--aqua-raised);border-color:var(--aqua-line);color:var(--aqua-light)}
+.journal-button span{display:inline-block;margin-left:5px;color:var(--aqua);font-size:.66rem;font-variant-numeric:tabular-nums}
+.exploration[data-room] #wide-camera,#room-back[hidden]{display:none}
+.map-controls{line-height:1.5}
+.map-guide{margin-left:auto;white-space:nowrap}
+.map-location strong{font-weight:800;letter-spacing:.015em}
+.map-view{background:var(--aqua-depth)}
+#interior-markers,#room-veil{position:absolute;inset:0;pointer-events:none}
+#room-veil{z-index:6;background:var(--aqua-depth);opacity:0}
+.map-game .marker{border-color:var(--aqua-line);background:#173c48c7;color:var(--aqua-light);box-shadow:2px 2px 0 #061923b0}
+.map-game .marker.near,.map-game .marker.pinned{background:var(--aqua);color:var(--aqua-ink)}
+.relic-marker{position:absolute;transform:translate(-50%,-50%);margin:0;min-width:21px;min-height:21px;padding:3px 6px;white-space:nowrap;pointer-events:auto;background:#122f3be8;border:1px solid var(--aqua-line);box-shadow:2px 2px 0 #071b24c0;color:var(--aqua-ice);font:700 .78rem/1.35 'Be Vietnam Pro',system-ui,sans-serif;text-shadow:0 1px var(--aqua-shadow)}
+.relic-marker:not(.close-to-relic):not(:focus-visible){font-size:0;width:21px;height:21px;padding:0;background:#143845d1}
+.relic-marker:not(.close-to-relic):not(:focus-visible)::after{content:"";display:block;width:6px;height:6px;margin:auto;transform:rotate(45deg);background:var(--aqua)}
+.relic-marker.relic-found:not(.close-to-relic)::after{background:var(--aqua-muted)}
+.relic-marker.close-to-relic{border-color:var(--aqua-light);background:var(--aqua-raised)}
+.game-archive{position:fixed;inset:0;max-width:none;width:min(890px,calc(100% - 26px));max-height:min(90dvh,830px);padding:0;border:2px solid var(--aqua);background:var(--aqua-surface);color:var(--aqua-ice);box-shadow:0 0 0 3px var(--aqua-shadow),0 0 0 4px var(--aqua-line-soft),8px 10px 0 #021018ad;overflow:hidden}
+.game-archive[open]{display:flex;flex-direction:column}
+.game-archive::backdrop{background:#051820c9}
+.game-archive article{overflow:auto;overscroll-behavior:contain;padding:0 clamp(13px,3vw,25px) 20px}
+.archive-close{z-index:1;position:absolute;top:10px;right:11px}
+.archive-close .close{position:static;background:var(--aqua-raised);border:1px solid var(--aqua-line);color:var(--aqua-light)}
+.artifact-heading{padding:18px 40px 12px 0;border-bottom:1px solid var(--aqua-line-soft);margin-bottom:13px}
+.artifact-heading h2{font:700 clamp(1.45rem,4vw,2.2rem)/1.08 'Space Grotesk','Be Vietnam Pro',system-ui;margin:0;color:var(--aqua-ice)}
+.artifact-kicker{font:700 .78rem/1.4 'Be Vietnam Pro',system-ui;letter-spacing:.07em;margin:0 0 6px;color:var(--aqua)}
+.artifact-heading[data-seal=moon] .artifact-kicker{color:#b6d8ef}
+.artifact-heading[data-seal=teal] .artifact-kicker{color:var(--aqua-light)}
+.artifact-heading[data-seal=rose] .artifact-kicker{color:#f0c0d3}
+.artifact-sheet{max-width:100%;color:var(--aqua-ice)}
+.artifact-meta{color:var(--aqua-light);font-weight:700;font-size:.88rem}
+.artifact-text,.artifact-list{margin:0 0 15px;font-size:.95rem;line-height:1.7}
+.artifact-list{padding-left:22px}
+.artifact-tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.artifact-tools li{padding:3px 8px;font-size:.85rem;border:1px solid var(--aqua-line);color:var(--aqua-ice)}
+.artifact-image{padding:9px;background:var(--aqua-depth);border:1px solid var(--aqua-line-soft);margin:0 0 10px;text-align:center}
+.artifact-image img{display:block;max-width:100%;max-height:min(57dvh,620px);margin-inline:auto;object-fit:contain}
+.artifact-enlarge{display:inline-block;margin:6px;color:var(--aqua);font-size:.79rem}
+.artifact-links,.subpages{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.artifact-link{display:inline-flex;align-items:center;justify-content:center;min-height:35px;text-decoration:none;padding:5px 9px;font-weight:700;font-size:.82rem}
+.artifact-link:disabled{opacity:.42;cursor:default;box-shadow:none}
+.subpages{margin-top:0;font-size:.8rem}
+.archive-brief{margin-top:12px;font-size:.88rem}
+.archive-brief summary{color:var(--aqua);cursor:pointer}
+.archive-brief p{white-space:pre-wrap;margin:9px 0}
+#page-controls{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--aqua-line-soft);background:var(--aqua-depth);padding:9px clamp(12px,3vw,24px);font-size:.8rem;flex:none}
+#page-controls[hidden],#page-picker[hidden]{display:none}
+#page-controls span{white-space:nowrap;color:var(--aqua-light)}
+#page-picker{max-width:45%;min-width:0;background:var(--aqua-raised);color:var(--aqua-ice);font:inherit;padding:7px;border:1px solid var(--aqua-line)}
+.journal-intro{color:var(--aqua-muted);font-size:.89rem;margin:0 0 12px}
+.journal-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:10px}
+.journal-room{background:var(--aqua-raised);border:1px solid var(--aqua-line-soft);padding:10px;font-size:.87rem}
+.journal-room strong{display:inline-block;color:var(--aqua-ice)}
+.journal-progress{display:block;color:var(--aqua);font-size:.75rem;margin-top:2px}
+.room-discoveries{color:var(--aqua-muted);font-size:.78rem;padding-left:15px;margin:6px 0 10px}
+.room-discoveries .item-found{color:var(--aqua-light)}
+@media(max-width:650px){.journal-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.game-archive{max-height:92dvh}.artifact-image img{max-height:62dvh}}
+@media(max-width:510px){.map-top{padding-inline:7px}.map-top .brand span{display:none}.map-tools{gap:4px}.map-zoom{font-size:.73rem;padding:4px 6px}.map-controls{padding-inline:8px}.map-location strong{margin-right:7px}.game-archive{width:calc(100% - 16px)}#page-controls{flex-wrap:wrap;gap:5px}#page-picker{order:6;max-width:100%;width:100%}.journal-rooms{gap:7px}.journal-room{padding:7px}.artifact-heading h2{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){#room-veil{display:none}}
+
+.journal-map{display:block;width:100%;height:auto;max-height:180px;object-fit:cover;margin:0 0 14px;border:1px solid var(--aqua-line);image-rendering:pixelated}
+/* Floating controls leave the full viewport to the world. */
+.exploration{height:100dvh;min-height:0;overflow:hidden}
+.map-game,.map-game .map-view{position:absolute;inset:0;min-height:0}
+#map:focus-visible{outline:0}
+.map-top{position:absolute;inset:0 0 auto;z-index:8;min-height:0;gap:8px;justify-content:center;flex-wrap:wrap;padding:11px 10px 0;pointer-events:none;background:none;border:0}
+.destination-nav,.map-top .map-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;max-width:100%;margin:0;pointer-events:auto}
+.map-top .map-zoom{min-height:34px;padding-inline:10px;background:#102b35ec;border-color:var(--aqua-line);box-shadow:0 2px var(--aqua-shadow),0 0 0 1px #071b2491}
+.destination-nav .map-zoom[aria-current],.destination-nav .map-zoom[data-walking]{background:var(--aqua);color:var(--aqua-ink);border-color:var(--aqua-light)}
+.destination-nav .map-zoom[data-walking]{animation:destination-pulse 1.6s steps(2,end) infinite}
+.map-controls{position:absolute;z-index:7;inset:auto 0 0;min-height:0;gap:7px;align-items:flex-end;padding:10px 12px;pointer-events:none;background:none;border:0}
+.map-location,.map-guide{padding:5px 9px;background:#0b2630dd;border:1px solid #87ced45e;box-shadow:0 2px #071b2482;color:var(--aqua-ice);max-width:max-content}
+.map-location strong{color:var(--aqua-light)}
+.map-location span{font-size:.82rem}
+.map-controls .touch-controls{pointer-events:auto}
+.map-controls .touch-controls button{background:#102f3aed;border-color:var(--aqua-line);color:var(--aqua-ice)}
+.map-controls .touch-controls button:active{background:var(--aqua);color:var(--aqua-ink)}
+.map-game .marker:not(.tea-marker){width:32px;height:32px;background:#153f4bdf;border:2px solid var(--aqua);box-shadow:0 2px 0 var(--aqua-shadow);color:var(--aqua-ice);text-shadow:0 1px var(--aqua-shadow)}
+.map-game .marker:not(.tea-marker):is(:hover,.near,.pinned){background:var(--aqua);color:var(--aqua-ink);text-shadow:none}
+@keyframes destination-pulse{50%{border-color:var(--aqua-line)}}
+@media(max-width:625px){
+  .map-top{gap:6px;padding:7px 5px 0}
+  .map-top .map-zoom{padding-inline:6px;min-height:30px;font-size:.75rem}
+  .destination-nav,.map-top .map-tools{gap:4px}
+  .map-location{width:auto;max-width:100%}
+  .map-location span,.map-location strong{font-size:.73rem}
+  .map-controls{padding:7px}
+}
+@media(prefers-reduced-motion:reduce){.destination-nav .map-zoom[data-walking]{animation:none}}
+/* Aqua glints and soft backplates for the map controls. */
+.map-top .map-zoom{
+  border:0;box-shadow:none;border-radius:50%;
+  background:radial-gradient(ellipse at center,#09232edc 4%,#0b2936aa 56%,transparent 74%);
+  color:var(--aqua-ice);text-shadow:0 1px 2px var(--aqua-shadow),1px 1px var(--aqua-shadow),-1px -1px var(--aqua-shadow);
+  position:relative;padding-inline:10px
+}
+.map-top .map-zoom:hover,.map-top .map-zoom[aria-current],.map-top .map-zoom[data-walking]{
+  color:var(--aqua-light);background:radial-gradient(ellipse at center,#236270e2 4%,#124753b5 56%,transparent 74%)
+}
+.destination-nav .map-zoom:is([aria-current],[data-walking])::after{
+  content:"";position:absolute;height:2px;bottom:3px;left:23%;right:23%;
+  background:linear-gradient(90deg,transparent,var(--aqua),transparent)
+}
+.destination-nav .map-zoom[data-walking]{animation:none}
+.map-location,.map-guide{
+  background:none;border:0;box-shadow:none;
+  text-shadow:0 1px 2px var(--aqua-shadow),1px 1px 2px var(--aqua-shadow),-1px -1px var(--aqua-shadow)
+}
+.map-game .marker:not(.tea-marker),.map-game .marker:not(.tea-marker):is(:hover,.near,.pinned),
+.map-game .marker.tea-marker,.map-game .marker.tea-marker.near,
+.relic-marker,.relic-marker.close-to-relic,.relic-marker:not(.close-to-relic):not(:focus-visible){
+  border:0;box-shadow:none;background:transparent;
+  color:var(--aqua-light);text-shadow:0 1px #163844,1px 0 #163844,-1px 0 #163844,0 -1px #163844,0 0 7px #87ced4b0
+}
+.map-game .marker:not(.tea-marker){width:44px;height:44px;font-size:21px;line-height:1}
+.map-game .marker:not(.tea-marker):is(:hover,.near,.pinned){color:var(--aqua-ice);font-size:25px}
+.map-game .marker.tea-marker{color:var(--aqua-light)}
+.relic-marker,.relic-marker:not(.close-to-relic):not(:focus-visible){min-width:44px;min-height:44px}
+.relic-marker:not(.close-to-relic):not(:focus-visible)::after{
+  content:"✦";width:auto;height:auto;transform:none;background:none;
+  color:var(--aqua-light);font-size:19px;font-weight:700;line-height:44px
+}
+.relic-marker.relic-found:not(.close-to-relic)::after{background:none;color:var(--aqua-muted)}
+.map-game .marker:focus-visible,.relic-marker:focus-visible,.map-top .map-zoom:focus-visible{
+  outline:2px solid var(--aqua);outline-offset:-4px;border-radius:50%
+}
+@media(max-width:625px){.map-top .map-zoom{padding-inline:6px}}
+
+.map-guide kbd{border:0;background:none;box-shadow:none;color:var(--aqua-ice)}
+.map-controls .touch-controls button{border:0;border-radius:50%;background:radial-gradient(ellipse at center,#09232ed9 12%,#0b2936ae 60%,transparent 74%);text-shadow:0 1px var(--aqua-shadow)}
+.map-controls .touch-controls button:active{color:var(--aqua-ice);background:radial-gradient(ellipse at center,#2e7480e0 9%,#124753b4 60%,transparent 74%)}
