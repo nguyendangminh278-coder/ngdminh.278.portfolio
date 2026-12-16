@@ -116,14 +116,6 @@ const EXHIBITS = {
       { title: "Soft Skills", list: ["Quản lý thời gian", "Làm việc dưới áp lực", "Thích ứng", "Giao tiếp trong công việc", "Giải quyết vấn đề"] }
     ]
   },
-  awards: {
-    title: "Tủ chứng nhận", seal: "sun", kind: "gallery",
-    pages: portfolioData.certificates.filter((entry) => entry.type !== "duo").map((item) => assetCard(item, item.alt === "New Certificate" ? "Chứng chỉ bổ sung" : item.alt.replace(/^Certificate /, "")))
-  },
-  mos: {
-    title: "Hộp hồ sơ MOS", seal: "teal", kind: "gallery",
-    pages: portfolioData.certificates.flatMap((item) => item.images ?? []).map((item) => assetCard(item, item.alt.replace("Result", "· Kết quả")))
-  },
   letter: {
     title: "Bàn viết thư", seal: "sun", kind: "post",
     pages: [{ title: "Gửi lời nhắn cho Minh", text: "Nếu bạn muốn trao đổi về công việc hoặc dự án, hãy chọn một địa chỉ liên hệ.", links: [

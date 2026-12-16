@@ -136,3 +136,54 @@
 .map-guide kbd{border:0;background:none;box-shadow:none;color:var(--aqua-ice)}
 .map-controls .touch-controls button{border:0;border-radius:50%;background:radial-gradient(ellipse at center,#09232ed9 12%,#0b2936ae 60%,transparent 74%);text-shadow:0 1px var(--aqua-shadow)}
 .map-controls .touch-controls button:active{color:var(--aqua-ice);background:radial-gradient(ellipse at center,#2e7480e0 9%,#124753b4 60%,transparent 74%)}
+
+/* Coordinates scale with the painted trophy hall, including portrait displays. */
+[data-room=certificates] #interior-markers {
+  container-type:inline-size;
+  inset:auto;
+  box-shadow:0 0 0 2px #dead6f,0 0 0 6px #442839,0 0 70px #762d2d66;
+}
+.gallery-sign,.gallery-cup,.gallery-stairs {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  text-align:center;
+  font:700 clamp(10px,1.55cqw,19px)/1.2 'Be Vietnam Pro',system-ui,sans-serif;
+  color:#ffeaaf;
+  border:1px solid #e4ab5e;
+  background:#422032;
+  padding:.3cqw .75cqw;
+  box-shadow:0 2px 0 #2e1421;
+}
+.gallery-stairs,.gallery-cup{pointer-events:auto}
+.gallery-stairs{background:#722635;min-height:2em;z-index:2}
+.gallery-cup {
+  transform:translate(-50%,-82%);
+  width:12cqw;
+  height:12cqw;
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  padding:0;
+  color:#fff4cf;
+  font-size:clamp(9px,1.36cqw,17px);
+  border:0;
+  text-shadow:1px 1px #140c14,-1px -1px #140c14,0 1px 3px #140c14;
+  background:transparent;
+  box-shadow:none;
+}
+ .gallery-cup.prize{height:25%;width:24%;transform:translate(-50%,-85%)}
+.gallery-cup.seen{color:#aaffda}
+.gallery-cup:is(:hover,:focus-visible,.selected),.gallery-stairs:is(:hover,:focus-visible){
+  outline:2px solid #ffdc7d;
+  background:#ffd57819;
+  color:#fff;
+}
+.gallery-stairs:is(:hover,:focus-visible){background:#91323d}
+.journal-map{object-fit:contain}
+[data-room=certificates] .map-top,[data-room=certificates] .map-controls{background:#170f1c}
+@media(max-width:600px) {
+  .gallery-cup{height:17%;transform:translate(-50%,-78%)}
+  .gallery-sign{font-size:2.48cqw}
+  .gallery-stairs{font-size:2.5cqw}
+}

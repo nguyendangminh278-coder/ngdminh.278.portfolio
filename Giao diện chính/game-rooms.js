@@ -36,11 +36,8 @@ const ROOMS = {
     ]
   },
   certificates: {
-    name: "Phòng trưng bày", asset: "gallery", color: "#201421", floor: 118,
-    props: [
-      { id: "awards", x: 112, y: 151, shape: "frame" },
-      { id: "mos", x: 272, y: 151, shape: "case" }
-    ]
+    name: "Phòng trưng bày", asset: "gallery", color: "#201421",
+    props: trophies
   },
   contact: {
     name: "Trạm bưu tín", asset: "post", color: "#101d26", floor: 120,
@@ -92,7 +89,7 @@ function enterRoom(id, options = {}) {
   clearInputs();
   interior = {
     id, room, actor: { x: 192, y: 213, dx: 0, dy: -1, step: 0 },
-    props: room.props.map((prop) => ({ ...prop, marker: document.createElement("button") }))
+    props: (id === "certificates" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
   };
   markDiscovery("rooms", id);
   for (const point of mapPoints) point.marker.hidden = true;
@@ -110,6 +107,7 @@ function enterRoom(id, options = {}) {
   roomBack.hidden = false;
   document.body.dataset.room = id;
   regionName.textContent = room.name;
+  if (id === "certificates") displayGallery(false);
   updateDestinations();
   status.textContent = "Đến gần một đồ vật rồi nhấn E.";
   if (!options.deep) history.replaceState(null, "", "#" + id);
@@ -122,6 +120,7 @@ function enterRoom(id, options = {}) {
 
 function leaveRoom(animate = true) {
   if (!interior) return;
+  interiorMarkers.removeAttribute("style");
   interior = null;
   interiorMarkers.replaceChildren();
   delete document.body.dataset.room;
@@ -156,6 +155,7 @@ function nearestRelic() {
 }
 
 function interiorInteraction() {
+  if (interior.id === "certificates" && atStairs()) return changeFloor();
   const prop = nearestRelic();
   if (prop) openExhibit(prop.id);
   else if (nearRoomExit()) leaveRoom();
@@ -172,6 +172,7 @@ function walkInside(x, y) {
 }
 
 function moveInRoom(dx, dy, dt) {
+  if (interior.id === "certificates") return galleryMove(dx,dy,dt);
   const actor = interior.actor;
   if (!dx && !dy) {
     actor.step = 0;
@@ -246,6 +247,7 @@ function drawRelic(context, prop, time, highlighted) {
 }
 
 function renderRoom(time) {
+  if (interior.id === "certificates") return renderGallery(time);
   const { room, actor, props } = interior;
   const scale = Math.max(map.width / ROOM_WIDTH, map.height / ROOM_HEIGHT);
   const renderedW = ROOM_WIDTH * scale;

@@ -1,6 +1,6 @@
 # Dang Minh Diaries
 
-Mở `index.html` hoặc `Nền portfolio/index.html` rồi bấm **START**. Bản đồ ngoài trời nối hai khu vực liền nhau. Nhân vật có thể vào từng tòa nhà và quay lại đúng điểm đã vào.
+Mở `index.html` hoặc `Nền portfolio/index.html` rồi bấm **START**. Đường vòng tròn nối năm địa điểm. Cầu phía nam dẫn đến tháp Contact Me giữa sông. Nhân vật có thể vào từng tòa nhà và quay lại đúng điểm đã vào.
 
 | Phím | Tác dụng |
 | --- | --- |
@@ -13,10 +13,11 @@ Mở `index.html` hoặc `Nền portfolio/index.html` rồi bấm **START**. B�
 | Esc | Đóng sách hoặc ra ngoài |
 | ← và → khi đọc | Lật trang |
 
-Nhật ký lưu tiến độ tìm **17 kỷ vật** trên trình duyệt. Khi trình duyệt hạn chế lưu dữ liệu từ file cục bộ, tiến độ vẫn hoạt động trong phiên hiện tại. Liên kết tới các website, email và tài liệu trực tuyến mở bằng trình duyệt.
+Nhật ký lưu tiến độ tìm **31 kỷ vật** trên trình duyệt. Khi trình duyệt hạn chế lưu dữ liệu từ file cục bộ, tiến độ vẫn hoạt động trong phiên hiện tại. Liên kết tới các website, email và tài liệu trực tuyến mở bằng trình duyệt.
 
 - **Thư phòng Trăng** có hai sách My Story và My Workflow. Một sách giữ năm trang ảnh gốc. Sách còn lại có hai trang Visual Story và các mốc Work Journey.
 - **Kho bản thảo** có dự án nhóm, dự án cá nhân, truyền thông, phân tích và website.
+- **My Cer** có 13 cúp chứng chỉ chia thành năm nhóm. Chọn cúp để mở ảnh hoặc đi lại gần và nhấn E. Đi lên cầu thang giữa phòng hoặc bấm Giải thưởng để xem ba cúp trên tầng hai.
 - **Phòng hành trình**, **Xưởng tinh thạch**, **Phòng trưng bày** và **Trạm bưu tín** chứa kinh nghiệm, kỹ năng, chứng chỉ và liên hệ.
 
 `Giao diện chính/game-content.js` gắn nội dung vào các kỷ vật. `game-rooms.js` định nghĩa phòng, đạo cụ và va chạm khi đi trong nhà. `game-desk.js` phụ trách lật trang và nhật ký. `world.js` giữ bản đồ ngoài trời và các cửa. `rooms/` chứa nội thất, sprite và bản lưu tư liệu gốc.

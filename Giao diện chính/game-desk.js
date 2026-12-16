@@ -17,7 +17,10 @@ let soundContext;
 
 try {
   const save = JSON.parse(localStorage.getItem(saveKey) || "{}");
-  for (const name of save.found ?? []) if (EXHIBITS[name]) expedition.found.add(name);
+  for (const name of save.found ?? []) {
+    const ids = name === "mos" ? ["excel", "word"] : name === "awards" ? ["mistalent", "marketing", "ielts"] : [name];
+    for (const id of ids) if (EXHIBITS[id]) expedition.found.add(id);
+  }
   for (const name of save.rooms ?? []) if (ROOMS[name]) expedition.rooms.add(name);
 } catch { /* A local-file browser can disable storage. */ }
 
@@ -95,7 +98,7 @@ function panelHeading(label, title) {
 function showArchive(kind) {
   archiveKind = kind;
   dialog.dataset.mode = kind;
-  pageFlip.hidden = kind !== "reader";
+  pageFlip.hidden = kind !== "reader" || EXHIBITS[reading.id].pages.length < 2;
   clearInputs();
   if (!dialog.open) dialog.showModal();
   archiveBody.scrollTop = 0;

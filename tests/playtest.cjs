@@ -6,7 +6,7 @@ const { pathToFileURL } = require("node:url");
 const root = pathToFileURL(path.join(__dirname, "..", "index.html")).href;
 const places = {
   about: "About Me", projects: "My Project", work: "My Work",
-  skills: "My Skill", certificates: "My Cer", contact: "Contact"
+  skills: "My Skill", certificates: "My Cer", contact: "Contact Me"
 };
 
 async function run() {
@@ -18,8 +18,8 @@ async function run() {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(root);
     await page.getByRole("link", { name: "START", exact: true }).click();
-    await page.waitForFunction(() => typeof expedition !== "undefined" && terrainReady && effectWaterMask.naturalWidth);
-    assert(await page.evaluate(() => !canWalk(1530, 310) && !canWalk(766, 820) && !canWalk(2820, 825)));
+    await page.waitForFunction(() => typeof expedition !== "undefined" && terrainReady && terrain.naturalWidth);
+    assert(await page.evaluate(() => !canWalk(1530, 310) && canWalk(766, 820) && !canWalk(537, 479)));
     const view = page.locator(".map-view");
     assert.deepEqual(await view.boundingBox(), { x: 0, y: 0, width: 1440, height: 900 });
     assert.equal(await page.getByRole("navigation", { name: "Địa điểm trên bản đồ" }).getByRole("button").count(), 6);
@@ -77,20 +77,35 @@ async function run() {
       try { await page.waitForFunction(condition, null, { timeout }); }
       finally { await page.keyboard.up(key); }
     }
-    await walk("ArrowRight", () => player.x >= 2820, 13000);
-    await walk("ArrowDown", () => player.y >= 727);
-    await walk("ArrowLeft", () => nearestLandmark()?.id === "certificates");
-    await page.keyboard.press("e");
-    await page.waitForFunction(() => interior?.id === "certificates");
-    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
-    await walk("ArrowRight", () => nearestLandmark()?.id === "contact");
+    await walk("ArrowUp", () => nearestLandmark()?.id === "contact");
     await page.keyboard.press("e");
     await page.waitForFunction(() => interior?.id === "contact");
+    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    await walk("ArrowDown", () => player.y >= 888);
+    await walk("ArrowRight", () => player.x > 1070);
+    await walk("ArrowDown", () => player.y > 814);
+    await walk("ArrowRight", () => nearestLandmark()?.id === "certificates");
+    await page.keyboard.press("e");
+    await page.waitForFunction(() => interior?.id === "certificates");
+    const inspectFloor = async (count) => {
+      const cups = page.locator(".gallery-cup");
+      assert.equal(await cups.count(),count);
+      for (const cup of await cups.all()) {
+        await cup.click();
+        await page.waitForFunction(() => document.querySelector(".artifact-image img")?.naturalWidth>0);
+        assert.equal(await page.locator("#entry-title").textContent(),await cup.getAttribute("aria-label"));
+        await page.keyboard.press("Escape");
+      }
+    };
+    await inspectFloor(13);
+    await walk("ArrowUp", () => interior.upper);
+    await inspectFloor(3);
+    await walk("ArrowDown", () => !interior.upper);
     await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
     await page.keyboard.press("j");
     await page.getByRole("heading", { name: "Nhật ký khám phá" }).waitFor();
-    assert.equal(await page.locator("#discovery-count").textContent(), "2/17");
+    assert.equal(await page.locator("#discovery-count").textContent(), "18/31");
 
     // The map fills a portrait display without hiding the six destinations.
     const mobileContext = await browser.newContext({ offline: true, isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
@@ -108,6 +123,16 @@ async function run() {
     await mobile.locator('[data-door="about"]').tap();
     await mobile.waitForFunction(() => interior?.id === "about");
 
+    await mobile.getByRole("button", {name:"Ra ngoài"}).tap();
+    await mobile.locator('[data-travel="certificates"]').tap();
+    await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "certificates");
+    await mobile.locator('[data-door="certificates"]').tap();
+    await mobile.locator(".gallery-stairs").tap();
+    await mobile.getByRole("button", {name:"Top 10 MISTalent"}).tap();
+    await mobile.locator(".artifact-image img").waitFor();
+    await mobile.locator(".archive-close button").tap();
+    await mobile.locator(".gallery-stairs").tap();
+    assert.equal(await mobile.locator(".gallery-cup").count(),13);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ desktopAndMobile: "edge to edge", visited: steps, automaticWalk: "cat led all six routes without crossing blocked terrain", directDoor: "all six", manualRoute: "My Cer and Contact entered with arrow keys and E", localFileOffline: true }, null, 2));
   } finally {
