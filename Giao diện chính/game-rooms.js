@@ -107,7 +107,7 @@ function enterRoom(id, options = {}) {
   roomBack.hidden = false;
   document.body.dataset.room = id;
   regionName.textContent = room.name;
-  if (id === "certificates") displayGallery(false);
+  if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
   updateDestinations();
   status.textContent = "Đến gần một đồ vật rồi nhấn E.";
   if (!options.deep) history.replaceState(null, "", "#" + id);

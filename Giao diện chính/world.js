@@ -119,12 +119,17 @@ function readRoute() {
   const id = routeAliases[hash] ?? hash;
   if (id === "my-story" || id === "my-workflow") {
     enterRoom("about", { deep: true, exhibit: id === "my-story" ? "story" : "workflow" });
+  } else if (trophies.some(t => t.id === id && t.award)) {
+    enterRoom("certificates", { deep: true, exhibit: id });
   } else if (ROOMS[id]) {
     if (interior?.id !== id) enterRoom(id, { deep: true });
   } else if (interior) leaveRoom(false);
 }
 
 dialog.addEventListener("close", () => {
+  if (!dialog.open && interior?.upper && trophies.some(t => t.award && location.hash === "#" + t.id)) {
+    history.replaceState(null, "", "#certificates");
+  }
   if (!dialog.open) map.focus({ preventScroll: true });
 });
 window.addEventListener("hashchange", readRoute);
