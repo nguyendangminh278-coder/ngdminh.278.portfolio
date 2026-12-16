@@ -16,12 +16,11 @@ const trophies = [
   ["korean", "Tiếng Hàn", "Tiếng Hàn Level 1", "Văn phòng đại diện Phòng Giáo dục Hàn Quốc tại Việt Nam · 60 giờ", "rooms/credentials/korean.jpg"],
   ["mistalent", "Top 10", "Top 10 MISTalent", "MIS Talent 2025 · E-Mastery", "../layout6/Portlio/Mistalent.png"],
   ["z-final", "1st Runner-up", "1st Runner-up | Z Marketer S6", "Trẻ người nonstop · Biti’s Hunter", "rooms/credentials/z-final.jpg"],
-  ["z-hack", "Runner-up", "Runner-up Hackathon Round | Z Marketer S6", "Trẻ người nonstop · Canifa S", null, 1]
-].map(([id, label, title, subtitle, image, project], index) => {
+  ["z-hack", "Runner-up", "Runner-up Hackathon Round | Z Marketer S6", "Trẻ người nonstop · Canifa S"]
+].map(([id, label, title, subtitle, image], index) => {
   const award = index >= 13;
-  const page = project === undefined ? { image: image || "rooms/credentials/" + id + ".png" }
-    : makeProject(portfolioData.projects.group[project]);
-  if (project !== undefined) page.text = "Bài dự thi Hackathon · Chất riêng từ sử Việt";
+  const page = { image: image || "rooms/credentials/" + id + ".png" };
+  if (id === "z-hack") page.links = [["Bài dự thi Canifa S", portfolioData.projects.group[1].proposal]];
   if (award) page.links = [...(page.links || []), ["LinkedIn của Minh", linkedInProfile]];
   if (id.startsWith("z-")) page.links.push(["Z Marketer trên LinkedIn", "https://www.linkedin.com/company/z-marketer-contest"]);
   EXHIBITS[id] = { title: award ? "Giải thưởng · " + label : "Chứng chỉ · " + label, kind: "gallery", seal: award ? "sun" : "teal", pages: [{ ...page, title, subtitle }] };
