@@ -98,16 +98,18 @@ function resizeGallery() {
   const y = top + (bottom-top-height)/2;
   Object.assign(interiorMarkers.style,{width:width+"px", height:height+"px", left:left+"px", top:y+"px"});
 }
+function galleryFree(x,y) {
+  return (interior.upper || !byRail(x,y)) && x>=21 && x<=363 && y>=52 && y<245 &&
+    (y>= (interior.upper ? 115 : 76) || (!interior.upper && Math.abs(x-192)<22)) &&
+    !interior.props.some(p => Math.abs(p.x-x)<15 && y>p.y-22 && y<p.y+2);
+}
 function galleryMove(dx,dy,dt) {
   const a = interior.actor;
   a.step = 0;
   if (!dx && !dy) return;
   const speed = dt*108/Math.hypot(dx,dy);
-  const free = (x,y) => x>=21 && x<=363 && y<245 &&
-    (y>= (interior.upper ? 115 : 76) || (!interior.upper && Math.abs(x-192)<22)) &&
-    !interior.props.some(p => Math.abs(p.x-x)<15 && y>p.y-22 && y<p.y+2);
-  if (dx && free(a.x+speed*dx,a.y)) { a.x+=speed*dx; a.step=1; }
-  if (dy && free(a.x,a.y+speed*dy)) { a.y+=speed*dy; a.step=1; }
+  if (dx && galleryFree(a.x+speed*dx,a.y)) { a.x+=speed*dx; a.step=1; }
+  if (dy && galleryFree(a.x,a.y+speed*dy)) { a.y+=speed*dy; a.step=1; }
   a.dx=dx; a.dy=dy;
   if (atStairs() && (interior.upper ? a.y>=233 : a.y<=61)) changeFloor();
   else if (!interior.upper && nearRoomExit() && a.y>=240) leaveRoom();
@@ -121,10 +123,11 @@ function paintCup(p,time,selected) {
   if (interior.upper) canvas.scale(1.55,1.55);
   canvas.scale(Math.sqrt(aspect),1/Math.sqrt(aspect));
   const rect = (color,x,y,w,h) => pixel(canvas,color,x,y,w,h);
-  const rim="#ffe594", edge="#48202a", gold="#ffa828", shade="#ae4d1c";
+  const style=trophyStyle(p.id);
+  const [rim,gold,shade,edge]=trophyStyles[style];
   rect("#24132988",-16,-4,34,7);
   rect(edge,-15,-15,30,15);
-  rect("#873833",-14,-11,28,9);
+  rect(shade,-14,-11,28,9);
   rect(p.color,-13,-14,26,10);
   rect("#291933",-11,-13,22,8);
   rect(rim,-6,-4,12,3);
@@ -160,6 +163,7 @@ function paintCup(p,time,selected) {
   rect("#fffdda",-7,-31,3,5);
   rect("#ffda61",0,-25,5,3);
   rect(rim,2,-26,1,5);
+  insignia(rect,style,p.id);
   const seen=expedition.found.has(p.id);
   if(seen) rect("#a4ffe2",-2,-4,4,3);
   if(selected || (!seen && !reducedMotion.matches && Math.sin(time/320+p.x)>0.24)){
@@ -209,6 +213,7 @@ function renderGallery(time) {
   pixel(canvas,"#170f1c",0,0,map.width,map.height);
   canvas.setTransform(w*sx/384,0,0,h*sy/256,x*sx,y*sy);
   galleryBackdrop(upper);
+  if(!upper) drawRails();
   const near=nearestRelic();
   const hero=()=> {
     canvas.save();

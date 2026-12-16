@@ -88,6 +88,24 @@ async function run() {
     await page.keyboard.press("e");
     await page.waitForFunction(() => interior?.id === "certificates");
     const inspectFloor = async (count) => {
+      // Every trophy must be reachable on foot, even behind the velvet ropes.
+      const unreachable = await page.evaluate(() => {
+        const queue = [[interior.actor.x,interior.actor.y]];
+        const visited = new Set();
+        const exhibits = new Set(interior.props.map(p => p.id));
+        for (const [x,y] of queue) {
+          if(x<0 || x>384 || y<0 || y>256) throw new Error("Gallery route left the room");
+          const key = y*384+x;
+          if (visited.has(key) || !galleryFree(x,y)) continue;
+          visited.add(key);
+          for (const p of interior.props) {
+            if (Math.abs(p.x-x)<6 && y>p.y+4 && y<p.y+15) exhibits.delete(p.id);
+          }
+          queue.push([x+3,y],[x-3,y],[x,y-3],[x,y+3]);
+        }
+        return [...exhibits];
+      });
+      assert.deepEqual(unreachable, []);
       const cups = page.locator(".gallery-cup");
       assert.equal(await cups.count(),count);
       for (const cup of await cups.all()) {
