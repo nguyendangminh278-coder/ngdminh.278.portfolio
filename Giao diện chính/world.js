@@ -117,10 +117,14 @@ function positionCamera() {
 function readRoute() {
   const hash = location.hash.slice(1);
   const id = routeAliases[hash] ?? hash;
-  if (id === "my-story" || id === "my-workflow") {
+  if (id === "future") {
+    enterRoom("work", { deep:true, future:true });
+  } else if (id === "my-story" || id === "my-workflow") {
     enterRoom("about", { deep: true, exhibit: id === "my-story" ? "story" : "workflow" });
   } else if (trophies.some(t => t.id === id && t.award)) {
     enterRoom("certificates", { deep: true, exhibit: id });
+  } else if (id === "work" && interior?.sky?.scene) {
+    closeVista();
   } else if (ROOMS[id]) {
     if (interior?.id !== id) enterRoom(id, { deep: true });
   } else if (interior) leaveRoom(false);
@@ -200,6 +204,7 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
     openJournal();
   } else if (event.code === "KeyM") toggleSound();
+  else if (event.code === "Escape" && interior?.sky?.scene) closeVista();
   else if (event.code === "Escape" && interior) leaveRoom();
   else if (event.code === "KeyE" || (event.code === "Enter" && event.target === map)) {
     event.preventDefault();

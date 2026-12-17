@@ -20,12 +20,7 @@ const ROOMS = {
     ]
   },
   work: {
-    name: "Phòng hành trình", asset: "work", color: "#211b23", floor: 112,
-    props: [
-      { id: "beginnings", x: 89, y: 153, shape: "map" },
-      { id: "turning", x: 190, y: 149, shape: "papers" },
-      { id: "current", x: 291, y: 153, shape: "case" }
-    ]
+    name: "Hành trình trên mây", props: skyStops
   },
   skills: {
     name: "Xưởng tinh thạch", asset: "skills", color: "#151027", floor: 120,
@@ -53,7 +48,7 @@ const sealColors = {
   rose: ["#8e425f", "#e789a1", "#ffe0bd"],
   teal: ["#286b6d", "#78c8b7", "#c1fff0"]
 };
-const roomImages = Object.fromEntries(Object.values(ROOMS).map(({ asset }) => {
+const roomImages = Object.fromEntries(Object.values(ROOMS).filter(room => room.asset).map(({ asset }) => {
   const img = new Image();
   img.src = "rooms/" + asset + ".png";
   return [asset, img];
@@ -71,6 +66,7 @@ let interior = null;
 function enterRoom(id, options = {}) {
   const room = ROOMS[id];
   if (!room) return;
+  if (interior?.sky) exitSky();
   if (dialog.open && !options.exhibit) dialog.close();
   cancelJourney();
   restingCat = null;
@@ -89,7 +85,7 @@ function enterRoom(id, options = {}) {
   clearInputs();
   interior = {
     id, room, actor: { x: 192, y: 213, dx: 0, dy: -1, step: 0 },
-    props: (id === "certificates" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
+    props: (id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
   };
   markDiscovery("rooms", id);
   for (const point of mapPoints) point.marker.hidden = true;
@@ -107,9 +103,10 @@ function enterRoom(id, options = {}) {
   roomBack.hidden = false;
   document.body.dataset.room = id;
   regionName.textContent = room.name;
+  if (id === "work") enterSky(options.future);
   if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
   updateDestinations();
-  status.textContent = "Đến gần một đồ vật rồi nhấn E.";
+  status.textContent = interior.sky ? "Dùng phím mũi tên để đi, nhấn E để khám phá." : "Đến gần một đồ vật rồi nhấn E.";
   if (!options.deep) history.replaceState(null, "", "#" + id);
   playThreshold();
   resizeCamera();
@@ -120,6 +117,7 @@ function enterRoom(id, options = {}) {
 
 function leaveRoom(animate = true) {
   if (!interior) return;
+  if (interior.id === "work") exitSky();
   interiorMarkers.removeAttribute("style");
   interior = null;
   interiorMarkers.replaceChildren();
@@ -155,6 +153,7 @@ function nearestRelic() {
 }
 
 function interiorInteraction() {
+  if (interior.sky) return inspectSky();
   if (interior.id === "certificates" && atStairs()) return changeFloor();
   const prop = nearestRelic();
   if (prop) openExhibit(prop.id);
@@ -172,6 +171,7 @@ function walkInside(x, y) {
 }
 
 function moveInRoom(dx, dy, dt) {
+  if (interior.sky) return moveSky(dx || -dy,dt);
   if (interior.id === "certificates") return galleryMove(dx,dy,dt);
   const actor = interior.actor;
   if (!dx && !dy) {
@@ -247,6 +247,7 @@ function drawRelic(context, prop, time, highlighted) {
 }
 
 function renderRoom(time) {
+  if (interior.sky) return paintSky(time);
   if (interior.id === "certificates") return renderGallery(time);
   const { room, actor, props } = interior;
   const scale = Math.max(map.width / ROOM_WIDTH, map.height / ROOM_HEIGHT);

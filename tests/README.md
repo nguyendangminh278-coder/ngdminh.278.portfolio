@@ -17,6 +17,8 @@ Nếu dùng Edge, đặt `$env:PLAYTEST_BROWSER = 'msedge'` trước khi chạy.
 4. Nhấn phím mũi tên giữa lúc tự đi để giành lại điều khiển. Dùng phím mũi tên và E để qua cầu vào Contact Me và đi theo vòng đường tới My Cer. Mở đủ 13 chứng chỉ và 3 giải thưởng, đi cầu thang hai chiều.
 5. Tải lại và kiểm tra nhật ký giữ hai quyển sách đã mở cùng các cúp vừa xem. Lặp luồng tự đi và vào About Me bằng thao tác chạm.
 
+6. Đi từ Sales lên vị trí quản lý, mở ảnh gốc, ghé trạm nghỉ, kiểm tra hai liên kết Stavian, logo FPT IS và cổng Future. Mở trực tiếp cảnh Seoul trên điện thoại rồi quay lại FPT IS.
+
 ## Thử bằng tay
 
 | Thao tác | Kết quả mong đợi |

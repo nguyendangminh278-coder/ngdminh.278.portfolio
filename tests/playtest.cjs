@@ -123,7 +123,51 @@ async function run() {
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
     await page.keyboard.press("j");
     await page.getByRole("heading", { name: "Nhật ký khám phá" }).waitFor();
-    assert.equal(await page.locator("#discovery-count").textContent(), "18/31");
+    assert.equal(await page.locator("#discovery-count").textContent(), "18/37");
+    await page.keyboard.press("Escape");
+
+    const game = pathToFileURL(path.join(__dirname, "..", "Giao diện chính", "index.html")).href;
+    await page.goto(game + "?playtest#work");
+    const arrived = (i) => page.waitForFunction((n) => interior?.sky?.pos === n, i, { timeout: 8000 });
+    await arrived(0);
+    await page.waitForFunction(() => skyImages.offices?.naturalWidth && skyImages.islands?.naturalWidth);
+    const route = page.locator(".sky-route button");
+    assert.equal(await route.count(), 9);
+    await walk("ArrowRight", () => interior.sky.pos > 0.15);
+    await arrived(1);
+    await page.locator(".sky-next").click();
+    await arrived(2);
+    assert(await page.evaluate(() => skyGround(2)>skyGround(1) && skyGround(2)>skyGround(3) &&
+      [4,5,6,7,8].every(n=>skyGround(n)>skyGround(n-1))));
+    await page.keyboard.press("e");
+    await page.locator(".archive-brief summary").click();
+    await page.waitForFunction(() => document.querySelector('img[src$="work-63.png"]')?.naturalWidth);
+    await page.keyboard.press("Escape");
+    await route.nth(3).click();
+    await arrived(3);
+    const inspect = page.locator(".sky-inspect");
+    await inspect.click();
+    await page.waitForFunction(() => interior.sky.scene==="pause" && skyImages.rest?.naturalWidth);
+    await inspect.click();
+    await arrived(4);
+    await route.nth(6).click();
+    await arrived(6);
+    await inspect.click();
+    assert.equal(await page.locator(".artifact-links a").count(), 2);
+    await page.keyboard.press("Escape");
+    await route.nth(7).click();
+    await arrived(7);
+    await inspect.click();
+    await page.waitForFunction(() => document.querySelector('img[src$="fpt-is.svg"]')?.naturalWidth);
+    await page.keyboard.press("Escape");
+    await route.last().click();
+    await arrived(8);
+    await inspect.click();
+    await page.waitForFunction(() => location.hash==="#future" && skyImages.seoul?.naturalWidth);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.evaluate(() => location.hash), "#work");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !interior && !document.querySelector(".sky-ui"));
 
     // The map fills a portrait display without hiding the six destinations.
     const mobileContext = await browser.newContext({ offline: true, isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
@@ -151,6 +195,12 @@ async function run() {
     await mobile.locator(".archive-close button").tap();
     await mobile.locator(".gallery-stairs").tap();
     assert.equal(await mobile.locator(".gallery-cup").count(),13);
+    await mobile.goto(game + "?playtest#future");
+    await mobile.waitForFunction(() => interior?.sky?.scene==="future" && skyImages.seoul?.naturalWidth);
+    await mobile.locator(".sky-inspect").tap();
+    await mobile.locator(".sky-prev").tap();
+    await mobile.waitForFunction(() => interior.sky.pos===7);
+    assert.equal(await mobile.locator(".sky-flag.here").textContent(),"FPT IS");
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ desktopAndMobile: "edge to edge", visited: steps, automaticWalk: "cat led all six routes without crossing blocked terrain", directDoor: "all six", manualRoute: "My Cer and Contact entered with arrow keys and E", localFileOffline: true }, null, 2));
   } finally {

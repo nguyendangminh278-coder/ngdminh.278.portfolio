@@ -5,8 +5,8 @@ const STAVIAN_REPORTS = [
 const WORK_JOURNEY = [
   ["6/2023 – 2/2024", "HSA Education", "Bắt đầu với tư vấn tuyển sinh rồi làm sales độc lập."],
   ["2/2024 – 8/2024", "HSA Education", "Phụ trách chăm sóc khách hàng và trao đổi với học viên."],
-  ["12/2023 – 8/2024", "HSA Education", "Làm nội dung TikTok và phụ trách sự kiện thi thử."],
-  ["8/2024 – 8/2025", "HSA Education", "Quản lý vận hành luyện TSA, hợp tác với HUST. Quy mô nhóm 60 người trong tổng số 250 nhân sự."],
+  ["12/2023 – 8/2024", "HSA Education & HỌC IZ", "Làm nội dung TikTok và phụ trách sự kiện thi thử."],
+  ["8/2024 – 8/2025", "HỌC IZ School", "Quản lý vận hành luyện TSA, hợp tác với HUST. Quy mô nhóm 60 người trong tổng số 250 nhân sự."],
   ["12/2025 – 3/2026", "ABIT Education", "Team Leader Seeding tại IE English Center."],
   ["3/2026 – 6/2026", "Cục Thống kê Thành phố", "Cộng tác thống kê và báo cáo kinh doanh."],
   ["06/2026 – 09/2026", "Stavian Industrial Metal", "Thực tập Phái sinh. Làm báo cáo thống kê, theo dõi tin thị trường và nghiên cứu Quant Trading theo hướng dự đoán giá.", STAVIAN_REPORTS],
@@ -84,22 +84,6 @@ const EXHIBITS = {
       ...portfolioData.businessAnalysis.filter((item) => item.url !== "#").map((item) => ({ title: item.title, text: "Tệp Power BI (.pbix) của dự án phân tích kinh doanh.", links: [["Mở thư mục Power BI", item.url]] })),
       { title: "Stavian", text: "Báo cáo mô phỏng và dữ liệu thị trường kim loại.", links: STAVIAN_REPORTS }
     ]
-  },
-  beginnings: {
-    title: "Sổ công việc đầu tiên", seal: "sun", kind: "log",
-    pages: [
-      ...journeyPages(0, 3),
-      sourceWorkPage("HỌC IZ SCHOOL", "2/2024 – 8/2024", "CSR & Content Creator.", [60, 61, 62]),
-      sourceWorkPage("HỌC IZ SCHOOL", "8/2024 – 8/2025", "Department Manager. Nhóm 60 người trong tổng số 250 nhân sự.", [63])
-    ]
-  },
-  turning: {
-    title: "Biên bản dự án", seal: "rose", kind: "log",
-    pages: [journeyPages(4, 5)[0], sourceWorkPage("Cục Thống kê Thành phố", "3/2026 – 7/2026", "Dự án thống kê và báo cáo kinh doanh, theo mục My Work.", [64])]
-  },
-  current: {
-    title: "Sổ thực tập", seal: "teal", kind: "log",
-    pages: journeyPages(6, 8)
   },
   systems: {
     title: "Bàn phân tích nghiệp vụ", seal: "teal", kind: "skill",
