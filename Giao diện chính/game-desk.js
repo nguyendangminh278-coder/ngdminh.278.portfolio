@@ -98,7 +98,7 @@ function panelHeading(label, title) {
 function showArchive(kind) {
   archiveKind = kind;
   dialog.dataset.mode = kind;
-  pageFlip.hidden = kind !== "reader" || EXHIBITS[reading.id].pages.length < 2;
+  pageFlip.hidden = kind !== "chronicle" && (kind !== "reader" || EXHIBITS[reading.id].pages.length < 2);
   clearInputs();
   if (!dialog.open) dialog.showModal();
   archiveBody.scrollTop = 0;
@@ -203,6 +203,7 @@ function openExhibit(id) {
 }
 
 function turnPage(offset) {
+  if (archiveKind === "chronicle") return readChapter(reading.chapter + offset,offset);
   if (!reading) return;
   const next = reading.page + offset;
   if (next < 0 || next >= EXHIBITS[reading.id].pages.length) return;
@@ -288,9 +289,9 @@ journalButton.addEventListener("click", openJournal);
 soundButton.addEventListener("click", toggleSound);
 previousPage.addEventListener("click", () => turnPage(-1));
 nextPage.addEventListener("click", () => turnPage(1));
-pagePicker.addEventListener("change", () => turnPage(Number(pagePicker.value) - reading.page));
+pagePicker.addEventListener("change", () => turnPage(Number(pagePicker.value) - (reading.chapter ?? reading.page)));
 document.addEventListener("keydown", (event) => {
-  if (!dialog.open || archiveKind !== "reader" || event.target === pagePicker || event.metaKey || event.altKey || event.ctrlKey) return;
+  if (!dialog.open || !["reader","chronicle"].includes(archiveKind) || event.target === pagePicker || event.metaKey || event.altKey || event.ctrlKey) return;
   const offset = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
   if (!offset) return;
   event.preventDefault();

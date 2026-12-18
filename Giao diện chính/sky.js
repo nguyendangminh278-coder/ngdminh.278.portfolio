@@ -50,6 +50,7 @@ function skyImage(key) {
 }
 function enterSky(future=false) {
   if(!future) for(const key of ["sky","islands","offices"]) skyImage(key);
+  prepareFlight();
   const start=future?lastSky:0;
   const sky=interior.sky={pos:start, target:start, index:-1, scene:null, direction:1};
   const ui=document.createElement("div");
@@ -59,6 +60,7 @@ function enterSky(future=false) {
     <div class="sky-labels"></div>
     <div class="sky-loading" role="status" hidden></div>
     <section class="sky-caption">
+      <button class="sky-cover" aria-label="Đọc nhật ký trên mây"></button>
       <div class="sky-text" aria-live="polite">
         <div class="sky-date"></div><h2></h2><p></p>
       </div>
@@ -78,9 +80,12 @@ function enterSky(future=false) {
   sky.prev.onclick=()=>walkToSky(sky.index-1);
   sky.next.onclick=()=>walkToSky(sky.index===lastSky ? 0 : sky.index+1);
   sky.inspect.onclick=inspectSky;
+  sky.cover=ui.querySelector(".sky-cover");
+  sky.cover.onclick=()=>readChapter(sky.index);
   sky.buttons=skyStops.map(({name,role},i)=>{
-    const title=name+" · "+role;
-    const dot=node("button",String(i+1));
+    const title=chapters[i][0]+" · "+name+" · "+role;
+    const dot=node("button");
+    dot.append(relicIcon(i));
     dot.setAttribute("aria-label",title);
     dot.title=title;
     dot.onclick=()=>walkToSky(i);
@@ -123,10 +128,11 @@ function skyCaption(index) {
   const ui=sky.ui;
   sky.index=index;
   const date=stop.pages?.[0]?.subtitle;
-  ui.querySelector(".sky-date").textContent="MY WORK  /  0"+(index+1)+"   ·   "+(index===1?"2023 – 2024":date || stop.name);
-  ui.querySelector("h2").textContent=stop.role;
-  ui.querySelector("p").textContent=stop.note;
-  sky.inspect.textContent=stop.id==="future"?"Qua cổng Future":stop.id==="pause"?"Ghé trạm nghỉ":"Xem chi tiết";
+  sky.cover.replaceChildren(chapterArt(index));
+  ui.querySelector(".sky-date").textContent="Chương 0"+(index+1)+"   ·   "+stop.role+(date?"   /   "+(index===1?"2023 – 2024":date):"");
+  ui.querySelector("h2").textContent=chapters[index][0];
+  ui.querySelector("p").textContent=chapters[index][1];
+  sky.inspect.textContent=stop.id==="future"?"Qua cổng Future":stop.id==="pause"?"Ghé trạm nghỉ":"Mở sách";
   sky.next.textContent=index===lastSky?"Về đầu ↶":"Đi tiếp →";
   sky.prev.disabled=index===0;
   sky.buttons.forEach(({dot,flag},i)=>{
@@ -166,7 +172,7 @@ function inspectSky() {
   sky.inspectOnArrival=false;
   sky.target=sky.index;
   const stop=skyStops[sky.index];
-  if(stop.pages) return openExhibit(stop.id);
+  if(stop.pages) return readChapter(sky.index);
   clearInputs();
   sky.scene=stop.id;
   document.body.dataset.vista=stop.id;
@@ -270,6 +276,7 @@ function paintSky(time) {
   const pos=sky.pos;
   skyBackdrop(skyImage("sky"),w,h,.28+.44*pos/lastSky);
   const span=Math.max(112,sky.bottom-sky.top);
+  paintFlight(time,w,sky.top,span,pos);
   const size=Math.min(315,Math.max(w*.207,205),span*.54);
   const distance=Math.min(Math.max(245,w*.32),size*1.64);
   const climb=Math.min(span*.12,size*.31);

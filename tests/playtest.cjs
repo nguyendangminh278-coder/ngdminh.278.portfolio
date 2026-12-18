@@ -140,7 +140,15 @@ async function run() {
     assert(await page.evaluate(() => skyGround(2)>skyGround(1) && skyGround(2)>skyGround(3) &&
       [4,5,6,7,8].every(n=>skyGround(n)>skyGround(n-1))));
     await page.keyboard.press("e");
-    await page.locator(".archive-brief summary").click();
+    await page.locator(".spread").waitFor();
+    assert.equal(await page.locator("#entry-title").textContent(), "Đỉnh HỌC IZ");
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await page.locator(".memory").count(), 3);
+    await page.locator("#page-picker").selectOption("0");
+    assert.equal(await page.locator("#entry-title").textContent(), "Tiệm sách nhỏ");
+    await page.locator("#page-next").click();
+    await page.locator("#page-next").click();
+    await page.locator(".memory").click();
     await page.waitForFunction(() => document.querySelector('img[src$="work-63.png"]')?.naturalWidth);
     await page.keyboard.press("Escape");
     await route.nth(3).click();
@@ -197,6 +205,14 @@ async function run() {
     assert.equal(await mobile.locator(".gallery-cup").count(),13);
     await mobile.goto(game + "?playtest#future");
     await mobile.waitForFunction(() => interior?.sky?.scene==="future" && skyImages.seoul?.naturalWidth);
+    await mobile.locator(".sky-inspect").tap();
+    await mobile.locator(".sky-prev").tap();
+    await mobile.waitForFunction(() => interior.sky.pos===7);
+    await mobile.locator(".sky-inspect").tap();
+    await mobile.locator("#page-next").tap();
+    assert.equal(await mobile.locator("#entry-title").textContent(),"Hẹn ở Seoul");
+    await mobile.locator(".memory").tap();
+    await mobile.waitForFunction(() => interior.sky.scene==="future");
     await mobile.locator(".sky-inspect").tap();
     await mobile.locator(".sky-prev").tap();
     await mobile.waitForFunction(() => interior.sky.pos===7);

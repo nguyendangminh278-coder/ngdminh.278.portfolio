@@ -117,7 +117,10 @@ function positionCamera() {
 function readRoute() {
   const hash = location.hash.slice(1);
   const id = routeAliases[hash] ?? hash;
-  if (id === "future") {
+  if (id === "work-book") {
+    enterRoom("work", { deep:true });
+    readChapter(0);
+  } else if (id === "future") {
     enterRoom("work", { deep:true, future:true });
   } else if (id === "my-story" || id === "my-workflow") {
     enterRoom("about", { deep: true, exhibit: id === "my-story" ? "story" : "workflow" });
@@ -131,6 +134,7 @@ function readRoute() {
 }
 
 dialog.addEventListener("close", () => {
+  if (!dialog.open && location.hash === "#work-book") history.replaceState(null,"","#work");
   if (!dialog.open && interior?.upper && trophies.some(t => t.award && location.hash === "#" + t.id)) {
     history.replaceState(null, "", "#certificates");
   }

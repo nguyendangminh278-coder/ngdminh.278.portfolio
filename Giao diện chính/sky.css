@@ -1,66 +1,37 @@
 [data-room=work] .map-controls{display:none}
-[data-room=work] .map-top{
-  padding:9px 6px;
-  background:linear-gradient(#11375aa6,transparent);
-}
-[data-room=work] .map-top .map-zoom{background:none;text-shadow:0 1px 3px #002341,0 0 6px #033d60}
-[data-room=work] .map-top .map-zoom[aria-current]{color:#fff3a7}
-.sky-ui{position:absolute;inset:0;color:#fff9eb;--dark:#102744;--gold:#ffcd6c;--hud:55px}
+[data-room=work] .map-top{padding:9px 6px}
+[data-room=work] .map-top .map-zoom{background:none}
+.sky-ui{position:absolute;inset:0;color:#fff9eb;--hud:55px}
 .sky-loading{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);background:#102744ed;padding:12px 16px;text-align:center}
-.sky-ui button{pointer-events:auto;font-weight:750;line-height:1.32}
+.sky-ui button{pointer-events:auto}
 .sky-ui button:focus-visible{outline:3px solid white;outline-offset:3px}
 .sky-route{
   position:absolute;top:var(--hud);left:50%;transform:translateX(-50%);
-  gap:clamp(3px,1.45vw,22px);padding:7px 0;flex-wrap:nowrap;
-  background:linear-gradient(#f4efe3,#f4efe3) center/100% 2px no-repeat;
+  padding:7px 0;flex-wrap:nowrap;
 }
-.sky-route button{
-  width:clamp(27px,3vw,34px);aspect-ratio:1;padding:0;border-radius:50%;
-  border:2px solid #c4ecf9;background:#15436a;color:#fff;
-  box-shadow:0 2px #133550;
-}
-.sky-route button[aria-current=step],.sky-route button:hover{background:var(--gold);border-color:#fff9d5;color:#352031}
+.sky-route button{aspect-ratio:1;padding:0}
 .sky-flag{
-  position:absolute;white-space:nowrap;left:var(--island-x);padding:6px 13px;
+  position:absolute;white-space:nowrap;left:var(--island-x);
   transform:translateX(clamp(calc(7px - var(--island-x)), -50%, calc(100vw - var(--island-x) - 100% - 7px)));
-  color:white;background:#192f4c;border:2px solid #ffde8d;
-  box-shadow:0 0 0 2px #42293c,0 4px #42293c;
-  font-size:clamp(12px,1.15vw,17px);
 }
-.sky-flag:is(.here,:hover){background:#ffdb81;color:#3e2831}
-.sky-flag.here:after{content:"";position:absolute;top:calc(100% + 6px);left:calc(50% - 7px);border:7px solid transparent;border-top-color:#432839}
+.sky-flag.here:after{content:"";position:absolute}
 .sky-caption{
   position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(12px,3vh,36px);
-  display:flex;gap:20px;align-items:center;justify-content:space-between;
-  width:min(960px,94%);padding:17px 23px;
-  background:linear-gradient(115deg,#112744fa,#153454f5);border:2px solid #ffe4a1;
-  box-shadow:0 0 0 4px #35273c,0 7px 0 #432d44;
-  pointer-events:auto;
+  display:flex;align-items:center;justify-content:space-between;pointer-events:auto;
 }
-.sky-date{font:800 13px/1.4 system-ui;letter-spacing:.08em;color:var(--gold)}
-.sky-text h2{font-size:clamp(19px,2vw,28px);line-height:1.23;margin:4px 0 6px}
-.sky-text p{margin:0;color:#e5f3ff;font-size:clamp(14px,1.11vw,17px);line-height:1.52}
-.sky-actions{display:flex;gap:9px;flex:none}
-.sky-actions button{padding:10px 14px;min-height:43px;background:#214568;border:1px solid #93c0d9;box-shadow:0 3px #081e39;font-size:14px}
+.sky-date{font:800 13px/1.4 system-ui}
+.sky-text h2{margin:4px 0 6px}
+.sky-text p{margin:0;line-height:1.52}
+.sky-actions{display:flex;flex:none}
+.sky-actions button{min-height:43px}
 .sky-actions button:disabled{opacity:.45}
-.sky-actions button:hover:not(:disabled){filter:brightness(1.16)}
-.sky-actions .sky-next,[data-vista] .sky-inspect{color:#432339;background:var(--gold);border-color:#ffecbd}
 [data-vista] :is(.sky-prev,.sky-next,.sky-labels,.sky-route){display:none}
-[data-room=work] .artifact-image img[src*="logos/"]{padding:15px;width:min(260px,90%);max-height:160px;background:white}
 @media(max-width:850px) {
-  .sky-caption{flex-direction:column;align-items:stretch;gap:11px;padding:13px 15px}
-  .sky-actions button{flex:auto;font-size:13px;padding:8px}
-  .sky-date{font-size:11px}
-  .sky-text p{font-size:13px}
-  .sky-flag{padding:5px 8px}
+  .sky-actions button{flex:auto}
   [data-room=work] .map-top .map-zoom{padding-inline:6px}
 }
 @media(max-height:560px) and (orientation:landscape){
   [data-room=work] .destination-nav,.sky-route{display:none}
   [data-room=work] .map-top{padding:3px}
-  .sky-caption{flex-direction:row;align-items:center;bottom:6px;padding:6px 10px;gap:8px}
-  .sky-text p,.sky-date{font-size:11px}
-  .sky-text h2{font-size:16px;margin:2px 0}
-  .sky-actions{gap:5px}
-  .sky-actions button{padding:5px;font-size:12px}
+  .sky-caption{bottom:6px}
 }
