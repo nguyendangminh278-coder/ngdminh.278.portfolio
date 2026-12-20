@@ -50,7 +50,6 @@ function skyImage(key) {
 }
 function enterSky(future=false) {
   if(!future) for(const key of ["sky","islands","offices"]) skyImage(key);
-  prepareFlight();
   const start=future?lastSky:0;
   const sky=interior.sky={pos:start, target:start, index:-1, scene:null, direction:1};
   const ui=document.createElement("div");
