@@ -30,3 +30,12 @@ body.exploration .artifact-heading h2{font-size:clamp(18px,2.45vw,29px);line-hei
 }
 .map-game .marker[data-door]:not(.tea-marker):is(:hover,.near,.pinned){color:#ffcf54;filter:drop-shadow(0 0 4px #ffb52c)}
 .map-game .marker[data-door]::after{content:"";position:absolute;bottom:-1px;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#ffcf63;box-shadow:0 0 0 2px #442442,inset 2px 2px #fff7b8}
+
+#boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:radial-gradient(ellipse at 50% 55%,#50375b,#241834 54%,#121124);color:#fff5cc;font:400 clamp(11px,1.5vw,16px)/1.5 var(--game);text-align:center}
+body:has(#boot:not(.ready)) :is(.map-game,.map-top){visibility:hidden}
+#boot .camp{font-size:clamp(16px,3.1vw,40px);text-shadow:0 4px #9b4344,0 7px #230e2c}
+.camp span{color:#ffb94f}
+#boot progress{width:min(72vw,440px);height:21px;appearance:none;border:3px solid #ffc46a;box-shadow:0 4px #1d102e}
+#boot progress::-webkit-progress-bar{background:#281731}
+#boot progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#72eaca 0 12px,#329e95 12px 15px)}
+#boot button{font:inherit;color:#38223c;background:#ffcd70;padding:10px 22px;clip-path:var(--cut)}

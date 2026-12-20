@@ -16,9 +16,6 @@ const routeAliases = { "layout-1": "", "layout-2": "about", "layout-3": "project
 const worldWidth = 1536, worldHeight = 1024;
 const terrain = loadImage("rooms/valley.png");
 let terrainReady = false;
-terrain.decode().then(() => { terrainReady = true; }).catch(() => {
-  status.textContent = "Không tải được địa hình. Hãy mở lại bản đồ.";
-});
 const avatar = loadImage("rpg_map_layers/village/assets/player.png");
 const paths = {
   about: [[412,342],[400,310],[356,272]],
@@ -206,7 +203,7 @@ function held(key) {
 }
 
 window.addEventListener("keydown", (event) => {
-  if (dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (!terrainReady || dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
   const direction = movementKeys[event.code] ?? event.key;
   if (arrowKeys.includes(direction)) {
     if(event.repeat && !keyboard.has(event.code || event.key))return;
@@ -400,7 +397,28 @@ new ResizeObserver(resizeCamera).observe(screen);
 touchLayout.addEventListener("change", resizeCamera);
 document.querySelector("#room-back").addEventListener("click", () => leaveRoom());
 resizeCamera();
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  const boot=document.getElementById("boot");
+  const meter=boot.querySelector("progress"), message=boot.querySelector("strong");
+  const art=[terrain,avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
+    ...["sky","islands","offices","chapters","rest","seoul"].map(skyImage)];
+  const pending=[document.fonts.load("14px Bungee"),...art.map(img=>img.decode())];
+  let loaded=0;
+  const results=await Promise.allSettled(pending.map(async ready=>{
+    await ready;
+    meter.value=Math.floor(100*++loaded/pending.length);
+    message.textContent="Loading the valley · "+meter.value+"%";
+  }));
+  if(results.some(item=>item.status==="rejected")){
+    message.textContent="A layer could not load. Check your connection.";
+    boot.querySelector("button").hidden=false;
+    return;
+  }
+  terrainReady=true;
+  boot.classList.add("ready");
   readRoute();
   requestAnimationFrame(frame);
-}, { once: true });
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  if(!reducedMotion.matches)await boot.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:380}).finished;
+  boot.remove();
+}, {once:true});

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="game.css">
 <link rel="stylesheet" href="sky.css?v=book">
 <link rel="stylesheet" href="chronicle.css?v=clouds">
-<link rel="stylesheet" href="pixel.css?v=valley">
+<link rel="stylesheet" href="pixel.css?v=boot">
 <script src="chronicle.js" defer></script>
 <script src="sky-flight.js?v=clouds" defer></script>
 <script src="../data.js" defer></script>
@@ -29,10 +29,16 @@
 <script src="game-rooms.js?v=auto" defer></script>
 <script src="world-travel.js?v=auto" defer></script>
 <script src="guide-cat.js" defer></script>
-<script src="world.js?v=auto" defer></script>
+<script src="world.js?v=boot" defer></script>
 <script src="game-desk.js?v=book" defer></script>
 </head>
 <body class="exploration">
+<div id="boot" role="status" aria-live="polite">
+  <div class="camp"><span>✦</span> Dang Minh Diaries <span>✦</span></div>
+  <progress max="100" value="0" aria-label="Loading"></progress>
+  <strong>Loading the valley · 0%</strong>
+  <button hidden onclick="location.reload()">Try again</button>
+</div>
 <header class="map-top">
   <h1 class="game-sr-only">Khám phá Dang Minh Diaries</h1>
   <nav class="destination-nav" aria-label="Địa điểm trên bản đồ">
