@@ -301,6 +301,7 @@ function draw(time) {
     swimKoi(canvas,reducedMotion.matches?0:time/1000);
     drawWorldEffects(canvas, time, camera, worldWidth, worldHeight, !reducedMotion.matches);
     skyGate(canvas,reducedMotion.matches?0:time/1000);
+    puddleParade(canvas,reducedMotion.matches?0:time/1000);
     drawGuideCat(canvas, time);
   }
   const x = Math.round(player.x);

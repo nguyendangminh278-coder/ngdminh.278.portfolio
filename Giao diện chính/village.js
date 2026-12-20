@@ -101,3 +101,44 @@ function swimKoi(ctx,t){
     ctx.drawImage(terrain,0,0);ctx.restore();
   }
 }
+
+const slimes=[
+  ["#69ef92","#198572",.13],["#ff8cbc","#ad4178",1.05],
+  ["#76dcff","#3765af",2.9],["#da99ff","#7b45a2",4.7]
+];
+function slimePose(t,i){
+  const period=.68+i*.06;
+  const clock=t/period;
+  const u=clock%1;
+  const progress=Math.min(1,u/.76);
+  const angle=slimes[i][2]+(i%2?1:-1)*(Math.floor(clock)+progress)*Math.PI/27;
+  return [761+394*Math.cos(angle),599+292*Math.sin(angle),4*progress*(1-progress)];
+}
+function puddleParade(ctx,t){
+  slimes.forEach(([jelly,shade],i)=>{
+    const [x,y,hop]=slimePose(t,i);
+    if(!inView(x,y,camera,50)||Math.hypot(x-player.x,y-player.y)<38)return;
+    ctx.save();
+    ctx.translate(Math.round(x),Math.round(y));
+    pixel(ctx,"#712b445e",-16,0,32,6);
+    ctx.translate(0,-Math.round(hop*19));
+    ctx.scale(1.15-hop*.23,.84+hop*.28);
+    const fill=(c,x,y,w,h)=>pixel(ctx,c,x,y,w,h);
+    const edge="#312141";
+    const rows=[7,11,14,16,17,18,18,15];
+    for(const [row,width] of rows.entries()) fill(edge,-width,row*4-31,width*2,6);
+    for(const [row,width] of rows.entries()){
+      fill(row>4?shade:jelly,2-width,row*4-29,2*width-4,4);
+    }
+    fill(edge,-13,1,26,2);
+    fill(jelly,-10,-9,20,6);
+    fill("#fffad7",-9,-23,6,3);
+    fill("#fffad7",-12,-20,3,4);
+    for(const k of [-1,1]){
+      fill(edge,k*6-1,-14,3,Math.sin(t*3+i)>.97?2:6);
+      fill("#ff929a",k*10-2,-8,4,2);
+    }
+    fill(edge,-2,-8,4,2);
+    ctx.restore();
+  });
+}
