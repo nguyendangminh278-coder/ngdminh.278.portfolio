@@ -36,7 +36,7 @@ for (const stop of skyStops) {
 
 const skyImages={};
 function skyImage(key) {
-  if (!skyImages[key]) skyImages[key]=loadImage("rooms/sky/"+key+".png");
+  if (!skyImages[key]) skyImages[key]=loadImage("rooms/sky/"+key+".webp");
   return skyImages[key];
 }
 function enterSky(future=false) {

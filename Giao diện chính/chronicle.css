@@ -30,7 +30,7 @@ body.exploration .map-top .map-zoom:is(:hover,[aria-current]){color:#ffdc62}
 }
 .sky-caption:before,.sky-caption:after{content:"";position:absolute;inset:4px 4px 8px;background:linear-gradient(#fff4b4,#ed913b 65%,#ffcf73);clip-path:var(--cut);z-index:-1}
 .sky-caption:after{inset:7px 7px 11px;background:linear-gradient(125deg,#432856,#272044 70%);box-shadow:inset 0 4px #78466d}
-.chapter-art{background-image:url(rooms/sky/chapters.png);background-size:302% 302%;aspect-ratio:1;image-rendering:pixelated}
+.chapter-art{background-image:url(rooms/sky/chapters.webp);background-size:302% 302%;aspect-ratio:1;image-rendering:pixelated}
 .sky-cover{flex:none;padding:4px;background:#ffdc83;transform:rotate(-4deg);clip-path:var(--cut);width:90px}
 .sky-cover:hover{transform:rotate(3deg)}
 .sky-cover .chapter-art{clip-path:var(--cut)}

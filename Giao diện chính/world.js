@@ -14,7 +14,7 @@ const keyboard = new Map();
 const touches = new Map();
 const routeAliases = { "layout-1": "", "layout-2": "about", "layout-3": "projects", "layout-4": "work", "layout-5": "skills", "layout-6": "certificates", "layout-7": "contact" };
 const worldWidth = 1536, worldHeight = 1024;
-const terrain = loadImage("rooms/pixel/wisteria.png");
+const terrain = loadImage("rooms/pixel/wisteria.webp");
 let terrainReady = false;
 const avatar = loadImage("rpg_map_layers/village/assets/player.png");
 const paths = {
@@ -425,7 +425,7 @@ resizeCamera();
 document.addEventListener("DOMContentLoaded", async () => {
   const boot=document.getElementById("boot");
   const meter=boot.querySelector("progress"), message=boot.querySelector("strong");
-  const art=[terrain,loadImage('rooms/pixel/school.png'),avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
+  const art=[terrain,loadImage('rooms/pixel/school.webp'),avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
     ...["sky","islands","offices","chapters","rest","seoul"].map(skyImage)];
   async function decodeLayer(img){
     try { await img.decode(); }

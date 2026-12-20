@@ -16,3 +16,5 @@ for name in ("school", "wisteria", "orchard", "crossroads"):
 ```
 
 The fixed grid keeps each square memory illustration at 256 × 256 pixels. Maps render at their original logical sizes to preserve door and walking coordinates.
+
+The game loads WebP copies of these four PNGs and the six sky PNGs. They were exported at the original dimensions in Chrome with canvas.toDataURL("image/webp", 0.92). Keep the PNGs as masters.
