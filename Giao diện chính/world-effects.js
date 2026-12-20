@@ -85,7 +85,7 @@ function drawTeaSet(context, seconds, camera, animate) {
 }
 
 const insectClearings = [[220,424],[482,225],[1000,236],[1250,430],[455,852],[940,882],[578,493]];
-const flameLights = [[766,159],[840,162],[311,269],[390,230],[741,462],[699,687],[796,687],[695,517],[791,510],[1176,686],[1266,695],[297,706],[174,524],[407,721]];
+const flameLights = [[766,159],[840,162],[311,269],[390,230],[741,462],[699,687],[796,687],[695,517],[791,510],[1176,686],[1266,695],[197,623],[142,745],[37,623]];
 function drawBreezeLife(context, seconds, camera) {
   for (const [i, [ox, oy]] of insectClearings.entries()) {
     for (let wing = 0; wing < 2; wing += 1) {

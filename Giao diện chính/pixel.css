@@ -56,12 +56,13 @@ body:has(#boot:not(.ready)) :is(.map-game,.map-top){visibility:hidden}
  .map-top .map-tools .map-zoom{padding-inline:5px}
 }
 body.exploration .map-top #weather-toggle{
- position:fixed;bottom:51px;left:14px;min-height:30px;border:none;
+ position:fixed;bottom:12px;left:50%;transform:translateX(-50%);min-height:30px;border:none;
  background:#211730e8;color:#ffde8d;clip-path:var(--cut);padding:6px 13px;
  box-shadow:inset 0 -3px #8b5938;white-space:pre;pointer-events:auto;
 }
 body.exploration .map-top #weather-toggle:hover{color:#9effff}
 [data-room] #weather-toggle{display:none}
+@media(min-width:681px) and (max-width:1140px){body.exploration .map-top #weather-toggle{bottom:50px}}
 @media(max-width:680px),(pointer:coarse){
  body.exploration .map-top #weather-toggle{bottom:auto;left:50%;transform:translateX(-50%);top:var(--nav-height);padding:5px 10px}
  #weather:popover-open{top:calc(var(--nav-height) + 34px)}
