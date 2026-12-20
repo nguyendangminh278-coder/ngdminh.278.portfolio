@@ -102,7 +102,11 @@ function enterRoom(id, options = {}) {
   if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
   updateDestinations();
   status.textContent = interior.sky ? "Use arrows to walk and E to explore." : "Choose an item or approach it and press E.";
-  if (!options.deep) history.replaceState(null, "", "#" + id);
+  if (!options.deep) {
+    // Keep one valley entry below the current room, even after several Exit clicks.
+    const method = history.state?.roomSlot ? "replaceState" : "pushState";
+    history[method]({roomSlot:true}, "", "#" + id);
+  }
   if(id==="work" && !options.deep) warpClouds(); else playThreshold();
   resizeCamera();
   chime("door");
@@ -123,7 +127,8 @@ function leaveRoom(animate = true) {
   activeDestination = undefined;
   updateDestinations();
   clearInputs();
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (dialog.open) dialog.close();
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
   resizeCamera();
   if (animate) playThreshold();
   chime("leave");

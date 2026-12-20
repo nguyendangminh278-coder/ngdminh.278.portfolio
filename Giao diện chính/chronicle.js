@@ -133,7 +133,7 @@ function readChapter(i,step=0){
       const sky=interior.sky;
       sky.scene=null;
       delete document.body.dataset.vista;
-      history.replaceState(null,"","#work");
+      history.replaceState(history.state,"","#work");
       sky.pos=sky.target=i;
       skyCaption(i);
       inspectSky();

@@ -144,13 +144,15 @@ function readRoute() {
 }
 
 dialog.addEventListener("close", () => {
-  if (!dialog.open && location.hash === "#work-book") history.replaceState(null,"","#work");
+  if (!dialog.open && location.hash === "#work-book") history.replaceState(history.state,"","#work");
   if (!dialog.open && interior?.upper && trophies.some(t => t.award && location.hash === "#" + t.id)) {
-    history.replaceState(null, "", "#certificates");
+    history.replaceState(history.state, "", "#certificates");
   }
   if (!dialog.open) map.focus({ preventScroll: true });
 });
-window.addEventListener("hashchange", readRoute);
+window.addEventListener("hashchange", () => {
+  if (terrainReady) readRoute();
+});
 
 function nearestLandmark() {
   let nearest = null;

@@ -17,14 +17,20 @@ async function run() {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(root);
-    await page.getByRole("link", { name: "START", exact: true }).click();
+
     await page.waitForFunction(() => typeof expedition !== "undefined" && terrainReady && terrain.naturalWidth);
     assert(await page.evaluate(() => !canWalk(1530, 310) && canWalk(745, 735) && !canWalk(537, 479)));
     const view = page.locator(".map-view");
     assert.deepEqual(await view.boundingBox(), { x: 0, y: 0, width: 1440, height: 900 });
     assert.equal(await page.getByRole("navigation", { name: "Map destinations" }).getByRole("button").count(), 6);
 
-    // A glint at the entrance opens a room even when the player is far from it.
+    await page.locator("#boot").waitFor({ state:"detached" });
+    for (const season of ["winter", "spring", "autumn", "summer", "auto"]) {
+      await page.locator("#weather-toggle").click();
+      await page.locator("[data-season=" + season + "]").click();
+      if (season !== "auto") assert.equal(await page.evaluate(() => valleyWeather.season), season);
+    }
+    // A door label opens a room even when the player is far from it.
     assert.equal(await page.locator('[data-door="about"]').evaluate((door) => getComputedStyle(door).backgroundColor), "rgba(0, 0, 0, 0)");
     await page.locator('[data-door="about"]').click();
     await page.waitForFunction(() => interior?.id === "about");
@@ -37,6 +43,13 @@ async function run() {
     await page.getByRole("button", { name: "Exit", exact: true }).click();
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
 
+    await page.locator('[data-door="work"]').click();
+    await page.waitForFunction(() => interior?.id==="work");
+    await page.goBack();
+    await page.waitForFunction(() => !interior && nearestLandmark()?.id==="work");
+    await page.goForward();
+    await page.waitForFunction(() => interior?.id==="work");
+    await page.locator("#room-back").click();
     const steps = [];
     for (const id of ["projects", "work", "skills", "certificates", "contact", "about"]) {
       await page.locator('[data-travel="' + id + '"]').click();
@@ -127,6 +140,38 @@ async function run() {
     await page.keyboard.press("Escape");
 
     const game = pathToFileURL(path.join(__dirname, "..", "Giao diện chính", "index.html")).href;
+    await page.goto(game + "?playtest#projects");
+    const tabs = page.locator(".guild-tabs button");
+    await tabs.first().waitFor();
+    assert.equal(await tabs.count(),5);
+    let projects = 0;
+    for (const tab of await tabs.all()) {
+      await tab.click();
+      for (const posting of await page.locator(".posting").all()) {
+        const title = await posting.locator("strong").textContent();
+        await posting.click();
+        assert.equal(await page.locator("#entry-title").textContent(),title);
+        await page.keyboard.press("Escape");
+        projects++;
+      }
+    }
+    assert.equal(projects,19);
+    await page.goto(game + "?playtest#skills");
+    await page.locator(".skill-pane").waitFor();
+    assert.equal(await tabs.count(),4);
+    for (const tab of await tabs.all()) {
+      await tab.click();
+      assert.equal(await page.locator(".skill-info h3").textContent(),await tab.getAttribute("aria-label"));
+      assert(await page.locator(".skill-info li").count());
+    }
+    await page.goto(game + "?playtest#contact");
+    for (const [i,domain] of ["linkedin.com","facebook.com","zalo.me"].entries()) {
+      await page.locator(".district-tab").nth(i).click();
+      const link = page.locator(".artifact-links a").first();
+      await link.waitFor();
+      assert(new URL(await link.getAttribute("href")).hostname.endsWith(domain));
+      await page.keyboard.press("Escape");
+    }
     await page.goto(game + "?playtest#work");
     const arrived = (i) => page.waitForFunction((n) => interior?.sky?.pos === n, i, { timeout: 8000 });
     await arrived(0);
@@ -182,7 +227,7 @@ async function run() {
     const mobile = await mobileContext.newPage();
     mobile.on("pageerror", (error) => errors.push(error.message));
     await mobile.goto(root);
-    await mobile.getByRole("link", { name: "START", exact: true }).tap();
+
     await mobile.waitForFunction(() => typeof terrainReady !== "undefined" && terrainReady);
     assert.deepEqual(await mobile.locator(".map-view").boundingBox(), { x: 0, y: 0, width: 390, height: 844 });
     for (const name of Object.values(places)) {

@@ -11,19 +11,21 @@ Nếu dùng Edge, đặt `$env:PLAYTEST_BROWSER = 'msedge'` trước khi chạy.
 
 ## Các ca tự động
 
-1. Mở START và kiểm tra bản đồ chiếm đủ chiều rộng lẫn chiều cao ở cửa sổ 1440 × 900 và điện thoại 390 × 844.
-2. Bấm đốm sáng About Me ngay khi đang ở xa. Mở được cả My Story và My Workflow với ảnh tải từ đĩa.
-3. Bấm lần lượt cả sáu địa điểm. Mèo chạy trước và chờ ở cửa. Phép thử theo dõi vùng di chuyển của cả mèo lẫn nhân vật trong từng khung hình. Bấm đốm sáng ở cửa để vào đủ sáu phòng.
-4. Nhấn phím mũi tên giữa lúc tự đi để giành lại điều khiển. Dùng phím mũi tên và E để qua cầu vào Contact Me và đi theo vòng đường tới My Cer. Mở đủ 13 chứng chỉ và 3 giải thưởng, đi cầu thang hai chiều.
+1. Mở index.html và kiểm tra bản đồ chiếm đủ chiều rộng lẫn chiều cao ở cửa sổ 1440 × 900 và điện thoại 390 × 844.
+2. Bấm tên tại cửa About Me ngay khi đang ở xa. Mở được cả My Story và My Workflow với ảnh tải từ đĩa.
+3. Bấm lần lượt cả sáu địa điểm. Mèo dẫn đường và nhân vật tự vào phòng. Phép thử theo dõi vùng di chuyển của cả mèo lẫn nhân vật trong từng khung hình. Kiểm tra Back và Forward với cổng My Work.
+4. Nhấn phím mũi tên giữa lúc tự đi để giành lại điều khiển. Dùng phím mũi tên để qua cầu vào Contact Me và đi theo vòng đường tới My Cer. Mở đủ 13 chứng chỉ, 4 mục PMO và 3 giải thưởng, đi cầu thang hai chiều.
 5. Tải lại và kiểm tra nhật ký giữ hai quyển sách đã mở cùng các cúp vừa xem. Lặp luồng tự đi và vào About Me bằng thao tác chạm.
 
 6. Đi từ Sales lên vị trí quản lý, mở ảnh gốc, ghé trạm nghỉ, kiểm tra hai liên kết Stavian, logo FPT IS và cổng Future. Mở trực tiếp cảnh Seoul trên điện thoại rồi quay lại FPT IS.
+
+7. Chọn bốn mùa, mở 19 dự án, chọn bốn nhóm kỹ năng và kiểm tra tên miền của ba liên kết liên hệ chính.
 
 ## Thử bằng tay
 
 | Thao tác | Kết quả mong đợi |
 | --- | --- |
 | Bấm **My Cer** hoặc **Contact** phía trên | Mèo chạy trước, nhân vật theo đến đúng cửa |
-| Bấm đốm sáng cửa đang thấy | Vào phòng ngay. **Ra ngoài** đưa nhân vật về trước cửa |
+| Bấm tên trên cửa | Vào phòng ngay. **Exit** đưa nhân vật về trước cửa |
 | Đi lên cầu phía nam | Vào tháp Contact Me, hai bờ sông chặn nhân vật |
-| Dừng cạnh suối hoặc vườn hoa | Có dòng chảy, thác nước, bướm và cánh hoa. Ánh đèn thay đổi nhẹ |
+| Dừng cạnh suối hoặc vườn hoa | Có cá bơi, slime nhảy và hiệu ứng theo mùa. Ánh đèn thay đổi nhẹ |

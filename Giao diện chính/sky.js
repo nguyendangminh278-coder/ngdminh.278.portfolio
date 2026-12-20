@@ -168,7 +168,7 @@ function inspectSky() {
   document.body.dataset.vista=stop.id;
   markDiscovery("found",stop.id);
   const future=stop.id==="future";
-  if(future) history.replaceState(null,"","#future");
+  if(future) history.replaceState(history.state,"","#future");
   sky.ui.querySelector(".sky-date").textContent=future?"FUTURE HORIZON   ·   SEOUL":"HỌC IZ   /   AFTER THE FIRST CLIMB";
   sky.ui.querySelector("h2").textContent=future?"See You in Seoul":"A pause above the clouds";
   sky.ui.querySelector("p").textContent=future?chapters[lastSky].slice(2,4).join(" "):stop.note;
@@ -181,7 +181,7 @@ function closeVista() {
   const rest=sky.scene==="pause";
   sky.scene=null;
   delete document.body.dataset.vista;
-  history.replaceState(null,"","#work");
+  history.replaceState(history.state,"","#work");
   skyCaption(sky.index);
   if(rest) walkToSky(sky.index+1);
   playThreshold();
