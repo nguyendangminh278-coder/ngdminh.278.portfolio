@@ -85,27 +85,35 @@ function swimKoi(ctx,t){
   }
 }
 
-const slimes=[
-  ["#69ef92","#198572",.13],["#ff8cbc","#ad4178",1.05],
-  ["#76dcff","#3765af",2.9],["#da99ff","#7b45a2",4.7]
-];
+const slimes=[["#69ef92","#198572"],["#ff8cbc","#ad4178"],["#76dcff","#3765af"]];
 function slimePose(t,i){
-  const period=.68+i*.06;
-  const clock=t/period;
-  const u=clock%1;
-  const progress=Math.min(1,u/.76);
-  const angle=slimes[i][2]+(i%2?1:-1)*(Math.floor(clock)+progress)*Math.PI/27;
-  return [750+451*Math.cos(angle),510+(Math.sin(angle)>0?248:222)*Math.sin(angle),4*progress*(1-progress)];
+  // After a short chase the last friend leapfrogs the other two.
+  const round=Math.floor(t/9), beat=t%9, slot=(i+round)%3;
+  const clock=Math.min(6.6,Math.max(0,beat-slot*.16))/.66;
+  const u=Math.min(1,clock%1/.77);
+  const jump=Math.max(0,Math.min(1,(beat-7)/1.2));
+  const stride=(round*10+Math.floor(clock)+u)*.122;
+  const center=.65+stride;
+  const gap=56/Math.hypot(451*Math.sin(center),240*Math.cos(center));
+  const angle=center+(slot-1+(slot===2?-2:1)*jump)*gap;
+  const bounce=4*jump*(1-jump);
+  const hop=4*u*(1-u)+bounce*(slot===2?4.9:.48);
+  return [750+451*Math.cos(angle),510+(Math.sin(angle)>0?248:222)*Math.sin(angle),hop,beat>8.18&&beat<8.88];
 }
 function puddleParade(ctx,t){
   slimes.forEach(([jelly,shade],i)=>{
-    const [x,y,hop]=slimePose(t,i);
-    if(!inView(x,y,camera,50)||Math.hypot(x-player.x,y-player.y)<38)return;
+    const [x,y,hop,cheer]=slimePose(t,i);
+    if(!inView(x,y,camera,130))return;
     ctx.save();
     ctx.translate(Math.round(x),Math.round(y));
-    pixel(ctx,"#712b445e",-16,0,32,6);
-    ctx.translate(0,-Math.round(hop*19));
-    ctx.scale(1.15-hop*.23,.84+hop*.28);
+    pixel(ctx,"#712b445e",-15,0,30,5);
+    ctx.translate(0,-Math.round(hop*18));
+    const stretch=Math.min(1,hop);
+    ctx.scale(.95-stretch*.17,.74+stretch*.24);
+    if(cheer){
+      pixel(ctx,"#ff6895",-7,-51,5,5);pixel(ctx,"#ff6895",2,-51,5,5);
+      pixel(ctx,"#ff6895",-6,-47,12,4);pixel(ctx,"#ff6895",-3,-44,6,4);
+    }
     const fill=(c,x,y,w,h)=>pixel(ctx,c,x,y,w,h);
     const edge="#312141";
     const rows=[7,11,14,16,17,18,18,15];
