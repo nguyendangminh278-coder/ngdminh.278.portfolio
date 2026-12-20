@@ -14,27 +14,28 @@ const keyboard = new Map();
 const touches = new Map();
 const routeAliases = { "layout-1": "", "layout-2": "about", "layout-3": "projects", "layout-4": "work", "layout-5": "skills", "layout-6": "certificates", "layout-7": "contact" };
 const worldWidth = 1536, worldHeight = 1024;
-const terrain = loadImage("rpg_map_layers/island.png");
+const terrain = loadImage("rooms/valley.png");
 let terrainReady = false;
 terrain.decode().then(() => { terrainReady = true; }).catch(() => {
   status.textContent = "Không tải được địa hình. Hãy mở lại bản đồ.";
 });
 const avatar = loadImage("rpg_map_layers/village/assets/player.png");
 const paths = {
-  about: [[415,453],[347,416],[301,368]],
-  projects: [[767,308],[767,214]],
-  work: [[1113,453],[1206,408],[1261,350]],
-  skills: [[466,792],[394,831],[343,854]],
-  certificates: [[1057,793],[1155,852],[1234,872],[1316,863]],
-  contact: [[766,887],[766,690]],
-  tea: [[766,239],[646,237]]
+  about: [[412,342],[400,310],[356,272]],
+  projects: [[751,287],[793,231],[805,196]],
+  work: [[1141,361],[1214,299],[1283,262]],
+  skills: [[416,675],[381,782],[334,805],[250,797]],
+  certificates: [[1065,686],[1097,767],[1156,808],[1231,754]],
+  contact: [[745,757],[745,564]],
+  tea: [[786,231],[640,233]]
 };
+
 const landmarks = Object.entries(paths).filter(([id]) => id !== "tea").map(([id, path]) => {
   const [x,y] = path.at(-1);
   return {id,x,y,radius:66,marker:createMarker(id)};
 });
-const player = { x: 766, y: 887, facing: 1, dx: 0, dy: -1, walk: 0, seated: false };
-const teaSeat = { x: 645, y: 237, radius: 54, id: "tea", marker: document.createElement("button") };
+const player = { x: 745, y: 757, facing: 1, dx: 0, dy: -1, walk: 0, seated: false };
+const teaSeat = { x: 640, y: 233, radius: 54, id: "tea", marker: document.createElement("button") };
 teaSeat.marker.className = "marker tea-marker";
 teaSeat.marker.type = "button";
 teaSeat.marker.textContent = "Bàn trà";
@@ -59,7 +60,7 @@ function createMarker(id) {
   const button = document.createElement("button");
   button.className = "marker";
   button.type = "button";
-  button.textContent = "✦";
+  button.textContent = destinationName[id];
   button.hidden = true;
   button.setAttribute("aria-label", "Vào " + destinationName[id]);
   button.dataset.door = id;
@@ -84,8 +85,8 @@ function canWalk(x,y) {
   // Use the same pixel grid as the route planner for edge collisions.
   x = Math.round(x);
   y = Math.round(y);
-  const radius = Math.hypot((x-761)/394, (y-599)/292);
-  if (Math.abs(radius-1) <= .065) return true;
+  const radius = Math.hypot((x-750)/451, (y-510)/(y>510?248:222));
+  if (Math.abs(radius-1) <= .075) return true;
   return Object.values(paths).some(path => nearRoute(x,y,path,19));
 }
 
@@ -95,7 +96,7 @@ function resizeCamera() {
   const aspect = width / height;
   const wide = wideCamera.getAttribute("aria-pressed") === "true";
   const visibleHeight = wide ? 1024 : 630;
-  camera.width = Math.min(visibleHeight * aspect, wide ? 1660 : 1150);
+  camera.width = wide ? Math.min(1536,1024*aspect) : Math.min(visibleHeight*aspect,1150);
   camera.height = camera.width / aspect;
   const resolution = Math.min(1, 1600 / width, 1200 / height);
   map.width = Math.max(1, Math.round(width * resolution));
@@ -111,7 +112,7 @@ function positionCamera() {
     return Math.round(Math.min(extent-size,Math.max(0,center-size/2)));
   }
   camera.x = follow(player.x,camera.width,worldWidth);
-  camera.y = follow(player.y-65,camera.height,worldHeight);
+  camera.y = follow(wideCamera.getAttribute("aria-pressed")==="true" && camera.height>=805 ? 454 : player.y-65,camera.height,worldHeight);
 }
 
 function readRoute() {

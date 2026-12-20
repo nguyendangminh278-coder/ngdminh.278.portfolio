@@ -1,7 +1,5 @@
 // Spiral and rim adapted from patch-gg/pixelfx, src/fx/arcane/portal.js.
 // MIT, Patch and Hugo Duprez. See rooms/PIXELFX-LICENSE.txt.
-const gateIsland=new Image();
-gateIsland.src="rooms/sky/islands.png";
 const portal=document.createElement("canvas");
 portal.width=50;portal.height=68;
 const gateBrush=portal.getContext("2d");
@@ -25,23 +23,18 @@ function paintGate(t){
   }
 }
 function skyGate(ctx,t){
-  if(!inView(1262,230,camera,260))return;
-  const float=Math.round(Math.sin(t*1.7)*6);
-  ctx.save();
-  ctx.translate(1262,310);
-  ctx.globalAlpha=.78;
-  for(let i=0;i<6;i++){
-    ctx.drawImage(puffArt[i%3],-205+38*i+Math.sin(t+i)*12,-257+33*(i%3),200,85);
-  }
-  ctx.globalAlpha=1;
-  if(gateIsland.naturalWidth)ctx.drawImage(gateIsland,1032,500,504,518,-83,-298+float,166,169);
-  ctx.fillStyle="#ecffff";
-  for(let i=0;i<40;i++){
-    const a=i*2.4+t;
-    ctx.fillRect(Math.cos(a)*49,-((t*60+i*13)%168),3,4);
-  }
+  if(!inView(1289,206,camera,140))return;
   paintGate(t);
-  ctx.drawImage(portal,-43,-60,90,115);
+  ctx.save();
+  ctx.translate(1288,204);
+  ctx.rotate(.11);
+  ctx.globalCompositeOperation="screen";
+  ctx.globalAlpha=.5;
+  ctx.drawImage(portal,-43,-59,86,118);
+  for(let i=0;i<25;i++){
+    const a=i*2.4+t*1.5, r=1+Math.sin(i+t)*.17;
+    pixel(ctx,"#cbfffd",Math.cos(a)*41*r,Math.sin(a)*56*r,3,3);
+  }
   ctx.restore();
 }
 function warpClouds(){
@@ -51,8 +44,6 @@ function warpClouds(){
     {opacity:0,background:"#9483ff",clipPath:"circle(0%)"}],{duration:680,easing:"ease-in-out"});
 }
 
-// Replace the four painted koi with water samples from the same bend.
-const koiBeds=[[523,495,-.45,488,601],[1005,494,.43,1041,600],[617,774,.34,487,614],[882,785,-.38,1041,615]];
 const koiPixels=[
  "o......ww.....",
  "wo....wwwo....",
@@ -63,20 +54,12 @@ const koiPixels=[
  "o......ww....."
 ];
 function swimKoi(ctx,t){
-  for(const [x,y,rotation,sx,sy] of koiBeds){
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(rotation);
-    ctx.beginPath();ctx.ellipse(0,0,32,12,0,0,Math.PI*2);ctx.clip();
-    ctx.drawImage(terrain,sx-18,sy-9,36,18,-33,-13,66,26);
-    ctx.restore();
-  }
   for(let i=0;i<5;i++){
     const dir=i%2?-1:1;
     const a=dir*t*(.17+.013*i)+i*1.28+.4;
     const lane=dir*10+4*Math.sin(t+i);
-    const x=761+(280+lane)*Math.cos(a),y=596+(208+lane)*Math.sin(a);
-    if((y>715&&Math.abs(x-767)<74)||(y<485&&Math.abs(x-762)<128))continue;
+    const x=750+(312+lane)*Math.cos(a),y=520+(157+lane)*Math.sin(a);
+    if((y>600&&Math.abs(x-746)<63)||(y<465&&Math.abs(x-749)<109))continue;
     ctx.save();
     ctx.translate(x,y);
     ctx.rotate(Math.atan2(dir*208*Math.cos(a),-dir*280*Math.sin(a)));
@@ -96,7 +79,7 @@ function swimKoi(ctx,t){
     ctx.restore();
   }
   // The lilies float above the fish.
-  for(const [x,y,r] of [[489,534,20],[1023,535,22],[495,686,20],[1040,668,20],[595,424,32],[949,433,32],[483,547,33],[525,713,29],[984,735,28],[1044,552,32],[657,803,19]]){
+  for(const [x,y,r] of [[889,373,53],[492,476,34],[457,561,43],[1086,536,34],[979,632,43]]){
     ctx.save();ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.clip();
     ctx.drawImage(terrain,0,0);ctx.restore();
   }
@@ -112,7 +95,7 @@ function slimePose(t,i){
   const u=clock%1;
   const progress=Math.min(1,u/.76);
   const angle=slimes[i][2]+(i%2?1:-1)*(Math.floor(clock)+progress)*Math.PI/27;
-  return [761+394*Math.cos(angle),599+292*Math.sin(angle),4*progress*(1-progress)];
+  return [750+451*Math.cos(angle),510+(Math.sin(angle)>0?248:222)*Math.sin(angle),4*progress*(1-progress)];
 }
 function puddleParade(ctx,t){
   slimes.forEach(([jelly,shade],i)=>{

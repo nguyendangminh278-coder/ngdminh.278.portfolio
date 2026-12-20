@@ -19,7 +19,7 @@ async function run() {
     await page.goto(root);
     await page.getByRole("link", { name: "START", exact: true }).click();
     await page.waitForFunction(() => typeof expedition !== "undefined" && terrainReady && terrain.naturalWidth);
-    assert(await page.evaluate(() => !canWalk(1530, 310) && canWalk(766, 820) && !canWalk(537, 479)));
+    assert(await page.evaluate(() => !canWalk(1530, 310) && canWalk(745, 735) && !canWalk(537, 479)));
     const view = page.locator(".map-view");
     assert.deepEqual(await view.boundingBox(), { x: 0, y: 0, width: 1440, height: 900 });
     assert.equal(await page.getByRole("navigation", { name: "Địa điểm trên bản đồ" }).getByRole("button").count(), 6);
@@ -81,9 +81,9 @@ async function run() {
     await page.keyboard.press("e");
     await page.waitForFunction(() => interior?.id === "contact");
     await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
-    await walk("ArrowDown", () => player.y >= 888);
-    await walk("ArrowRight", () => player.x > 1070);
-    await walk("ArrowDown", () => player.y > 814);
+    await walk("ArrowDown", () => player.y >= 755);
+    await walk("ArrowRight", () => player.x > 1055);
+    await walk("ArrowDown", () => player.y > 780);
     await walk("ArrowRight", () => nearestLandmark()?.id === "certificates");
     await page.keyboard.press("e");
     await page.waitForFunction(() => interior?.id === "certificates");

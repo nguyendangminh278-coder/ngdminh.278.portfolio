@@ -1,8 +1,8 @@
-const grassClumps = [[502,914],[551,905],[353,488],[1099,318],[870,958],[909,934],[1048,903],[627,263],[1370,500]];
+const grassClumps = [[492,894],[577,909],[236,401],[1094,284],[822,913],[1010,872],[1188,925],[656,915],[1412,511]];
 const blossoms = [
-  {x:16,y:478,width:210,spread:65,count:18},
-  {x:1090,y:51,width:184,spread:72,count:19},
-  {x:1230,y:487,width:130,spread:60,count:12}
+  {x:420,y:66,width:150,spread:57,count:18},
+  {x:1204,y:357,width:97,spread:52,count:14},
+  {x:985,y:844,width:134,spread:58,count:10}
 ];
 function variation(index, seed) {
   return ((Math.imul(index + seed, 1597334677) ^ Math.imul(index + 17, 3812015801)) >>> 0) / 4294967296;
@@ -13,20 +13,14 @@ function drawWaterMotion(context, seconds) {
   for (let i=0;i<250;i++) {
     const a=(variation(i,12)*Math.PI*2 + seconds*(.09+variation(i,5)*.07))%(2*Math.PI);
     const lane=variation(i,2)*48-24;
-    const x=Math.round(760+(281+lane)*Math.cos(a));
-    const y=Math.round(597+(209+lane)*Math.sin(a));
-    if ((y>700 && Math.abs(x-766)<58) || (y<470 && Math.abs(x-766)<108)) continue;
+    const x=Math.round(750+(312+lane)*Math.cos(a));
+    const y=Math.round(520+(157+lane)*Math.sin(a));
+    if ((y>600 && Math.abs(x-745)<58) || (y<470 && Math.abs(x-745)<108)) continue;
     const pulse=Math.sin(a*5+seconds*2+i);
     if (pulse<0) continue;
     context.fillStyle=pulse>.85?"#ddffffb0":"#5ceeff90";
     context.fillRect(x,y,4+Math.round(pulse*7),2);
     if(pulse>.92) context.fillRect(x+4,y-2,3,5);
-  }
-  for (const [x,y,w,h] of [[80,218,10,54],[1457,495,39,67]]) {
-    for (let i=0;i<36;i++){
-      context.fillStyle=i%2?"#ecffffc0":"#56caffad";
-      context.fillRect(x+Math.floor(variation(i,6)*w),y+Math.floor((variation(i,4)*h+seconds*110)%h),2,7);
-    }
   }
 }
 function inView(x, y, camera, margin = 22) {
@@ -71,7 +65,7 @@ function drawPetals(context, seconds, camera) {
 }
 
 function drawTeaSet(context, seconds, camera, animate) {
-  const x = 607;
+  const x = 623;
   const y = 214;
   if (!inView(x, y, camera)) return;
   context.fillStyle = "#fce9b6";
@@ -90,8 +84,8 @@ function drawTeaSet(context, seconds, camera, animate) {
   }
 }
 
-const insectClearings = [[302,440],[490,268],[1040,247],[1248,489],[483,895],[990,899],[590,615]];
-const flameLights = [[710,226],[825,225],[1187,337],[1349,337],[292,386],[614,600],[914,600],[723,732],[810,732],[1205,731],[1434,731]];
+const insectClearings = [[220,424],[482,225],[1000,236],[1250,430],[455,852],[940,882],[578,493]];
+const flameLights = [[766,159],[840,162],[311,269],[390,230],[741,462],[699,687],[796,687],[695,517],[791,510],[1176,686],[1266,695],[319,726]];
 function drawBreezeLife(context, seconds, camera) {
   for (const [i, [ox, oy]] of insectClearings.entries()) {
     for (let wing = 0; wing < 2; wing += 1) {

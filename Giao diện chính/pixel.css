@@ -22,3 +22,11 @@ body.exploration .artifact-heading h2{font-size:clamp(18px,2.45vw,29px);line-hei
  body.exploration .gallery-stairs,body.exploration .gallery-sign{font-size:clamp(8px,2.25cqw,12px);padding:5px 8px}
  .game-archive:not([data-mode=chronicle]) .artifact-link{font-size:10px}
 }
+
+.map-game .marker[data-door]:not(.tea-marker),.map-game .marker[data-door]:not(.tea-marker):is(:hover,.near,.pinned){
+ font:400 clamp(10px,1.08vw,17px)/1.2 var(--game);width:max-content;min-width:48px;white-space:nowrap;padding:5px;
+ color:#fff2c5;-webkit-text-stroke:4px #28172e;paint-order:stroke fill;
+ text-shadow:0 3px #552736,0 5px 5px #1a1227;
+}
+.map-game .marker[data-door]:not(.tea-marker):is(:hover,.near,.pinned){color:#ffcf54;filter:drop-shadow(0 0 4px #ffb52c)}
+.map-game .marker[data-door]::after{content:"";position:absolute;bottom:-1px;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#ffcf63;box-shadow:0 0 0 2px #442442,inset 2px 2px #fff7b8}
