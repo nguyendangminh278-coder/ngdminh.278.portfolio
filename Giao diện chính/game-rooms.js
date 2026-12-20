@@ -77,7 +77,7 @@ function enterRoom(id, options = {}) {
   clearInputs();
   interior = {
     id, room, actor: { x: 192, y: 213, dx: 0, dy: -1, step: 0 },
-    props: (districts[id] || id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
+    props: (id==="projects" || districts[id] || id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
   };
   markDiscovery("rooms", id);
   for (const point of mapPoints) point.marker.hidden = true;
@@ -95,6 +95,7 @@ function enterRoom(id, options = {}) {
   roomBack.hidden = false;
   document.body.dataset.room = id;
   regionName.textContent = room.name;
+  if(id==="projects")enterGuild();
   if (districts[id]) enterDistrict();
   if (id === "work") enterSky(options.future);
   if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
@@ -147,6 +148,7 @@ function nearestRelic() {
 }
 
 function interiorInteraction() {
+  if(interior.panel)return interior.panel.querySelector(".posting")?.click();
   if (interior.zone) return choosePath(Math.max(0,interior.current));
   if (interior.sky) return inspectSky();
   if (interior.id === "certificates" && atStairs()) return changeFloor();
@@ -166,6 +168,7 @@ function walkInside(x, y) {
 }
 
 function moveInRoom(dx, dy, dt) {
+  if(interior.panel)return navigatePanel(dx,dy);
   if (interior.zone) return walkDistrict(dx,dy,dt);
   if (interior.sky) return moveSky(dx || -dy,dt);
   if (interior.id === "certificates") return galleryMove(dx,dy,dt);
@@ -243,6 +246,7 @@ function drawRelic(context, prop, time, highlighted) {
 }
 
 function renderRoom(time) {
+  if(interior.panel)return drawPanel();
   if (interior.zone) return drawDistrict(time);
   if (interior.sky) return paintSky(time);
   if (interior.id === "certificates") return renderGallery(time);

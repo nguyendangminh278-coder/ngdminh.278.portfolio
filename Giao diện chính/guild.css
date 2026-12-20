@@ -1,0 +1,35 @@
+[data-room=projects] .map-controls,[data-room=skills] .map-controls{display:none}
+.guild-panel{position:absolute;inset:var(--nav-height,60px) 0 12px;margin:auto;width:min(1060px,96vw);max-height:780px;display:grid;grid-template-columns:minmax(185px,23%) 1fr;grid-template-rows:auto minmax(0,1fr);gap:14px;pointer-events:auto;padding:14px 16px 20px}
+.guild-panel h2{justify-self:center;margin:0;grid-column:1/-1;color:#ffe898;font:400 clamp(22px,3vw,40px)/1.25 var(--game);text-shadow:0 4px #b7502e,0 7px #391e30;-webkit-text-stroke:4px #351a29;paint-order:stroke fill}
+.guild-tabs{display:flex;flex-direction:column;gap:8px;justify-content:center;overflow:auto;padding:4px}
+.guild-tabs button{display:flex;align-items:center;gap:9px;padding:12px 10px 17px;clip-path:var(--cut);font:400 clamp(11px,1.05vw,14px)/1.4 var(--game);text-align:left;color:#fff4db;background:linear-gradient(#a46b83 8%,#543452 8% 83%,#312039 83%);border:0}
+.guild-tabs button:is(:focus-visible,:hover,[aria-pressed=true]){color:#4c2529;background:linear-gradient(#fff0b5 9%,#ffbe58 9% 84%,#be5832 84%)}
+.guild-tabs small{margin-left:auto}
+.postings{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:safe center;overflow:auto;overscroll-behavior:contain;
+ padding:clamp(14px,2vw,27px);gap:clamp(12px,2vw,24px);
+ background:repeating-linear-gradient(0deg,#170d1d35 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,#5b3031 0 36px,#45212b 36px 40px,#693434 40px 42px);
+ border:7px solid #a36245;box-shadow:inset 0 0 0 4px #321825,0 0 0 3px #efb466,0 0 0 8px #31192a;scrollbar-color:#f1b160 #412138
+}
+.posting{position:relative;display:flex;flex-direction:column;gap:8px;align-items:center;padding:16px 12px 12px;justify-content:center;color:#532732;background:linear-gradient(105deg,#e2ae6c,#fff1bf 16%,#f8de9c 88%,#d69a56);border:0;clip-path:var(--cut);transform:rotate(-1deg);transition:transform .15s}
+.posting:nth-child(even){transform:rotate(1.5deg)}
+.posting:is(:hover,:focus-visible){transform:translateY(-4px);background:#fff3ca}
+.posting:before{content:"";position:absolute;top:2px;width:12px;height:10px;background:#f46441;box-shadow:inset 3px 3px #ffc481,2px 3px #7f2925,4px 5px #86453580}
+.posting.visited:before{background:#32b990;box-shadow:2px 3px #276758}
+.poster{overflow:hidden;width:100%;height:clamp(72px,15vh,155px);display:grid;place-items:center;background:#412440;border:3px solid #844933}
+.poster img{width:100%;height:100%;max-height:100%;object-fit:contain;min-width:0}
+.poster .relic-icon{width:70px}
+.posting strong{font:400 clamp(12px,1.2vw,17px)/1.35 var(--game)}
+.posting small{font-weight:700;letter-spacing:.08em}
+.posting span{font-weight:800;color:#99452e}
+@media(max-width:750px),(max-height:520px){
+ .guild-panel{grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr);padding:4px 8px 10px;gap:10px}
+ .guild-tabs{flex-direction:row;justify-content:safe center;gap:3px}
+ .guild-tabs button{flex:1;flex-direction:column;justify-content:center;text-align:center;font-size:10px;padding:8px 4px 11px;gap:4px;min-width:54px}
+ .guild-tabs small{display:none}
+ .posting{padding:16px 6px 9px;gap:5px}
+ .posting small,.posting span{font-size:10px}
+ .poster{height:clamp(62px,12vh,110px)}
+ .postings{border-width:4px;padding:12px;gap:9px;box-shadow:0 0 0 2px #ffcf72}
+}
+@media(max-height:520px){.guild-tabs .relic-icon{display:none}.guild-panel h2{display:none}.guild-panel{grid-template-rows:auto minmax(0,1fr)}.postings{grid-template-columns:repeat(3,minmax(0,1fr))}}

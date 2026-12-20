@@ -1,0 +1,59 @@
+const questIcons=[2,0,1,8,5];
+function guildFrame(title,css){
+  const panel=node("section","","guild-panel "+css);
+  panel.append(node("h2",title));
+  interiorMarkers.append(panel);
+  interior.panel=panel;
+  interior.focus=0;
+  return panel;
+}
+function enterGuild(){
+  const panel=guildFrame("Quest Board","quests");
+  const tabs=node("div","","guild-tabs");
+  const board=node("div","","postings");
+  const jobs=interior.room.props;
+  function select(i){
+    interior.focus=i;
+    [...tabs.children].forEach((btn,n)=>btn.setAttribute("aria-pressed",String(n===i)));
+    const id=jobs[i].id;
+    board.replaceChildren();
+    EXHIBITS[id].pages.forEach((item,j)=>{
+      const card=node("button","","posting");
+      const poster=node("div","","poster");
+      if(item.image){
+        const img=node("img");
+        img.alt="";img.src=item.image;
+        poster.append(img);
+      }else poster.append(relicIcon((j+questIcons[i])%9));
+      const count=item.slides?.length;
+      card.append(node("small","Quest "+String(j+1).padStart(2,"0")+(count?" · "+count+" slides":"")),poster,
+        node("strong",item.title),node("span","View quest  →"));
+      card.onclick=()=>{card.classList.add("visited");openExhibit(id,j);};
+      board.append(card);
+    });
+    board.scrollTop=0;
+  }
+  jobs.forEach(({id},i)=>{
+    const tab=node("button");
+    tab.append(relicIcon(questIcons[i]),node("span",EXHIBITS[id].title),node("small",String(EXHIBITS[id].pages.length)));
+    tab.onclick=()=>select(i);
+    tabs.append(tab);
+  });
+  panel.append(tabs,board);
+  select(0);
+}
+function navigatePanel(dx,dy){
+  if(!(dx||dy))return;
+  const tabs=interior.panel.querySelectorAll(".guild-tabs button");
+  const next=(interior.focus+(dx||dy)+tabs.length)%tabs.length;
+  tabs[next].click();tabs[next].focus();
+  clearInputs();
+}
+function drawPanel(){
+  const img=roomImages[interior.room.asset];
+  const w=map.width,h=map.height;
+  canvas.setTransform(1,0,0,1,0,0);
+  const scale=Math.max(w/img.width,h/img.height);
+  canvas.drawImage(img,(w-img.width*scale)/2,(h-img.height*scale)/2,img.width*scale,img.height*scale);
+  pixel(canvas,"#20122c70",0,0,w,h);
+}

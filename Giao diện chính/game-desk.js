@@ -193,11 +193,11 @@ function renderReader() {
   pagePicker.hidden = exhibit.pages.length === 1;
 }
 
-function openExhibit(id) {
+function openExhibit(id,page=0) {
   const exhibit = EXHIBITS[id];
   if (!exhibit) return;
   const isNew = markDiscovery("found", id);
-  reading = { id, page: 0, slide: 0 };
+  reading = { id, page, slide: 0 };
   pagePicker.replaceChildren(...exhibit.pages.map((entry, page) => {
     const option = node("option", entry.title);
     option.value = String(page);
