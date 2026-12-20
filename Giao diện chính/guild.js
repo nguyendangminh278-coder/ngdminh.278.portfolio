@@ -20,11 +20,14 @@ function enterGuild(){
     EXHIBITS[id].pages.forEach((item,j)=>{
       const card=node("button","","posting");
       const poster=node("div","","poster");
+      poster.append(relicIcon((j+questIcons[i])%9));
       if(item.image){
         const img=node("img");
         img.alt="";img.src=item.image;
-        poster.append(img);
-      }else poster.append(relicIcon((j+questIcons[i])%9));
+        img.decode().then(()=>poster.replaceChildren(img)).catch(()=>{
+          // Keep the quest badge when the full archive is unavailable.
+        });
+      }
       const count=item.slides?.length;
       card.append(node("small","Quest "+String(j+1).padStart(2,"0")+(count?" · "+count+" slides":"")),poster,
         node("strong",item.title),node("span","View quest  →"));

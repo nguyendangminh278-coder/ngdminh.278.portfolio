@@ -406,7 +406,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   const meter=boot.querySelector("progress"), message=boot.querySelector("strong");
   const art=[terrain,avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
     ...["sky","islands","offices","chapters","rest","seoul"].map(skyImage)];
-  const pending=[document.fonts.load("14px Bungee"),...art.map(img=>img.decode())];
+  async function decodeLayer(img){
+    try { await img.decode(); }
+    catch (error) {
+      if (!/^https?:/.test(img.src)) throw error;
+      const retry=new URL(img.src);
+      retry.searchParams.set("retry",Date.now());
+      img.src=retry.href;
+      await img.decode();
+    }
+  }
+  const pending=[document.fonts.load("14px Bungee"),...art.map(decodeLayer)];
   let loaded=0;
   const results=await Promise.allSettled(pending.map(async ready=>{
     await ready;
