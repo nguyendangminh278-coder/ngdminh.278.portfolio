@@ -22,7 +22,7 @@ async function run() {
     assert(await page.evaluate(() => !canWalk(1530, 310) && canWalk(745, 735) && !canWalk(537, 479)));
     const view = page.locator(".map-view");
     assert.deepEqual(await view.boundingBox(), { x: 0, y: 0, width: 1440, height: 900 });
-    assert.equal(await page.getByRole("navigation", { name: "Địa điểm trên bản đồ" }).getByRole("button").count(), 6);
+    assert.equal(await page.getByRole("navigation", { name: "Map destinations" }).getByRole("button").count(), 6);
 
     // A glint at the entrance opens a room even when the player is far from it.
     assert.equal(await page.locator('[data-door="about"]').evaluate((door) => getComputedStyle(door).backgroundColor), "rgba(0, 0, 0, 0)");
@@ -34,7 +34,7 @@ async function run() {
       await page.waitForFunction(() => document.querySelector(".artifact-image img")?.naturalWidth > 0);
       await page.keyboard.press("Escape");
     }
-    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    await page.getByRole("button", { name: "Exit", exact: true }).click();
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
 
     const steps = [];
@@ -60,7 +60,7 @@ async function run() {
       assert(result.leadFrames > 3 && result.catBlocked === 0 && result.entered, id + " cat guide did not complete safely");
       await page.waitForFunction((name) => interior?.id === name, id);
       steps.push(places[id]);
-      await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+      await page.getByRole("button", { name: "Exit", exact: true }).click();
       assert(await page.evaluate(() => canWalk(player.x, player.y)));
     }
 
@@ -78,7 +78,7 @@ async function run() {
     }
     await walk("ArrowUp", () => interior?.id === "contact");
     await page.waitForFunction(() => interior?.id === "contact");
-    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    await page.getByRole("button", { name: "Exit", exact: true }).click();
     await walk("ArrowDown", () => player.y >= 755);
     await walk("ArrowRight", () => player.x > 1055);
     await walk("ArrowDown", () => player.y > 780);
@@ -119,10 +119,10 @@ async function run() {
     await walk("ArrowUp", () => interior.upper);
     await inspectFloor(3);
     await walk("ArrowDown", () => !interior.upper);
-    await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
+    await page.getByRole("button", { name: "Exit", exact: true }).click();
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
     await page.keyboard.press("j");
-    await page.getByRole("heading", { name: "Nhật ký khám phá" }).waitFor();
+    await page.getByRole("heading", { name: "Discovery Journal" }).waitFor();
     assert.equal(await page.locator("#discovery-count").textContent(), "22/42");
     await page.keyboard.press("Escape");
 
@@ -141,11 +141,11 @@ async function run() {
       [4,5,6,7,8].every(n=>skyGround(n)>skyGround(n-1))));
     await page.keyboard.press("e");
     await page.locator(".spread").waitFor();
-    assert.equal(await page.locator("#entry-title").textContent(), "Đỉnh HỌC IZ");
+    assert.equal(await page.locator("#entry-title").textContent(), "HỌC IZ Summit");
     await page.keyboard.press("ArrowLeft");
     assert.equal(await page.locator(".memory").count(), 3);
     await page.locator("#page-picker").selectOption("0");
-    assert.equal(await page.locator("#entry-title").textContent(), "Tiệm sách nhỏ");
+    assert.equal(await page.locator("#entry-title").textContent(), "The Little Bookshop");
     await page.locator("#page-next").click();
     await page.locator("#page-next").click();
     await page.locator(".memory").click();
@@ -186,13 +186,13 @@ async function run() {
     await mobile.waitForFunction(() => typeof terrainReady !== "undefined" && terrainReady);
     assert.deepEqual(await mobile.locator(".map-view").boundingBox(), { x: 0, y: 0, width: 390, height: 844 });
     for (const name of Object.values(places)) {
-      assert(await mobile.getByRole("navigation", { name: "Địa điểm trên bản đồ" }).getByRole("button", { name, exact: true }).isVisible());
+      assert(await mobile.getByRole("navigation", { name: "Map destinations" }).getByRole("button", { name, exact: true }).isVisible());
     }
     await mobile.locator('[data-travel="about"]').tap();
     await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "about");
     await mobile.waitForFunction(() => interior?.id === "about");
 
-    await mobile.getByRole("button", {name:"Ra ngoài"}).tap();
+    await mobile.getByRole("button", {name:"Exit"}).tap();
     await mobile.locator('[data-travel="certificates"]').tap();
     await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "certificates");
     await mobile.locator(".gallery-stairs:not(.pmo-wing)").tap();
@@ -208,7 +208,7 @@ async function run() {
     await mobile.waitForFunction(() => interior.sky.pos===7);
     await mobile.locator(".sky-inspect").tap();
     await mobile.locator("#page-next").tap();
-    assert.equal(await mobile.locator("#entry-title").textContent(),"Hẹn ở Seoul");
+    assert.equal(await mobile.locator("#entry-title").textContent(),"See You in Seoul");
     await mobile.locator(".memory").tap();
     await mobile.waitForFunction(() => interior.sky.scene==="future");
     await mobile.locator(".sky-inspect").tap();

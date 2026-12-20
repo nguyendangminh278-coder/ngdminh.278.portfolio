@@ -26,7 +26,7 @@ const portfolioData = {
             { label: "Slide", url: "https://github.com/nguyendangminh278-coder/ngdminh.278.portfolio/blob/17cac8fedd5745d64c2e89032604f7dd1d3d3397/layout3/%5BGDOC%20-%20SAME%5D%20Ch%E1%BB%91t/%5BGDOC%5D%20Slide.pdf" },
             { label: "Proposal", url: "https://github.com/nguyendangminh278-coder/ngdminh.278.portfolio/blob/17cac8fedd5745d64c2e89032604f7dd1d3d3397/layout3/%5BGDOC%20-%20SAME%5D%20Ch%E1%BB%91t/%5BGDOC%20-%20SAME%5D%20proposal%20v%C3%B2ng%201.pdf" },
             { label: "Pipeline", url: "https://github.com/nguyendangminh278-coder/ngdminh.278.portfolio/blob/17cac8fedd5745d64c2e89032604f7dd1d3d3397/layout3/%5BGDOC%20-%20SAME%5D%20Ch%E1%BB%91t/%5BGDOC%20-%20SAME%5D%20Pipeline%20v%C3%A0%20Ki%E1%BA%BFn%20tr%C3%BAc%20h%E1%BB%87%20th%E1%BB%91ng.docx.pdf" },
-            { label: "Mô hình kinh doanh", url: "https://github.com/nguyendangminh278-coder/ngdminh.278.portfolio/blob/17cac8fedd5745d64c2e89032604f7dd1d3d3397/layout3/%5BGDOC%20-%20SAME%5D%20Ch%E1%BB%91t/%5BGDOC%20-%20SAME%5D%20M%C3%B4%20h%C3%ACnh%20kinh%20doanh%20v%C3%A0%20duy%20tr%C3%AC%20c%E1%BB%A7a%20L-AI.docx.pdf" }
+            { label: "Business model", url: "https://github.com/nguyendangminh278-coder/ngdminh.278.portfolio/blob/17cac8fedd5745d64c2e89032604f7dd1d3d3397/layout3/%5BGDOC%20-%20SAME%5D%20Ch%E1%BB%91t/%5BGDOC%20-%20SAME%5D%20M%C3%B4%20h%C3%ACnh%20kinh%20doanh%20v%C3%A0%20duy%20tr%C3%AC%20c%E1%BB%A7a%20L-AI.docx.pdf" }
         ]
       },
       {
@@ -150,18 +150,18 @@ DANH SÁCH DOANH NGHIỆP
     {
       url: "https://nguyendangminh278-coder.github.io/reader-bandosao-tuvi/",
       badge: "🌐",
-      title: "Trang web tử vi",
-      desc: "Website xem tử vi và trải nghiệm nội dung chiêm tinh.",
+      title: "Astrology website",
+      desc: "Horoscopes and astrology content.",
       linkText: "nguyendangminh278-coder.github.io/reader-bandosao-tuvi/ ↗",
       l7Icon: "✩",
       l7ColorClass: "violet",
-      l7ShortText: "Trang web tử vi"
+      l7ShortText: "Astrology website"
     },
     {
       url: "https://nguyendangminh278-coder.github.io/prompt_and_html_collection_by_LiMiE/?fbclid=IwY2xjawPY_6ZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeJ0MsItdeKCFICzqav8JM32gGKfidm75wLyNQpQJLdfe51YF_Ri3zbR23OzU_aem_HkceF47osfz9bte4KsPckQ",
       badge: "💻",
       title: "Prompt & HTML Collection",
-      desc: "Bộ sưu tập prompt và HTML phục vụ học tập, sáng tạo và thử nghiệm giao diện.",
+      desc: "Prompts and HTML for learning, creating and testing interfaces.",
       linkText: "Prompt & HTML collection ↗",
       l7Url: "https://nguyendangminh278-coder.github.io/prompt_and_html_collection_by_LiMiE/",
       l7Icon: "&lt;/&gt;",
@@ -172,7 +172,7 @@ DANH SÁCH DOANH NGHIỆP
       url: "https://superagento.github.io/Student-survey/",
       badge: "📋",
       title: "Student Survey",
-      desc: "Website khảo sát sinh viên, thu thập dữ liệu và hiển thị biểu mẫu trực quan.",
+      desc: "A student survey website with visual forms and data collection.",
       linkText: "superagento.github.io/Student-survey/ ↗",
       l7Icon: "☰",
       l7ColorClass: "amber",
@@ -182,7 +182,7 @@ DANH SÁCH DOANH NGHIỆP
       url: "https://superagento.github.io/canifaS_tr-ng-i-nonstop/",
       badge: "🎨",
       title: "CANIFA S",
-      desc: "Website trình bày concept, hình ảnh và trải nghiệm thương hiệu thời trang.",
+      desc: "A fashion brand website presenting its concept, visuals and brand experience.",
       linkText: "superagento.github.io/canifaS_tr-ng-i-nonstop/ ↗",
       l7Icon: "◫",
       l7ColorClass: "rose",
@@ -193,7 +193,7 @@ DANH SÁCH DOANH NGHIỆP
       badge: "📚",
       title: "IELTS Practice Hub",
       pill: "Group project · 3 people",
-      desc: "Nền tảng luyện tập IELTS trực tuyến được phát triển theo mô hình nhóm 3 người.",
+      desc: "An online IELTS practice platform developed by a team of three.",
       linkText: "ielts-practice-hub.onrender.com ↗",
       l7Url: "https://ielts-practice-hub.onrender.com/",
       l7Icon: "📘",

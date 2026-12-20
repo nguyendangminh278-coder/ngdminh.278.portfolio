@@ -1,5 +1,12 @@
 // Each path is recorded on a 384 × 256 grid, from the entrance to the threshold.
 const districts={
+  about:{
+    banner:"Under the cherry tree",
+    stops:[
+      ["story","Home","My Story",[[192,218],[189,191],[152,174],[117,161],[102,141]]],
+      ["workflow","Guildhall","My Workflow",[[192,218],[189,191],[227,174],[257,161],[279,141]]]
+    ]
+  },
   contact:{
     banner:"Where should we meet?",
     stops:[
@@ -81,6 +88,10 @@ function drawDistrict(time){
   canvas.setTransform(scale*rect.width/384,0,0,map.height/screen.clientHeight*rect.height/256,rect.left*scale,rect.top*map.height/screen.clientHeight);
   canvas.drawImage(img,0,0,384,256);
   const t=reducedMotion.matches?0:time*.001;
+  if(r.id==="about")for(let i=0;i<27;i++){
+    const u=(i*.437+t*.115)%1;
+    pixel(canvas,"#ffb3c7",100+variation(i,8)*150+Math.sin(i+t*1.5)*9+u*25,37+135*u,2,1);
+  }
   if(r.id==="contact"){
     for(let i=0;i<18;i++){
       const u=(i*.38+t*1.7)%1;

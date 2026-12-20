@@ -3,14 +3,10 @@ const ROOM_HEIGHT = 256;
 const ROOM_EXIT = { x: 192, y: 238 };
 const ROOMS = {
   about: {
-    name: "Thư phòng Trăng", asset: "reading", color: "#1b1025", floor: 124,
-    props: [
-      { id: "story", x: 111, y: 154, shape: "book" },
-      { id: "workflow", x: 273, y: 154, shape: "book" }
-    ]
+    name:"Home & Guildhall", asset:"orchard",props:districts.about.stops.map(([id])=>({id}))
   },
   projects: {
-    name: "Kho bản thảo", asset: "guild", color: "#201725", floor: 119,
+    name: "Quest Guild", asset: "guild", color: "#201725", floor: 119,
     props: [
       { id: "group", x: 70, y: 153, shape: "papers" },
       { id: "personal", x: 157, y: 146, shape: "case" },
@@ -20,10 +16,10 @@ const ROOMS = {
     ]
   },
   work: {
-    name: "Hành trình trên mây", props: skyStops
+    name: "Sky Journey", props: skyStops
   },
   skills: {
-    name: "Xưởng tinh thạch", asset: "skills", color: "#151027", floor: 120,
+    name: "Skill Shrine", asset: "skills", color: "#151027", floor: 120,
     props: [
       { id: "systems", x: 90, y: 153, shape: "crystal" },
       { id: "creator", x: 192, y: 146, shape: "radio" },
@@ -31,7 +27,7 @@ const ROOMS = {
     ]
   },
   certificates: {
-    name: "Phòng trưng bày", asset: "gallery", color: "#201421",
+    name: "Trophy Hall", asset: "gallery", color: "#201421",
     props: trophies
   },
   contact: {
@@ -103,7 +99,7 @@ function enterRoom(id, options = {}) {
   if (id === "work") enterSky(options.future);
   if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
   updateDestinations();
-  status.textContent = interior.sky ? "Dùng phím mũi tên để đi, nhấn E để khám phá." : "Đến gần một đồ vật rồi nhấn E.";
+  status.textContent = interior.sky ? "Use arrows to walk and E to explore." : "Choose an item or approach it and press E.";
   if (!options.deep) history.replaceState(null, "", "#" + id);
   if(id==="work" && !options.deep) warpClouds(); else playThreshold();
   resizeCamera();
@@ -290,6 +286,6 @@ function renderRoom(time) {
     pixel(canvas, "#f2b56a", 187, 245, 10, 1);
     pixel(canvas, "#f2b56a", 190, 247, 4, 1);
   }
-  const prompt = near ? "E · " + EXHIBITS[near.id].title : nearRoomExit() ? "E hoặc ↓ · Ra ngoài" : "Đến gần một đồ vật rồi nhấn E.";
+  const prompt = near ? "E · " + EXHIBITS[near.id].title : nearRoomExit() ? "E or ↓ · Exit" : "Choose an item or approach it and press E.";
   if (status.textContent !== prompt) status.textContent = prompt;
 }

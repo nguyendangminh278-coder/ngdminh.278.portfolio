@@ -1,38 +1,38 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2630">
-<meta name="description" content="Khám phá những câu chuyện, bản thảo và kỷ vật của Nguyễn Đăng Minh trong một thế giới pixel.">
-<title>Khám phá · Dang Minh Diaries</title>
+<meta name="description" content="Explore Nguyễn Đăng Minh’s stories, projects and keepsakes in a pixel world.">
+<title>Explore · Dang Minh Diaries</title>
 <link rel="icon" href="../Nền portfolio/assets/logo.png">
-<link rel="stylesheet" href="../aqua-theme.css">
-<link rel="stylesheet" href="world.css">
-<link rel="stylesheet" href="exploration.css">
-<link rel="stylesheet" href="game.css">
-<link rel="stylesheet" href="sky.css?v=book">
-<link rel="stylesheet" href="chronicle.css?v=clouds">
-<link rel="stylesheet" href="pixel.css?v=boot">
-<link rel="stylesheet" href="districts.css">
-<script src="districts.js" defer></script>
-<script src="chronicle.js" defer></script>
-<script src="sky-flight.js?v=clouds" defer></script>
-<script src="../data.js" defer></script>
-<script src="rooms/archive-assets.js" defer></script>
-<script src="rooms/archive-decks.js" defer></script>
+<link rel="stylesheet" href="../aqua-theme.css?v=orchard">
+<link rel="stylesheet" href="world.css?v=orchard">
+<link rel="stylesheet" href="exploration.css?v=orchard">
+<link rel="stylesheet" href="game.css?v=orchard">
+<link rel="stylesheet" href="sky.css?v=orchard">
+<link rel="stylesheet" href="chronicle.css?v=orchard">
+<link rel="stylesheet" href="pixel.css?v=orchard">
+<link rel="stylesheet" href="districts.css?v=orchard">
+<script src="districts.js?v=orchard" defer></script>
+<script src="chronicle.js?v=orchard" defer></script>
+<script src="sky-flight.js?v=orchard" defer></script>
+<script src="../data.js?v=orchard" defer></script>
+<script src="rooms/archive-assets.js?v=orchard" defer></script>
+<script src="rooms/archive-decks.js?v=orchard" defer></script>
 
-<script src="village.js?v=valley" defer></script>
-<script src="world-effects.js?v=valley" defer></script>
-<script src="game-content.js?v=square" defer></script>
-<script src="trophy-art.js?v=pmo" defer></script>
-<script src="gallery.js?v=pmo" defer></script>
-<script src="sky.js?v=clouds" defer></script>
-<script src="game-rooms.js?v=square" defer></script>
-<script src="world-travel.js?v=auto" defer></script>
-<script src="guide-cat.js" defer></script>
-<script src="world.js?v=square" defer></script>
-<script src="game-desk.js?v=book" defer></script>
+<script src="village.js?v=orchard" defer></script>
+<script src="world-effects.js?v=orchard" defer></script>
+<script src="game-content.js?v=orchard" defer></script>
+<script src="trophy-art.js?v=orchard" defer></script>
+<script src="gallery.js?v=orchard" defer></script>
+<script src="sky.js?v=orchard" defer></script>
+<script src="game-rooms.js?v=orchard" defer></script>
+<script src="world-travel.js?v=orchard" defer></script>
+<script src="guide-cat.js?v=orchard" defer></script>
+<script src="world.js?v=orchard" defer></script>
+<script src="game-desk.js?v=orchard" defer></script>
 </head>
 <body class="exploration">
 <div id="boot" role="status" aria-live="polite">
@@ -42,8 +42,8 @@
   <button hidden onclick="location.reload()">Try again</button>
 </div>
 <header class="map-top">
-  <h1 class="game-sr-only">Khám phá Dang Minh Diaries</h1>
-  <nav class="destination-nav" aria-label="Địa điểm trên bản đồ">
+  <h1 class="game-sr-only">Explore Dang Minh Diaries</h1>
+  <nav class="destination-nav" aria-label="Map destinations">
     <button type="button" class="map-zoom" data-travel="about">About Me</button>
     <button type="button" class="map-zoom" data-travel="projects">My Project</button>
     <button type="button" class="map-zoom" data-travel="work">My Work</button>
@@ -52,38 +52,38 @@
     <button type="button" class="map-zoom" data-travel="contact">Contact Me</button>
   </nav>
   <div class="map-tools">
-    <button type="button" id="room-back" class="map-zoom" hidden>Ra ngoài</button>
-    <button type="button" id="wide-camera" class="map-zoom" aria-pressed="true">Góc rộng</button>
-    <button type="button" id="sound-toggle" class="map-zoom" aria-pressed="false">Âm thanh tắt</button>
-    <button type="button" id="open-journal" class="map-zoom journal-button">Nhật ký <span id="discovery-count"></span></button>
+    <button type="button" id="room-back" class="map-zoom" hidden>Exit</button>
+    <button type="button" id="wide-camera" class="map-zoom" aria-pressed="true">Wide view</button>
+    <button type="button" id="sound-toggle" class="map-zoom" aria-pressed="false">Sound off</button>
+    <button type="button" id="open-journal" class="map-zoom journal-button">Journal <span id="discovery-count"></span></button>
   </div>
 </header>
 <main class="map-game">
   <div class="map-view">
-    <canvas id="map" width="900" height="471" aria-label="Thế giới pixel có thể khám phá với phím mũi tên và E" tabindex="0"></canvas>
+    <canvas id="map" width="900" height="471" aria-label="Explore with the arrow keys and E" tabindex="0"></canvas>
     <div id="markers"></div>
     <div id="interior-markers"></div>
     <div id="room-veil" aria-hidden="true"></div>
   </div>
   <footer class="map-controls">
-    <div class="map-location"><strong id="zone-name">Làng Khởi Đầu</strong><span id="map-status" aria-live="polite">Đang tải bản đồ…</span></div>
-    <div class="map-guide"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Đi <span aria-hidden="true">·</span> <kbd>E</kbd> Tương tác <span aria-hidden="true">·</span> <kbd>J</kbd> Nhật ký</div>
-    <div class="touch-controls" aria-label="Điều khiển cảm ứng">
-      <button data-key="ArrowLeft" aria-label="Trái">←</button>
-      <button data-key="ArrowUp" aria-label="Lên">↑</button>
-      <button data-key="ArrowDown" aria-label="Xuống">↓</button>
-      <button data-key="ArrowRight" aria-label="Phải">→</button>
-      <button id="interact">Tương tác</button>
+    <div class="map-location"><strong id="zone-name">Valley Village</strong><span id="map-status" aria-live="polite">Loading map…</span></div>
+    <div class="map-guide"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move <span aria-hidden="true">·</span> <kbd>E</kbd> Interact <span aria-hidden="true">·</span> <kbd>J</kbd> Journal</div>
+    <div class="touch-controls" aria-label="Touch controls">
+      <button data-key="ArrowLeft" aria-label="Left">←</button>
+      <button data-key="ArrowUp" aria-label="Up">↑</button>
+      <button data-key="ArrowDown" aria-label="Down">↓</button>
+      <button data-key="ArrowRight" aria-label="Right">→</button>
+      <button id="interact">Interact</button>
     </div>
   </footer>
   <dialog id="portfolio-dialog" aria-labelledby="entry-title" class="game-archive">
-    <form method="dialog" class="archive-close"><button class="close" aria-label="Đóng" value="close">×</button></form>
+    <form method="dialog" class="archive-close"><button class="close" aria-label="Close" value="close">×</button></form>
     <article id="entry-content"></article>
-    <nav id="page-controls" aria-label="Lật trang" hidden>
-      <button type="button" id="page-prev" class="artifact-link">Trang trước</button>
+    <nav id="page-controls" aria-label="Turn pages" hidden>
+      <button type="button" id="page-prev" class="artifact-link">Previous</button>
       <span id="page-label" aria-live="polite"></span>
-      <select id="page-picker" aria-label="Chọn chương"></select>
-      <button type="button" id="page-next" class="artifact-link">Trang sau</button>
+      <select id="page-picker" aria-label="Choose chapter"></select>
+      <button type="button" id="page-next" class="artifact-link">Next</button>
     </nav>
   </dialog>
 </main>

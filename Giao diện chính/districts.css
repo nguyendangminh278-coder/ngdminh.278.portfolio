@@ -24,3 +24,12 @@ body:is([data-room=contact],[data-room=about]) .map-controls{display:none}
  .district-tab{padding:6px 10px 9px;grid-template-columns:30px 1fr}
  .district-tab .relic-icon{width:24px}
 }
+
+body[data-room=about] .artifact-heading .relic-icon{float:left;width:48px;margin:7px 13px 0 0}
+.album{background:linear-gradient(110deg,#e9bc7c,#ffebc3 12%,#ffeec9 90%,#f2c080);padding:12px;border-radius:5px;box-shadow:0 4px #b08761,0 7px #492238}
+.album .artifact-image{background:transparent;border:0;margin:0;padding:0}
+.album .artifact-image img{border:3px solid #fff8dc;box-shadow:0 4px 0 #623f38}
+.album :is(.artifact-enlarge,.artifact-meta,.artifact-text){color:#382036}
+.album .chapter-art{width:min(55%,280px,33vh);margin:auto;clip-path:var(--cut)}
+.album .artifact-meta{font:400 14px var(--game)}
+.album .artifact-text{line-height:1.6}

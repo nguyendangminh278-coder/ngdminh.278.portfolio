@@ -35,11 +35,11 @@ const player = { x: 745, y: 757, facing: 1, dx: 0, dy: -1, walk: 0, seated: fals
 const teaSeat = { x: 640, y: 233, radius: 54, id: "tea", marker: document.createElement("button") };
 teaSeat.marker.className = "marker tea-marker";
 teaSeat.marker.type = "button";
-teaSeat.marker.textContent = "Bàn trà";
+teaSeat.marker.textContent = "Tea";
 teaSeat.marker.hidden = true;
 teaSeat.marker.addEventListener("click", () => {
   if (player.seated || Math.hypot(player.x - teaSeat.x, player.y - teaSeat.y) <= teaSeat.radius) toggleSeat();
-  else status.textContent = "Đi đến gần bàn trà ở sân My Project.";
+  else status.textContent = "Walk over to the tea table by the guild.";
 });
 markers.append(teaSeat.marker);
 const mapPoints = [...landmarks, teaSeat];
@@ -69,8 +69,9 @@ function createMarker(id) {
   button.type = "button";
   button.textContent = destinationName[id];
   button.hidden = true;
-  button.setAttribute("aria-label", "Vào " + destinationName[id]);
+  button.setAttribute("aria-label", "Enter " + destinationName[id]);
   button.dataset.door = id;
+  if(id==="about")button.title="Home · Guildhall";
   if(id==="contact")button.title="Strategy HQ · Mystic Sanctuary · Creative Studio";
   button.addEventListener("click", () => enterRoom(id, { atDoor: true }));
   markers.append(button);
@@ -178,7 +179,7 @@ function toggleSeat() {
     player.walk = 0;
     player.seated = true;
   }
-  teaSeat.marker.textContent = player.seated ? "Đứng dậy" : "Bàn trà";
+  teaSeat.marker.textContent = player.seated ? "Stand up" : "Tea";
 }
 
 function interact() {
@@ -262,7 +263,7 @@ function updatePlayer(dt) {
     player.x = standingPosition.x;
     player.y = standingPosition.y;
     player.seated = false;
-    teaSeat.marker.textContent = "Bàn trà";
+    teaSeat.marker.textContent = "Tea";
   }
   const distance = 265 * dt / Math.hypot(dx, dy);
   const steps = Math.max(1, Math.ceil(distance / 3));
@@ -355,8 +356,8 @@ function placeMarkers(near) {
 }
 
 function overworldPrompt(near) {
-  if (journey) return "Đi theo mèo · " + destinationName[journey.id];
-  if (near === teaSeat) return player.seated ? "E hoặc phím mũi tên · Đứng dậy" : "E · Ngồi uống trà";
+  if (journey) return "Follow the cat · " + destinationName[journey.id];
+  if (near === teaSeat) return player.seated ? "E or arrow keys · Stand up" : "E · Sit for tea";
   if (near) return destinationName[near.id] || "Tea table";
   return "Follow a path to enter, or pick a destination.";
 }
@@ -378,7 +379,7 @@ function frame(time) {
   }
   if (!region) {
     region = "island";
-    regionName.textContent = "Làng Đảo Tròn";
+    regionName.textContent = "Valley Village";
   }
   const prompt = overworldPrompt(near);
   if (terrainReady && status.textContent !== prompt) status.textContent = prompt;

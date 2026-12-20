@@ -65,7 +65,7 @@ function chime(event) {
 function toggleSound() {
   expedition.sound = !expedition.sound;
   soundButton.setAttribute("aria-pressed", String(expedition.sound));
-  soundButton.textContent = expedition.sound ? "Âm thanh bật" : "Âm thanh tắt";
+  soundButton.textContent = expedition.sound ? "Sound on" : "Sound off";
   if (expedition.sound) chime("select");
 }
 
@@ -109,13 +109,13 @@ function putImage(parent, url, fallback, label) {
   const img = node("img");
   img.alt = label;
   const original = fallback || url;
-  const zoom = linkTo("Xem bản lớn", original, "artifact-enlarge");
+  const zoom = linkTo("View full size", original, "artifact-enlarge");
   img.addEventListener("error", () => {
     if (fallback && img.getAttribute("src") !== fallback) {
       img.src = fallback;
       return;
     }
-    figure.replaceChildren(node("p", "Ảnh gốc hiện không tải được."), zoom);
+    figure.replaceChildren(node("p", "The original image could not load."), zoom);
   });
   img.src = url;
   figure.append(img, zoom);
@@ -132,9 +132,15 @@ function addLinks(parent, items = []) {
 function renderReader() {
   const exhibit = EXHIBITS[reading.id];
   const entry = exhibit.pages[reading.page];
-  const heading = panelHeading(exhibit.kind === "book" ? "Thư phòng · " + exhibit.title : exhibit.title, entry.title);
+  const heading = panelHeading(exhibit.kind === "book" ? "Library · " + exhibit.title : exhibit.title, entry.title);
   heading.dataset.seal = exhibit.seal;
   const sheet = node("section", "", "artifact-sheet");
+  if(exhibit.kind==="book"){
+    heading.prepend(relicIcon(reading.id==="story"?[0,4,6,1,8][reading.page]:5));
+    sheet.classList.add("album");
+    if(!reducedMotion.matches)sheet.animate([{opacity:.45,transform:"translateX(14px)"},{opacity:1,transform:"none"}],{duration:240});
+    if(!entry.image)sheet.prepend(chapterArt([0,1,1,2,4,5,6,7][reading.page-2]));
+  }
   if (entry.subtitle) sheet.append(node("p", entry.subtitle, "artifact-meta"));
   if (entry.text) sheet.append(node("p", entry.text, "artifact-text"));
   if (entry.list) {
@@ -144,7 +150,7 @@ function renderReader() {
   }
   if (entry.tools) {
     const tools = node("ul", "", "artifact-tools");
-    tools.setAttribute("aria-label", "Ứng dụng");
+    tools.setAttribute("aria-label", "Tools");
     for (const item of entry.tools) tools.append(node("li", item));
     sheet.append(tools);
   }
@@ -154,8 +160,8 @@ function renderReader() {
   }
   if (entry.slides?.length > 1) {
     const slides = node("div", "", "subpages");
-    const backward = node("button", "Ảnh trước", "artifact-link");
-    const forward = node("button", "Ảnh sau", "artifact-link");
+    const backward = node("button", "Previous slide", "artifact-link");
+    const forward = node("button", "Next slide", "artifact-link");
     backward.type = forward.type = "button";
     backward.dataset.step = "-1";
     forward.dataset.step = "1";
@@ -169,12 +175,12 @@ function renderReader() {
   if (entry.noteHtml) {
     const details = node("details", "", "archive-brief");
     const sourceText = new DOMParser().parseFromString(entry.noteHtml, "text/html").body.textContent;
-    details.append(node("summary", "Đọc đề bài gốc"), node("p", sourceText.trim()));
+    details.append(node("summary", "VIOD project brief"), node("p", sourceText.trim()));
     sheet.append(details);
   }
   if (entry.evidence?.length) {
     const details = node("details", "", "archive-brief");
-    details.append(node("summary", "Mở tư liệu gốc"));
+    details.append(node("summary", "Original material"));
     for (const item of entry.evidence) putImage(details, item.url, item.fallback, item.label);
     sheet.append(details);
   }
@@ -227,7 +233,7 @@ function journalMap() {
   chart.width = 720;
   chart.height = Math.round(chart.width * worldHeight / worldWidth);
   chart.setAttribute("role", "img");
-  chart.setAttribute("aria-label", "Bản đồ với vị trí của bạn và sáu địa điểm");
+  chart.setAttribute("aria-label", "Your location and six destinations");
   const paint = chart.getContext("2d");
   paint.imageSmoothingEnabled = false;
   paint.fillStyle = "#0b2630";
@@ -253,9 +259,9 @@ function openJournal() {
   reading = null;
   const total = Object.keys(EXHIBITS).length;
   const message = expedition.found.size === total
-    ? "Bạn đã mở mọi kỷ vật trong sáu địa điểm."
-    : "Đi đến cửa, nhấn E để vào và tìm các kỷ vật bên trong.";
-  const heading = panelHeading("Dang Minh Diaries", "Nhật ký khám phá");
+    ? "You found every keepsake across all six destinations."
+    : "Choose a destination or walk through a doorway to explore.";
+  const heading = panelHeading("Dang Minh Diaries", "Discovery Journal");
   const note = node("p", message, "journal-intro");
   const sections = node("ul", "", "journal-rooms");
   for (const [id, room] of Object.entries(ROOMS)) {
@@ -266,10 +272,10 @@ function openJournal() {
     const clues = node("ul", "", "room-discoveries");
     for (const prop of room.props) {
       const found = expedition.found.has(prop.id);
-      clues.append(node("li", found ? EXHIBITS[prop.id].title : "Chưa khám phá", found ? "item-found" : ""));
+      clues.append(node("li", found ? EXHIBITS[prop.id].title : "Undiscovered", found ? "item-found" : ""));
     }
     const isHere = interior?.id === id;
-    const pin = node("button", isHere ? "Bạn đang ở đây" : "Đi đến đây", "artifact-link");
+    const pin = node("button", isHere ? "You are here" : "Go here", "artifact-link");
     pin.type = "button";
     pin.disabled = isHere;
     pin.addEventListener("click", () => {

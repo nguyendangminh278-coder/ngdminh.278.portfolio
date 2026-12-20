@@ -1,16 +1,16 @@
 const STAVIAN_REPORTS = [
-  ["Báo cáo mô phỏng", "https://nguyendangminh278-coder.github.io/sim-report-stavian/?tab=doc-anh"],
-  ["Tin thị trường", "https://radiant-light-2785.github.io/stavian/"]
+  ["Simulation report", "https://nguyendangminh278-coder.github.io/sim-report-stavian/?tab=doc-anh"],
+  ["Market news", "https://radiant-light-2785.github.io/stavian/"]
 ];
 const WORK_JOURNEY = [
-  ["6/2023 – 2/2024", "HSA Education", "Bắt đầu với tư vấn tuyển sinh rồi làm sales độc lập."],
-  ["2/2024 – 8/2024", "HSA Education", "Phụ trách chăm sóc khách hàng và trao đổi với học viên."],
-  ["12/2023 – 8/2024", "HSA Education & HỌC IZ", "Làm nội dung TikTok và phụ trách sự kiện thi thử."],
-  ["8/2024 – 8/2025", "HỌC IZ School", "Quản lý vận hành luyện TSA, hợp tác với HUST. Quy mô nhóm 60 người trong tổng số 250 nhân sự."],
-  ["12/2025 – 3/2026", "ABIT Education", "Team Leader Seeding tại IE English Center."],
-  ["3/2026 – 6/2026", "Cục Thống kê Thành phố", "Cộng tác thống kê và báo cáo kinh doanh."],
-  ["06/2026 – 09/2026", "Stavian Industrial Metal", "Thực tập Phái sinh. Làm báo cáo thống kê, theo dõi tin thị trường và nghiên cứu Quant Trading theo hướng dự đoán giá.", STAVIAN_REPORTS],
-  ["Từ 09/2026", "FPT IS", "Thực tập Phân tích nghiệp vụ ở dự án FPT IS × BIDV, làm việc với sản phẩm test automation."]
+  ["6/2023 – 2/2024", "HSA Education", "I started in admissions advising and then worked in independent sales."],
+  ["2/2024 – 8/2024", "HSA Education", "I handled customer service and student communication."],
+  ["12/2023 – 8/2024", "HSA Education & HỌC IZ", "I created TikTok content and organized mock exams."],
+  ["8/2024 – 8/2025", "HỌC IZ School", "I managed TSA preparation in collaboration with HUST, leading 60 people in an organization of 250."],
+  ["12/2025 – 3/2026", "ABIT Education", "Seeding Team Leader at IE English Center."],
+  ["3/2026 – 6/2026", "City Statistics Office", "I worked on statistics and business reports."],
+  ["06/2026 – 09/2026", "Stavian Industrial Metal", "Derivatives internship. I prepared statistical reports, followed market news and researched predictive models for quantitative trading.", STAVIAN_REPORTS],
+  ["Since 09/2026", "FPT IS", "Business Analyst Intern on the FPT IS × BIDV project, working on test automation products."]
 ];
 const LEGACY_WORK_EVIDENCE = "https://raw.githubusercontent.com/nguyendangminh278-coder/ngdminh.278.portfolio/ab17b0438227cdd0be5436186f2a8060550bcdae/Work/anh/";
 const visualWorkflow = [56, 57].map((n) => ({
@@ -25,17 +25,26 @@ function makeProject(item) {
   const slides = (archiveDecks[item.base] || []).map((slide) => typeof slide === "string" ? { url: slide } : slide);
   return {
     title: item.title,
-    subtitle: slides.length > 1 ? slides.length + " trang" : "",
+    subtitle: slides.length > 1 ? slides.length + " slides" : "",
     image: archivePreview(item.imagePath),
     fallback: item.imagePath,
     slides,
-    noteHtml: item.proposalText,
+    noteHtml: item.proposalText && `VIOD assignment
+Research one of the ten listed companies below. Prepare a deck of up to ten slides and conclude with an overall assessment.
+
+1. Introduce the company, major shareholders and state, private and foreign ownership where relevant.
+2. Describe the management model and major departments.
+3. Describe the board, its proportion of independent directors and any distinctive features.
+4. Identify sustainability and ESG disclosures and the standards used, if any.
+5. Summarize key topics and decisions from the 2025 annual general meeting.
+
+` + item.proposalText.slice(item.proposalText.indexOf("1. Tổng Công ty")) ,
     links
   };
 }
 
 function assetCard(item, title) {
-  return { title, image: archivePreview(item.imagePath), fallback: item.imagePath, links: item.url && item.url !== "#" ? [["Mở tài nguyên", item.url]] : [] };
+  return { title, image: archivePreview(item.imagePath), fallback: item.imagePath, links: item.url && item.url !== "#" ? [["Open resource", item.url]] : [] };
 }
 
 function sourceWorkPage(title, subtitle, note, pages = [], links = []) {
@@ -43,7 +52,7 @@ function sourceWorkPage(title, subtitle, note, pages = [], links = []) {
     title, subtitle, text: note, links,
     evidence: pages.map((page) => {
       const url = LEGACY_WORK_EVIDENCE + page + ".png";
-      return { url: archivePreview(url), fallback: url, label: "Tư liệu " + page };
+      return { url: archivePreview(url), fallback: url, label: "Source " + page };
     })
   };
 }
@@ -63,41 +72,41 @@ const EXHIBITS = {
     pages: [...visualWorkflow, ...journeyPages(0, WORK_JOURNEY.length)]
   },
   group: {
-    title: "Hồ sơ dự án nhóm", seal: "sun", kind: "archive",
+    title: "Team Projects", seal: "sun", kind: "archive",
     pages: portfolioData.projects.group.map(makeProject)
   },
   personal: {
-    title: "Hồ sơ dự án cá nhân", seal: "moon", kind: "archive",
+    title: "Solo Projects", seal: "moon", kind: "archive",
     pages: portfolioData.projects.individual.map(makeProject)
   },
   media: {
-    title: "Trạm truyền thông", seal: "rose", kind: "archive",
+    title: "Social Media", seal: "rose", kind: "archive",
     pages: Object.entries(portfolioData.socialMedia).flatMap(([channel, items]) => items.map((item, i) => assetCard(item, channel[0].toUpperCase() + channel.slice(1) + (items.length > 1 ? " · " + (i + 1) : ""))))
   },
   sites: {
-    title: "Bản đồ website", seal: "teal", kind: "archive",
-    pages: portfolioData.websites.map((item) => ({ title: item.title, text: item.desc, subtitle: item.pill, links: [["Ghé website", item.l7Url || item.url]] }))
+    title: "Websites", seal: "teal", kind: "archive",
+    pages: portfolioData.websites.map((item) => ({ title: item.title, text: item.desc, subtitle: item.pill, links: [["Visit website", item.l7Url || item.url]] }))
   },
   analysis: {
-    title: "Bàn phân tích", seal: "teal", kind: "archive",
+    title: "Data Analysis", seal: "teal", kind: "archive",
     pages: [
-      ...portfolioData.businessAnalysis.filter((item) => item.url !== "#").map((item) => ({ title: item.title, text: "Tệp Power BI (.pbix) của dự án phân tích kinh doanh.", links: [["Mở thư mục Power BI", item.url]] })),
-      { title: "Stavian", text: "Báo cáo mô phỏng và dữ liệu thị trường kim loại.", links: STAVIAN_REPORTS }
+      ...portfolioData.businessAnalysis.filter((item) => item.url !== "#").map((item) => ({ title: item.title, text: "Business analysis project file (.pbix).", links: [["Open Power BI folder", item.url]] })),
+      { title: "Stavian", text: "Simulation report and metal market data.", links: STAVIAN_REPORTS }
     ]
   },
   systems: {
-    title: "Bàn phân tích nghiệp vụ", seal: "teal", kind: "skill",
-    pages: [{ title: "Business Analysis", list: ["Phân tích và mô hình hóa quy trình (BPMN)", "Wireframe và prototype", "Tài liệu yêu cầu hệ thống", "Hệ thống thông tin quản lý (MIS)", "Lập kế hoạch và điều phối giữa các bộ phận"], tools: ["Figma", "Draw.io", "Odoo", "Zoho"] }]
+    title: "Business Analysis", seal: "teal", kind: "skill",
+    pages: [{ title: "Business Analysis", list: ["Process analysis and modeling (BPMN)", "Wireframes and prototypes", "System requirements documentation", "Management information systems (MIS)", "Cross-functional planning and coordination"], tools: ["Figma", "Draw.io", "Odoo", "Zoho"] }]
   },
   creator: {
-    title: "Bàn sáng tạo", seal: "rose", kind: "skill",
-    pages: [{ title: "Content Creator", list: ["Viết nội dung", "Nội dung mạng xã hội, quảng cáo và SEO", "Lập lịch và giữ nhất quán thương hiệu", "Nghiên cứu đối tượng và tìm insight"], tools: ["Canva", "Meta", "TikTok Studio", "YouTube Studio"] }]
+    title: "Creative Studio", seal: "rose", kind: "skill",
+    pages: [{ title: "Content Creator", list: ["Copywriting", "Social media, advertising and SEO content", "Scheduling and brand consistency", "Audience research and insights"], tools: ["Canva", "Meta", "TikTok Studio", "YouTube Studio"] }]
   },
   leader: {
-    title: "La bàn điều phối", seal: "sun", kind: "skill",
+    title: "Team Leadership", seal: "sun", kind: "skill",
     pages: [
-      { title: "Leadership Skills", list: ["Dẫn dắt và điều phối nhóm", "Lập kế hoạch và phân công", "Giao tiếp rõ ràng và lắng nghe", "Quản lý nhân sự và vận hành"] },
-      { title: "Soft Skills", list: ["Quản lý thời gian", "Làm việc dưới áp lực", "Thích ứng", "Giao tiếp trong công việc", "Giải quyết vấn đề"] }
+      { title: "Leadership Skills", list: ["Team leadership and coordination", "Planning and delegation", "Clear communication and listening", "People and operations management"] },
+      { title: "Soft Skills", list: ["Time management", "Working under pressure", "Adaptability", "Workplace communication", "Problem solving"] }
     ]
   },
   letter: {

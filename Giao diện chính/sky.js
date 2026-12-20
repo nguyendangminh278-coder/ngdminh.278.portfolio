@@ -11,32 +11,23 @@ const skySprites = {
   metal: ["offices",971,437,718,450,310]
 };
 const skyStops = [
-  {id:"beginnings", sprite:"market", height:0, name:"HSA Education", role:"Sales",
-    note:"Tôi bắt đầu từ tư vấn tuyển sinh, rồi tự bán sách ôn thi, tư vấn chọn sách và lo cả khâu giao hàng.",
-    pages:[sourceWorkPage("Tư vấn tuyển sinh",WORK_JOURNEY[0][0],WORK_JOURNEY[0][2],[60])]},
-  {id:"support", sprite:"school", height:1.2, name:"HSA & HỌC IZ", role:"Chăm sóc học viên & nội dung",
-    note:"Tôi theo sát tiến độ học của từng bạn, làm nội dung TikTok và tổ chức các đợt thi thử với trung bình 2.000–3.000 thí sinh mỗi đợt.",
-    pages:[sourceWorkPage("Chăm sóc học viên","02/2024 – 08/2024","Tại HSA, tôi sắp lịch học, theo dõi tiến độ và giải đáp thắc mắc của học viên.",[60]),
-      sourceWorkPage("TikTok và các kỳ thi thử","12/2023 – 08/2024","Tôi xây dựng kênh TikTok về kỳ thi TSA cho HỌC IZ và phụ trách tổ chức, truyền thông cho các đợt thi thử HSA.",[61,62])]},
-  {id:"manager", sprite:"castle", height:2.65, name:"HỌC IZ", role:"Quản lý vận hành",
-    note:"Tại HỌC IZ, tôi quản lý đội ngũ 60 người phụ trách vận hành chương trình luyện thi TSA.",
-    pages:[sourceWorkPage("Quản lý tại HỌC IZ",WORK_JOURNEY[3][0],WORK_JOURNEY[3][2],[63])]},
-  {id:"pause", sprite:"rest", height:-.35, name:"Một khoảng nghỉ", role:"Dừng chân",
-    note:"Sau thời gian quản lý ở HỌC IZ, tôi dành một khoảng lặng để nghỉ ngơi và nghĩ xem mình muốn học gì tiếp theo."},
-  {id:"turning", sprite:"mill", height:.12, name:"ABIT Education", role:"Team Leader Seeding",
-    note:"Tôi trở lại với công việc dẫn dắt nhóm seeding tại IE English Center.", pages:journeyPages(4,5)},
-  {id:"statistics", sprite:"bureau", height:1, name:"Cục Thống kê Thành phố", role:"Cộng tác viên thống kê",
-    note:"Tôi bắt đầu làm việc với số liệu thống kê và các báo cáo kinh doanh.",
-    pages:[sourceWorkPage("Thống kê và báo cáo kinh doanh",WORK_JOURNEY[5][0],WORK_JOURNEY[5][2],[64])]},
-  {id:"derivatives", sprite:"metal", height:1.83, name:"Stavian Industrial Metal", role:"Thực tập sinh Phái sinh",
-    note:"Tôi tổng hợp tin thị trường, lập báo cáo định kỳ và nghiên cứu cách dự báo giá kim loại.",
-    pages:[{...journeyPages(6,7)[0],title:"Phái sinh kim loại công nghiệp",text:"Tôi lập báo cáo thống kê và cập nhật thị trường cho phòng ban và ban lãnh đạo. Tôi cũng nghiên cứu mô hình dự báo giá trong giao dịch định lượng.",image:"../assets/logos/stavian-industrial-metal.png"}]},
-  {id:"current", sprite:"lab", height:2.95, name:"FPT IS", role:"Thực tập sinh Phân tích nghiệp vụ",
-    note:"Tôi tham gia dự án FPT IS × BIDV, làm việc với các sản phẩm kiểm thử tự động.",
-    pages:[{...journeyPages(7,8)[0],title:"FPT IS × BIDV",image:"../assets/logos/fpt-is.svg"}]},
-  {id:"future", sprite:"gate", height:3.6, name:"Future", role:"Hướng tới Hàn Quốc",
-    note:"Bên kia cánh cổng là nơi tôi muốn đến để học tập, làm việc và xây dựng cuộc sống của mình."}
-];
+  ["beginnings","market",0,"HSA Education","Sales",0,[60]],
+  ["support","school",1.2,"HSA & HỌC IZ","Student Support & Content",1,[60,61,62]],
+  ["manager","castle",2.65,"HỌC IZ","Operations Manager",3,[63]],
+  ["pause","rest",-.35,"Rest Stop","A short break"],
+  ["turning","mill",.12,"ABIT Education","Seeding Team Leader",4,[]],
+  ["statistics","bureau",1,"City Statistics Office","Statistics Collaborator",5,[64]],
+  ["derivatives","metal",1.83,"Stavian Industrial Metal","Derivatives Intern",6,[],"../assets/logos/stavian-industrial-metal.png"],
+  ["current","lab",2.95,"FPT IS","Business Analyst Intern",7,[],"../assets/logos/fpt-is.svg"],
+  ["future","gate",3.6,"Future","Towards South Korea"]
+].map(([id,sprite,height,name,role,job,evidence,image],i)=>{
+  const note=chapters[i][2];
+  if(job===undefined)return {id,sprite,height,name,role,note};
+  const [date,,text,links]=WORK_JOURNEY[job];
+  const page=sourceWorkPage(role,date,text,evidence,links);
+  if(image)page.image=image;
+  return {id,sprite,height,name,role,note,pages:[page]};
+});
 const lastSky = skyStops.length-1;
 for (const stop of skyStops) {
   EXHIBITS[stop.id] = { title:stop.name+" · "+stop.role, kind:"log", seal:"sun",
@@ -55,16 +46,16 @@ function enterSky(future=false) {
   const ui=document.createElement("div");
   ui.className="sky-ui";
   ui.innerHTML=`
-    <nav class="sky-route" aria-label="Các chặng My Work"></nav>
+    <nav class="sky-route" aria-label="Career stops"></nav>
     <div class="sky-labels"></div>
     <div class="sky-loading" role="status" hidden></div>
     <section class="sky-caption">
-      <button class="sky-cover" aria-label="Đọc nhật ký trên mây"></button>
+      <button class="sky-cover" aria-label="Read the Sky Journal"></button>
       <div class="sky-text" aria-live="polite">
         <div class="sky-date"></div><h2></h2><p></p>
       </div>
       <div class="sky-actions">
-        <button class="sky-prev" aria-label="Chặng trước">←</button>
+        <button class="sky-prev" aria-label="Previous stop">←</button>
         <button class="sky-inspect"></button>
         <button class="sky-next"></button>
       </div>
@@ -91,7 +82,7 @@ function enterSky(future=false) {
     sky.route.append(dot);
     const flag=node("button",name,"sky-flag");
     flag.onclick=()=>sky.pos===i?inspectSky():walkToSky(i);
-    flag.setAttribute("aria-label","Khám phá "+title);
+    flag.setAttribute("aria-label","Explore "+title);
     ui.querySelector(".sky-labels").append(flag);
     return {dot,flag};
   });
@@ -128,11 +119,11 @@ function skyCaption(index) {
   sky.index=index;
   const date=stop.pages?.[0]?.subtitle;
   sky.cover.replaceChildren(chapterArt(index));
-  ui.querySelector(".sky-date").textContent="Chương 0"+(index+1)+"   ·   "+stop.role+(date?"   /   "+(index===1?"2023 – 2024":date):"");
+  ui.querySelector(".sky-date").textContent="Chapter 0"+(index+1)+"   ·   "+stop.role+(date?"   /   "+(index===1?"2023 – 2024":date):"");
   ui.querySelector("h2").textContent=chapters[index][0];
   ui.querySelector("p").textContent=chapters[index][1];
-  sky.inspect.textContent=stop.id==="future"?"Qua cổng Future":stop.id==="pause"?"Ghé trạm nghỉ":"Mở sách";
-  sky.next.textContent=index===lastSky?"Về đầu ↶":"Đi tiếp →";
+  sky.inspect.textContent=stop.id==="future"?"Enter Future":stop.id==="pause"?"Take a break":"Read book";
+  sky.next.textContent=index===lastSky?"Restart ↶":"Onward →";
   sky.prev.disabled=index===0;
   sky.buttons.forEach(({dot,flag},i)=>{
     dot.setAttribute("aria-current",i===index?"step":"false");
@@ -178,11 +169,10 @@ function inspectSky() {
   markDiscovery("found",stop.id);
   const future=stop.id==="future";
   if(future) history.replaceState(null,"","#future");
-  sky.ui.querySelector(".sky-date").textContent=future?"FUTURE HORIZON   ·   SEOUL":"HỌC IZ   /   SAU ĐỈNH ĐẦU TIÊN";
-  sky.ui.querySelector("h2").textContent=future?"Hẹn gặp ở Hàn Quốc":"Nghỉ một chút giữa những tầng mây";
-  sky.ui.querySelector("p").textContent=future?
-    "Tôi muốn tìm một công việc để tích lũy kinh nghiệm thực tế, trau dồi tiếng Hàn và xây dựng hồ sơ học tập. Mục tiêu của tôi là đi du học, rồi sinh sống và làm việc tại Hàn Quốc.":stop.note;
-  sky.inspect.textContent=future?"Trở lại cổng":"Tiếp tục hành trình";
+  sky.ui.querySelector(".sky-date").textContent=future?"FUTURE HORIZON   ·   SEOUL":"HỌC IZ   /   AFTER THE FIRST CLIMB";
+  sky.ui.querySelector("h2").textContent=future?"See You in Seoul":"A pause above the clouds";
+  sky.ui.querySelector("p").textContent=future?chapters[lastSky].slice(2,4).join(" "):stop.note;
+  sky.inspect.textContent=future?"Back to gate":"Continue";
   playThreshold();
   chime("found");
 }
@@ -243,7 +233,7 @@ function paintSky(time) {
   const pending=keys.map(skyImage).filter(img=>!img.naturalWidth);
   sky.loading.hidden=!pending.length;
   if(pending.length){
-    const text=pending.some(img=>img.complete)?"Không tải được cảnh. Hãy tải lại trang.":"Đang tải cảnh trên mây…";
+    const text=pending.some(img=>img.complete)?"Scene unavailable. Reload to try again.":"Loading the sky…";
     if(sky.loading.textContent!==text) sky.loading.textContent=text;
   }
   if(sky.scene){

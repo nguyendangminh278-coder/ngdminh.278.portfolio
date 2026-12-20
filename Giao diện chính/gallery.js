@@ -13,10 +13,10 @@ const trophies = [
   ["word", "Word", "MOS · Microsoft Word 2019", "Microsoft", "../layout6/Portlio/Result54675731235.jpg"],
   ["marketing", "Content", "Content Marketing", "Tomorrow Marketers", "../layout6/Portlio/TM.png"],
   ["ielts", "IELTS", "IELTS Academic", "British Council", "../layout6/8873c142b2616e3f3770.jpg"],
-  ["korean", "Tiếng Hàn", "Tiếng Hàn Level 1", "Văn phòng đại diện Phòng Giáo dục Hàn Quốc tại Việt Nam · 60 giờ", "rooms/credentials/korean.jpg"],
+  ["korean", "Korean", "Korean Level 1", "Korean Education Office in Vietnam · 60 hours", "rooms/credentials/korean.jpg"],
   ["mistalent", "Top 10", "Top 10 MISTalent", "MIS Talent 2025 · E-Mastery", "../layout6/Portlio/Mistalent.png"],
   ["z-final", "1st Runner-up", "1st Runner-up | Z Marketer S6", "Trẻ người nonstop · Biti’s Hunter", "rooms/credentials/z-final.jpg"],
-  ["z-hack", "Runner-up", "Runner-up Hackathon Round | Z Marketer S6", "Á quân · Trẻ người nonstop", "rooms/credentials/z-hack.png"],
+  ["z-hack", "Runner-up", "Runner-up Hackathon Round | Z Marketer S6", "Runner-up · Trẻ người nonstop", "rooms/credentials/z-hack.png"],
   ["scrum","Scrum","Scrum Fundamentals Certified","SCRUMstudy · No. 1218567 · Issued December 18, 2026"],
   ["pendo-pm","Product","Product Management Basics","Pendo / Mind the Product · Exam passed · 96.7%", "rooms/credentials/pmo.png"],
   ["pendo-analytics","Analytics","Product Analytics","Pendo / Mind the Product · Exam passed · 89.1%", "rooms/credentials/pmo.png"],
@@ -26,9 +26,9 @@ const trophies = [
   const page = { image: image || "rooms/credentials/" + id + ".png" };
   if(id==="scrum")page.links=[["Original certificate","https://c46e136a583f7e334124-ac22991740ab4ff17e21daf2ed577041.ssl.cf1.rackcdn.com/Certificate/ScrumFundamentalsCertified-DangMinhNguyen-1218567-20261218.pdf"]];
   if(index>=17)page.text="Exam result recorded on December 19, 2026. No individual credential was available at the time.";
-  if (award) page.links = [...(page.links || []), ["LinkedIn của Minh", linkedInProfile]];
-  if (id.startsWith("z-")) page.links.push(["Z Marketer trên LinkedIn", "https://www.linkedin.com/company/z-marketer-contest"]);
-  EXHIBITS[id] = { title: award ? "Giải thưởng · " + label : "Chứng chỉ · " + label, kind: "gallery", seal: award ? "sun" : "teal", pages: [{ ...page, title, subtitle }] };
+  if (award) page.links = [...(page.links || []), ["Minh on LinkedIn", linkedInProfile]];
+  if (id.startsWith("z-")) page.links.push(["Z Marketer on LinkedIn", "https://www.linkedin.com/company/z-marketer-contest"]);
+  EXHIBITS[id] = { title: award ? "Awards · " + label : (index>=17?"Exam results · ":"Certificates · ") + label, kind: "gallery", seal: award ? "sun" : "teal", pages: [{ ...page, title, subtitle }] };
   return { id, label, award };
 });
 
@@ -37,7 +37,7 @@ function displayGallery(upper, pmo=false) {
   room.upper = upper;
   room.pmo = pmo;
   room.actor = { x:192, y:upper ? 194 : 215, dx:0, dy:-1, step:0 };
-  regionName.textContent = upper ? "Tầng 2 · Giải thưởng" : "Tầng 1 · Chứng chỉ";
+  regionName.textContent = upper ? "Floor 2 · Awards" : "Floor 1 · Certificates";
   interiorMarkers.replaceChildren();
   room.props = [];
   const group = (title, indices, x, y, width, columns, color) => {
@@ -74,11 +74,11 @@ function displayGallery(upper, pmo=false) {
     group("Z Marketer S6", [14], 192, 135, 0, 1, "#ae3649");
     group("Z Marketer S6 · Hackathon", [15], 306, 155, 0, 1, "#528576");
   } else {
-    group("Trí tuệ nhân tạo", [0,1,2,3], 89, 105, 58, 2, "#276d81");
-    group("Phân tích nghiệp vụ", [4,5,6,7], 295, 105, 58, 2, "#7d518d");
+    group("AI", [0,1,2,3], 89, 105, 58, 2, "#276d81");
+    group("Business Analysis", [4,5,6,7], 295, 105, 58, 2, "#7d518d");
     group("MOS", [8,9], 67, 225, 49, 2, "#33659e");
     group("Marketing", [10], 139, 225, 0, 1, "#b84b53");
-    group("Ngoại ngữ", [11,12], 295, 225, 62, 2, "#387357");
+    group("Languages", [11,12], 295, 225, 62, 2, "#387357");
   }
   if(!upper){
     const wing=node("button",pmo?"← Gallery":"PMO →","gallery-stairs pmo-wing");
@@ -87,7 +87,7 @@ function displayGallery(upper, pmo=false) {
   }
   const stairs = document.createElement("button");
   stairs.className = "gallery-stairs";
-  stairs.textContent = upper ? "↓ Chứng chỉ" : "↑ Giải thưởng";
+  stairs.textContent = upper ? "↓ Certificates" : "↑ Awards";
   stairs.onclick = changeFloor;
   place(stairs,192,upper ? 232 : 56);
   resizeGallery();
@@ -244,7 +244,7 @@ function renderGallery(time) {
     p.marker.classList.toggle("seen",expedition.found.has(p.id));
   }
   if(!shown) hero();
-  const prompt = atStairs() ? (upper ? "E · Xuống tầng 1" : "E · Lên tầng 2") :
-    near ? "E · "+EXHIBITS[near.id].pages[0].title : "Chọn cúp để xem hoặc đi đến cầu thang.";
+  const prompt = atStairs() ? (upper ? "E · Downstairs" : "E · Upstairs") :
+    near ? "E · "+EXHIBITS[near.id].pages[0].title : "Pick a trophy or take the stairs.";
   if(status.textContent!==prompt) status.textContent=prompt;
 }

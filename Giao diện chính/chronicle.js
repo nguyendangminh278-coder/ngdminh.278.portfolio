@@ -1,41 +1,41 @@
 // The story and its keepsakes share the original Work Journey evidence.
 const chapters = [
-  ["Tiệm sách nhỏ", "Gói một cuốn sách, gửi đi một mùa thi.",
-   "Tôi bắt đầu ở HSA bằng việc tư vấn tuyển sinh. Mỗi bạn tìm đến với một câu hỏi khác nhau. Đến khi tự bán sách, tôi vừa giúp các bạn chọn tài liệu ôn thi, vừa lo chuyện đóng gói và giao hàng.",
-   "Từ tháng 12/2023 đến tháng 2/2024, tôi còn tuyển thêm người cùng bán sách. Lợi nhuận cá nhân đạt 40%.",
-   "Bán sách độc lập", "50 triệu đồng / tháng", "Sổ đơn hàng"],
-  ["Sau ống kính", "Một chiếc điện thoại và cả lớp học ở bên kia màn hình.",
-   "Ở HSA, tôi sắp lịch học, theo dõi tiến độ và giải đáp thắc mắc của học viên. Với kênh TikTok của HỌC IZ, tôi thử kể chuyện ôn thi TSA bằng những video ngắn.",
-   "Đến mùa thi thử HSA, tôi phụ trách từ lên kế hoạch đến truyền thông. Mỗi đợt có trung bình 2.000–3.000 thí sinh.",
-   "Kênh TikTok", "7.365 người theo dõi", "Lịch học", "Kênh TikTok", "Thi thử"],
-  ["Đỉnh HỌC IZ", "Từ một lịch học đến lịch làm việc của cả đội.",
-   "Trước đây tôi theo sát từng học viên. Khi quản lý đội ngũ 60 người ở HỌC IZ, tôi còn phải nối lịch của đội học thuật, tư vấn và vận hành để các lớp luyện thi TSA chạy đúng kế hoạch.",
-   "Tôi phụ trách cả chiến dịch tuyển sinh và cộng đồng ôn thi. So với năm học 2023–2024, số học viên và doanh thu đều tăng gấp đôi.",
-   "Đội vận hành", "60 thành viên", "Cộng đồng TSA"],
-  ["Một nhịp nghỉ", "Đến đây, mình dừng lại một chút nhé.",
-   "Sau một năm quản lý ở HỌC IZ, tôi dành thời gian nghỉ ngơi. Giữa hai công việc, cuối cùng cũng có chỗ cho một câu hỏi.",
-   "Nếu được bắt đầu học một điều mới, tôi sẽ chọn gì?",
-   "Trạm nghỉ", "Giữa hai mùa thi"],
-  ["Lại cùng một đội", "Tháng mười hai, tôi trở lại với công việc nhóm.",
-   "Tôi đến ABIT Education và nhận vai trò Team Leader Seeding tại IE English Center.",
-   "Lần này, công việc của tôi xoay quanh những cuộc trò chuyện về việc học tiếng Anh. Sau khoảng nghỉ, tôi lại có một nhóm để cùng làm việc.",
-   "IE English Center", "Team Leader Seeding"],
-  ["Sau những con số", "Một báo cáo bắt đầu từ nhiều lần hỏi lại.",
-   "Doanh nghiệp nào đã gửi báo cáo? Phiếu nào còn thiếu? Tôi theo dõi tiến độ kê khai, liên hệ với từng đơn vị và kiểm tra dữ liệu trước khi tổng hợp.",
-   "Khi những bước ấy cứ lặp lại, tôi tự làm một trang web để tự động hóa một phần công việc thống kê doanh nghiệp.",
-   "Công cụ tự xây dựng", "Web thống kê doanh nghiệp", "Giao diện web"],
-  ["Nhịp giá kim loại", "Hôm nay, điều gì làm giá kim loại thay đổi?",
-   "Ở Stavian Industrial Metal, tôi theo dõi tin thị trường và lập báo cáo thống kê định kỳ cho phòng ban và ban lãnh đạo.",
-   "Từ những bảng giá đã qua, tôi bắt đầu tìm hiểu giao dịch định lượng và nghiên cứu cách dùng mô hình để dự báo giá kim loại.",
-   "Phái sinh", "Báo cáo và tin thị trường"],
-  ["Thử rồi thử lại", "Từ tự động hóa việc của mình đến kiểm thử phần mềm.",
-   "Tại FPT IS, tôi tham gia dự án cùng BIDV với vai trò thực tập sinh Phân tích nghiệp vụ. Nhóm của tôi làm các sản phẩm kiểm thử tự động.",
-   "Tôi đang học cách nhìn một yêu cầu từ phía người dùng, rồi đặt câu hỏi làm sao để kiểm tra phần mềm đã làm đúng điều họ cần.",
-   "Dự án đang tham gia", "FPT IS × BIDV"],
-  ["Hẹn ở Seoul", "Phía bên kia cánh cổng vẫn còn những trang trắng.",
-   "Tôi muốn tìm một công việc để tích lũy kinh nghiệm thực tế. Song song với công việc, tôi sẽ trau dồi tiếng Hàn và xây dựng hồ sơ học tập.",
-   "Đích đến tôi chọn là Hàn Quốc. Tôi muốn đi du học, rồi ở lại sinh sống và làm việc tại đó.",
-   "Dự định", "Du học tại Hàn Quốc"]
+  ["The Little Bookshop","One parcel at a time, a new exam season began.",
+   "I started at HSA, advising students on admissions. Each student came with a different question. When I began selling books on my own, I helped them choose study guides, packed the orders and arranged deliveries.",
+   "From December 2023 to February 2024, I also recruited people to sell books with me. My personal profit margin was 40%.",
+   "Independent sales","VND 50 million in monthly revenue","Order log"],
+  ["Behind the Lens","A phone on a tripod and a classroom on the other side.",
+   "At HSA I scheduled classes, tracked progress and answered students’ questions. On HỌC IZ’s TikTok channel, I turned TSA exam preparation into short videos.",
+   "For HSA mock exams, I handled planning and communications. Each session drew an average of 2,000–3,000 students.",
+   "TikTok","7,365 followers","Class schedule","TikTok","Mock exams"],
+  ["HỌC IZ Summit","From one class schedule to a whole team’s calendar.",
+   "I used to follow each student’s progress. Managing a team of 60 at HỌC IZ meant bringing academic, admissions and operations schedules together to keep TSA classes running on time.",
+   "I also managed recruitment campaigns and the exam prep community. Enrollment and revenue both doubled compared with 2023–2024.",
+   "Operations team","60 members","TSA community"],
+  ["A Quiet Pause","Let’s stop here for a moment.",
+   "After a year of managing operations at HỌC IZ, I took a break. Between jobs I finally had time to ask myself a question.",
+   "If I could start learning something new, what would I choose?",
+   "Rest stop","Between exam seasons"],
+  ["Back Together","In December, I returned to teamwork.",
+   "I joined ABIT Education as the Seeding Team Leader at IE English Center.",
+   "This time, my work revolved around conversations about learning English. After my break, I had a team to work with again.",
+   "IE English Center","Seeding Team Leader"],
+  ["Behind the Numbers","A report starts with a lot of follow-up questions.",
+   "Which businesses had submitted their reports? Which forms were incomplete? I tracked submissions, contacted companies and checked the data before compiling it.",
+   "As the same steps kept coming up, I built a website to automate part of the business statistics workflow.",
+   "My own tool","Business reporting website","Website preview"],
+  ["Metal Markets","What moved metal prices today?",
+   "At Stavian Industrial Metal I followed market news and prepared regular statistical reports for the department and senior management.",
+   "Looking back through price tables led me to quantitative trading and research into predictive models for metal prices.",
+   "Derivatives","Reports and market news"],
+  ["Test, Then Retest","From automating my own work to testing software.",
+   "At FPT IS I joined a project with BIDV as a Business Analyst Intern. Our team works on test automation products.",
+   "I’m learning to look at a requirement from the user’s perspective and ask how to test whether the software does what they need.",
+   "Current project","FPT IS × BIDV"],
+  ["See You in Seoul","Beyond this gate, a few pages are still blank.",
+   "I want to find a job where I can gain practical experience. Alongside work, I plan to improve my Korean and build my academic profile.",
+   "South Korea is my destination. I hope to study there, then stay to live and work.",
+   "Future plans","Study in South Korea"]
 ];
 
 // Miniature pixel item art for the map, book and chapter controls.
@@ -90,8 +90,8 @@ function readChapter(i,step=0){
   const titleNode=node("h2",title);
   titleNode.id="entry-title";
   const date=i===1?"12/2023 – 08/2024":stop.pages?.[0].subtitle;
-  left.append(node("div","Minh  ✦  Nhật ký trên mây","running-title"),chapterArt(i),node("p",line,"speech"));
-  right.append(node("div","Chương 0"+(i+1)+(date?"   /   "+date:""),"folio"),titleNode,
+  left.append(node("div","Minh  ✦  Sky Journal","running-title"),chapterArt(i),node("p",line,"speech"));
+  right.append(node("div","Chapter 0"+(i+1)+(date?"   /   "+date:""),"folio"),titleNode,
     node("strong",stop.name+" · "+stop.role,"byline"),node("p",first),node("p",second));
   const prize=node("div","","prize");
   const detail=node("div");
@@ -107,7 +107,7 @@ function readChapter(i,step=0){
     button.prepend(img);
     button.onclick=()=>{
       const view=node("div","","memory-view");
-      const back=node("button","← Về trang sách");
+      const back=node("button","← Back to book");
       back.onclick=()=>{readChapter(i);archiveBody.querySelectorAll(".memory")[n].focus();};
       const heading=node("h2",captions[n]);heading.id="entry-title";
       view.append(heading,back);
@@ -127,7 +127,7 @@ function readChapter(i,step=0){
     if(page.links) addLinks(shelf,page.links);
   }
   if(i===lastSky || i===3){
-    const jump=node("button",i===3?"Ghé trạm nghỉ":"Qua cổng Future","memory");
+    const jump=node("button",i===3?"Take a break":"Enter Future","memory");
     jump.onclick=()=>{
       dialog.close();
       const sky=interior.sky;
