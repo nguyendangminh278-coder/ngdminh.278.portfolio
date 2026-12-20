@@ -125,10 +125,7 @@ async function run() {
         await page.keyboard.press("Escape");
       }
     };
-    await inspectFloor(13);
-    await page.locator(".pmo-wing").click();
-    await inspectFloor(4);
-    await page.locator(".pmo-wing").click();
+    await inspectFloor(17);
     await walk("ArrowUp", () => interior.upper);
     await inspectFloor(3);
     await walk("ArrowDown", () => !interior.upper);
@@ -238,12 +235,12 @@ async function run() {
     await mobile.getByRole("button", {name:"Exit"}).tap();
     await mobile.locator('[data-travel="certificates"]').tap();
     await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "certificates");
-    await mobile.locator(".gallery-stairs:not(.pmo-wing)").tap();
+    await mobile.locator(".gallery-stairs").tap();
     await mobile.getByRole("button", {name:"Top 10 MISTalent"}).tap();
     await mobile.locator(".artifact-image img").waitFor();
     await mobile.locator(".archive-close button").tap();
-    await mobile.locator(".gallery-stairs:not(.pmo-wing)").tap();
-    assert.equal(await mobile.locator(".gallery-cup").count(),13);
+    await mobile.locator(".gallery-stairs").tap();
+    assert.equal(await mobile.locator(".gallery-cup").count(),17);
     await mobile.goto(game + "?playtest#future");
     await mobile.waitForFunction(() => interior?.sky?.scene==="future" && skyImages.seoul?.naturalWidth);
     await mobile.locator(".sky-inspect").tap();

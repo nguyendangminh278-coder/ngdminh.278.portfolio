@@ -82,3 +82,7 @@ body.exploration .map-top #weather-toggle:hover{color:#9effff}
 .seasons button:first-child{grid-column:1/-1}
 .seasons button[aria-pressed=true]{background:#fabe59;color:#321b39;box-shadow:inset 0 -4px #ce7244}
 .seasons button:is(:hover,:focus-visible){background:#86e4ee;color:#321b39}
+
+body.exploration .gallery-cup:not(.prize){width:9cqw;font-size:clamp(7px,1.12cqw,16px);height:11cqw}
+body.exploration .gallery-sign{font-size:clamp(7px,1.38cqw,18px);padding:.55cqw .8cqw}
+@media(max-width:600px){body.exploration .gallery-cup:not(.prize){height:15cqw;font-size:clamp(6px,1.7cqw,10px)}}

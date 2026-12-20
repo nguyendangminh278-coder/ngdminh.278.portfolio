@@ -32,10 +32,9 @@ const trophies = [
   return { id, label, award };
 });
 
-function displayGallery(upper, pmo=false) {
+function displayGallery(upper) {
   const room = interior;
   room.upper = upper;
-  room.pmo = pmo;
   room.actor = { x:192, y:upper ? 194 : 215, dx:0, dy:-1, step:0 };
   regionName.textContent = upper ? "Floor 2 · Awards" : "Floor 1 · Certificates";
   interiorMarkers.replaceChildren();
@@ -50,7 +49,7 @@ function displayGallery(upper, pmo=false) {
       const marker = document.createElement("button");
       marker.type = "button";
       marker.className = upper ? "gallery-cup prize" : "gallery-cup";
-      marker.textContent = label;
+      marker.textContent = id==="pendo-pm"?"PM":id==="pendo-analytics"?"PA":label;
       marker.setAttribute("aria-label", EXHIBITS[id].pages[0].title);
       marker.title = EXHIBITS[id].pages[0].title;
       marker.addEventListener("click", () => openExhibit(id));
@@ -65,25 +64,17 @@ function displayGallery(upper, pmo=false) {
     element.style.top = y / 256 * 100 + "%";
     interiorMarkers.append(element);
   }
-  if(pmo){
-    regionName.textContent="PMO · Product & delivery";
-    group("Scrum & Cloud",[16,19],89,142,65,2,"#367f91");
-    group("Product exams",[17,18],295,142,65,2,"#8d5269");
-  } else if (upper) {
+  if (upper) {
     group("MISTalent", [13], 78, 155, 0, 1, "#4480a2");
     group("Z Marketer S6", [14], 192, 135, 0, 1, "#ae3649");
     group("Z Marketer S6 · Hackathon", [15], 306, 155, 0, 1, "#528576");
   } else {
-    group("AI", [0,1,2,3], 89, 105, 58, 2, "#276d81");
-    group("Business Analysis", [4,5,6,7], 295, 105, 58, 2, "#7d518d");
-    group("MOS", [8,9], 67, 225, 49, 2, "#33659e");
-    group("Marketing", [10], 139, 225, 0, 1, "#b84b53");
-    group("Languages", [11,12], 295, 225, 62, 2, "#387357");
-  }
-  if(!upper){
-    const wing=node("button",pmo?"← Gallery":"PMO →","gallery-stairs pmo-wing");
-    wing.onclick=()=>{clearInputs();displayGallery(false,!pmo);playThreshold();};
-    place(wing,192,154);
+    group("AI",[0,1,2,3],68,105,43,2,"#276d81");
+    group("MOS",[8,9],134,105,0,1,"#33659e");
+    group("Marketing",[10],46,225,0,1,"#b84b53");
+    group("Languages",[11,12],114,225,43,2,"#387357");
+    group("Business Analysis",[4,5,6,7],295,105,56,2,"#7d518d");
+    group("PMO · Product & delivery",[16,17,18,19],295,225,35,4,"#367f91");
   }
   const stairs = document.createElement("button");
   stairs.className = "gallery-stairs";
@@ -106,8 +97,8 @@ function atStairs() {
 function resizeGallery() {
   const top = document.querySelector(".map-top").getBoundingClientRect().bottom + 6;
   const bottom = document.querySelector(".map-controls").getBoundingClientRect().top - 6;
-  const width = Math.min(screen.clientWidth, (bottom-top)*1.5);
-  const height = Math.min(Math.max(width/1.5, Math.min(460,width*1.1)), bottom-top);
+  const width = Math.min(screen.clientWidth, (bottom-top)*1.68);
+  const height = Math.min(Math.max(width/1.68, Math.min(460,width*1.1)), bottom-top);
   const left = (screen.clientWidth-width)/2;
   const y = top + (bottom-top-height)/2;
   Object.assign(interiorMarkers.style,{width:width+"px", height:height+"px", left:left+"px", top:y+"px"});
@@ -115,7 +106,7 @@ function resizeGallery() {
 function galleryFree(x,y) {
   return (interior.upper || !byRail(x,y)) && x>=21 && x<=363 && y>=52 && y<245 &&
     (y>= (interior.upper ? 115 : 76) || (!interior.upper && Math.abs(x-192)<22)) &&
-    !interior.props.some(p => Math.abs(p.x-x)<15 && y>p.y-22 && y<p.y+2);
+    !interior.props.some(p => Math.abs(p.x-x)<12 && y>p.y-22 && y<p.y+2);
 }
 function galleryMove(dx,dy,dt) {
   const a = interior.actor;
@@ -135,6 +126,8 @@ function paintCup(p,time,selected) {
   canvas.translate(p.x,p.y);
   const aspect = Math.min(1.44,1.5*interiorMarkers.offsetHeight/interiorMarkers.offsetWidth);
   if (interior.upper) canvas.scale(1.55,1.55);
+  else if(p.y>200 && p.x>200)canvas.scale(.78,.84);
+  else if(p.x<160)canvas.scale(.86,.9);
   canvas.scale(Math.sqrt(aspect),1/Math.sqrt(aspect));
   const rect = (color,x,y,w,h) => pixel(canvas,color,x,y,w,h);
   const style=trophyStyle(p.id);
