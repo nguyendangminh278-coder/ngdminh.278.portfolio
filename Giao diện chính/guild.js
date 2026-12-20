@@ -57,3 +57,41 @@ function drawPanel(){
   canvas.drawImage(img,(w-img.width*scale)/2,(h-img.height*scale)/2,img.width*scale,img.height*scale);
   pixel(canvas,"#20122c70",0,0,w,h);
 }
+
+function enterShrine(){
+  const panel=guildFrame("Skill Shrine","shrine");
+  const tabs=node("div","","guild-tabs");
+  const pane=node("section","","skill-pane");
+  pane.setAttribute("aria-live","polite");
+  const skills=interior.room.props.flatMap(({id})=>EXHIBITS[id].pages.map(page=>({id,page})));
+  const seen=new Set();
+  function equip(i){
+    const {id,page}=skills[i];
+    interior.focus=i;
+    [...tabs.children].forEach((btn,j)=>btn.setAttribute("aria-pressed",String(i===j)));
+    seen.add(i);
+    if(skills.every((skill,j)=>skill.id!==id || seen.has(j)))markDiscovery("found",id);
+    const hero=node("div","","skill-hero");
+    hero.append(chapterArt([7,1,2,4][i]),relicIcon([5,1,2,4][i]));
+    const info=node("div","","skill-info");
+    const list=node("ul");
+    page.list.forEach(name=>list.append(node("li",name)));
+    info.append(node("h3",page.title),list);
+    if(page.tools){
+      const tools=node("div","","toolbelt");
+      page.tools.forEach(name=>tools.append(node("span",name)));
+      info.append(node("h4","Toolkit"),tools);
+    }
+    pane.replaceChildren(hero,info);
+    pane.scrollTop=0;
+  }
+  skills.forEach(({page},i)=>{
+    const tab=node("button");
+    tab.append(relicIcon([5,1,2,4][i]),node("span",["Analysis","Creative","Leadership","Soft skills"][i]));
+    tab.setAttribute("aria-label",page.title);
+    tab.onclick=()=>{equip(i);chime("select");};
+    tabs.append(tab);
+  });
+  panel.append(tabs,pane);
+  equip(0);
+}

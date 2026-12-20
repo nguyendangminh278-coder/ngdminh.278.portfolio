@@ -33,3 +33,25 @@
  .postings{border-width:4px;padding:12px;gap:9px;box-shadow:0 0 0 2px #ffcf72}
 }
 @media(max-height:520px){.guild-tabs .relic-icon{display:none}.guild-panel h2{display:none}.guild-panel{grid-template-rows:auto minmax(0,1fr)}.postings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.shrine{max-height:640px}
+.skill-pane{display:flex;align-items:center;gap:5%;padding:clamp(14px,3vw,36px);background:radial-gradient(ellipse at 20% 50%,#553879,#2a1e47 68%);border:3px solid #ffc877;border-radius:10px;box-shadow:0 0 0 6px #351a38,inset 0 0 0 5px #743c64;overflow:auto;color:#fff7e7}
+.skill-hero{width:36%;position:relative;flex:none;filter:drop-shadow(0 5px #211131)}
+.skill-hero .chapter-art{clip-path:var(--cut);box-shadow:inset 0 0 0 4px #f5c274}
+.skill-hero .relic-icon{position:absolute;width:38%;bottom:-13%;left:31%;background:#533363;padding:8%;clip-path:var(--cut)}
+.skill-info h3{font:400 clamp(18px,2.1vw,27px)/1.25 var(--game);color:#ffe782;text-shadow:0 3px #b8464e;margin:0 0 18px}
+.skill-info ul{display:grid;gap:10px;list-style:none;padding:0;font-size:clamp(14px,1.25vw,17px);line-height:1.45}
+.skill-info li{position:relative;padding-left:18px}
+.skill-info li:before{content:"";position:absolute;top:.45em;left:0;width:8px;height:8px;background:#7df3df;box-shadow:inset 2px 2px #d8fff2,1px 1px #2299ad;transform:rotate(45deg)}
+.skill-info h4{font:400 13px var(--game);color:#ffbc87;margin:20px 0 8px}
+.toolbelt{display:flex;flex-wrap:wrap;gap:6px}
+.toolbelt span{font-weight:700;font-size:13px;padding:5px 10px;clip-path:var(--cut);background:#385573;color:#ddfffb}
+@media(max-width:750px) and (orientation:portrait){
+ .shrine{max-height:790px}
+ .skill-pane{flex-direction:column;align-items:stretch;justify-content:safe center;gap:24px}
+ .skill-hero{width:min(17vh,45%);align-self:center}
+ .skill-info h3{text-align:center;margin-bottom:10px}
+ .skill-info ul{gap:6px}
+ .guild-tabs button{font-size:clamp(8px,2.35vw,11px)}
+}
+@media(max-height:550px){.skill-pane{align-items:flex-start}.skill-hero{max-width:28%}.skill-info ul{gap:4px}.skill-info h3{margin-bottom:4px}}

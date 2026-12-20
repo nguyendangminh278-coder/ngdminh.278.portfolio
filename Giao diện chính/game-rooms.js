@@ -77,7 +77,7 @@ function enterRoom(id, options = {}) {
   clearInputs();
   interior = {
     id, room, actor: { x: 192, y: 213, dx: 0, dy: -1, step: 0 },
-    props: (id==="projects" || districts[id] || id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
+    props: (id==="skills" || id==="projects" || districts[id] || id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
   };
   markDiscovery("rooms", id);
   for (const point of mapPoints) point.marker.hidden = true;
@@ -96,6 +96,7 @@ function enterRoom(id, options = {}) {
   document.body.dataset.room = id;
   regionName.textContent = room.name;
   if(id==="projects")enterGuild();
+  if(id==="skills")enterShrine();
   if (districts[id]) enterDistrict();
   if (id === "work") enterSky(options.future);
   if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
