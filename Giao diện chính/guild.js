@@ -1,4 +1,4 @@
-const questIcons=[2,0,1,8,5];
+const questIcons=[7,2,0,1,8,5];
 function guildFrame(title,css){
   const panel=node("section","","guild-panel "+css);
   panel.append(node("h2",title));
@@ -28,6 +28,10 @@ function enterGuild(){
           // Keep the quest badge when the full archive is unavailable.
         });
       }
+      if(id==="repositories"){
+        poster.classList.add("repo-cover");
+        poster.append(node("span",item.text));
+      }
       const count=item.slides?.length;
       card.append(node("small","Quest "+String(j+1).padStart(2,"0")+(count?" · "+count+" slides":"")),poster,
         node("strong",item.title),node("span","View quest  →"));
@@ -42,7 +46,9 @@ function enterGuild(){
     tab.onclick=()=>select(i);
     tabs.append(tab);
   });
-  panel.append(tabs,board);
+  const back=node("button","← Main hall","hall-button");
+  back.onclick=()=>leaveRoom();
+  panel.append(tabs,board,back);
   select(0);
 }
 function navigatePanel(dx,dy){

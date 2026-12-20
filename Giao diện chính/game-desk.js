@@ -135,12 +135,6 @@ function renderReader() {
   const heading = panelHeading(exhibit.kind === "book" ? "Library · " + exhibit.title : exhibit.title, entry.title);
   heading.dataset.seal = exhibit.seal;
   const sheet = node("section", "", "artifact-sheet");
-  if(exhibit.kind==="book"){
-    heading.prepend(relicIcon(reading.id==="story"?[0,4,6,1,8][reading.page]:5));
-    sheet.classList.add("album");
-    if(!reducedMotion.matches)sheet.animate([{opacity:.45,transform:"translateX(14px)"},{opacity:1,transform:"none"}],{duration:240});
-    if(!entry.image)sheet.prepend(chapterArt([0,1,1,2,4,5,6,7][reading.page-2]));
-  }
   if (entry.subtitle) sheet.append(node("p", entry.subtitle, "artifact-meta"));
   if (entry.text) sheet.append(node("p", entry.text, "artifact-text"));
   if (entry.list) {
@@ -197,6 +191,7 @@ function openExhibit(id,page=0) {
   const exhibit = EXHIBITS[id];
   if (!exhibit) return;
   const isNew = markDiscovery("found", id);
+  if(exhibit.kind==="book"){reading=null;showMemories(id);chime("found");return;}
   reading = { id, page, slide: 0 };
   pagePicker.replaceChildren(...exhibit.pages.map((entry, page) => {
     const option = node("option", entry.title);

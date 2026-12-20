@@ -37,7 +37,7 @@ async function run() {
     for (const book of ["My Story", "My Workflow"]) {
       await page.getByRole("button", { name: book, exact: true }).click();
       await page.getByRole("dialog").waitFor();
-      await page.waitForFunction(() => document.querySelector(".artifact-image img")?.naturalWidth > 0);
+      await page.waitForFunction(() => document.querySelector(".source-photo img")?.naturalWidth > 0);
       await page.keyboard.press("Escape");
     }
     await page.getByRole("button", { name: "Exit", exact: true }).click();
@@ -136,14 +136,14 @@ async function run() {
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
     await page.keyboard.press("j");
     await page.getByRole("heading", { name: "Discovery Journal" }).waitFor();
-    assert.equal(await page.locator("#discovery-count").textContent(), "23/42");
+    assert.equal(await page.locator("#discovery-count").textContent(), "23/43");
     await page.keyboard.press("Escape");
 
     const game = pathToFileURL(path.join(__dirname, "..", "Giao diện chính", "index.html")).href;
     await page.goto(game + "?playtest#projects");
     const tabs = page.locator(".guild-tabs button");
     await tabs.first().waitFor();
-    assert.equal(await tabs.count(),5);
+    assert.equal(await tabs.count(),6);
     let projects = 0;
     for (const tab of await tabs.all()) {
       await tab.click();
@@ -155,7 +155,7 @@ async function run() {
         projects++;
       }
     }
-    assert.equal(projects,19);
+    assert.equal(projects,41);
     await page.goto(game + "?playtest#skills");
     await page.locator(".skill-pane").waitFor();
     assert.equal(await tabs.count(),4);

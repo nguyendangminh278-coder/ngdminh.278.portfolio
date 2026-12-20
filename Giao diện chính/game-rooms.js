@@ -8,6 +8,7 @@ const ROOMS = {
   projects: {
     name: "Quest Guild", asset: "guild", color: "#201725", floor: 119,
     props: [
+      { id: "repositories" },
       { id: "group", x: 70, y: 153, shape: "papers" },
       { id: "personal", x: 157, y: 146, shape: "case" },
       { id: "media", x: 232, y: 146, shape: "radio" },

@@ -61,6 +61,28 @@ function journeyPages(start, end) {
   return WORK_JOURNEY.slice(start, end).map(([date, title, text, links]) => ({ title, subtitle: date, text, links }));
 }
 
+const publicRepo = "https://github.com/nguyendangminh278-coder/";
+const repositoryProjects=[
+  ["hmda-2024-big-data-final-project","HMDA 2024","Benchmarking Pandas and PySpark for data analysis and prediction."],
+  ["DataMining","Data Mining","Notebooks for cleaning data, exploring promotions and explaining forecasts."],
+  ["HOCIZ","HỌC IZ School","Class information and learning resources for TSA students."],
+  ["LOP","TSA Class Manager","Class management with Google Apps Script."],
+  ["XTTN-HUST","HUST Admissions","A calculator for the 2026 talent admission route."],
+  ["FIS-ROADMAP-3M","FIS Roadmap","A shared three-month business analysis roadmap with Firebase sync."],
+  ["planner","Weekly Planner","A pastel calendar with nested tasks and Firebase sync."],
+  ["foreign","Language Notebook","Vocabulary and grammar notes organized by topic."],
+  ["takenote","HAN Study","A bilingual dashboard for university coursework."],
+  ["Base","BaseCRM","A strategy and go-to-market report."],
+  ["doanhnghiep","Business Directory","A directory of companies."],
+  ["quanliteam-ABIT","ABIT Team Dashboard","A dashboard for coordinating team activities."],
+  ["IE","LiM_E IELTS Prep","IELTS practice and mock exams."],
+  ["teacher-day-3d-adventure","Teacher’s Day Adventure","A pixel adventure for Vietnamese Teachers’ Day."],
+  ["8.3","University Wrapped","A mobile adaptation of the original Canva design."],
+  ["flower","Hoa Kiều Linh","A flower landing page with a dark visual theme."],
+  ["tutien","Sword Formation","An interactive sword formation."],
+  ["SuperAgentoMagicalExpialidocious","GDGoC Hackathon","The team’s 2026 proposal draft."],
+  ["ngdminh.278.portfolio","Dang Minh Diaries","The code and artwork behind this village."]
+].map(([repo,title,text])=>({title,text,subtitle:"GitHub · "+repo,links:[["View on GitHub",publicRepo+repo]]}));
 const EXHIBITS = {
   story: {
     title: "My Story", seal: "moon", kind: "book", pages: ["Role in Life", "My Family", "Life Journey", "My Hobby", "My Personality"].map(
@@ -94,6 +116,7 @@ const EXHIBITS = {
       { title: "Stavian", text: "Simulation report and metal market data.", links: STAVIAN_REPORTS }
     ]
   },
+  repositories:{title:"GitHub",seal:"moon",kind:"archive",pages:repositoryProjects},
   systems: {
     title: "Business Analysis", seal: "teal", kind: "skill",
     pages: [{ title: "Business Analysis", list: ["Process analysis and modeling (BPMN)", "Wireframes and prototypes", "System requirements documentation", "Management information systems (MIS)", "Cross-functional planning and coordination"], tools: ["Figma", "Draw.io", "Odoo", "Zoho"] }]
@@ -127,3 +150,13 @@ const EXHIBITS = {
       ["Instagram","https://www.instagram.com/rinteru_d/"],["TikTok","https://www.tiktok.com/@limiedemo1"]]}]
   }
 };
+
+EXHIBITS.group.pages.push(
+  {title:"FPT IS × BIDV",text:"I documented business flows and requirements and worked on testing for BIDV’s card system."},
+  {title:"HSA Online Mock Exams",text:"I led a team of five running online mock exams for 2,000–3,000 students each month."}
+);
+EXHIBITS.sites.pages.push({title:"HỌC IZ · TSA",text:"Class schedules and study information for students.",links:[["Open school site","https://nguyendangminh278-coder.github.io/HOCIZ/"]]});
+for(const [i,repo] of ["reader-bandosao-tuvi","prompt_and_html_collection_by_LiMiE","Student-survey"].entries()){
+  EXHIBITS.sites.pages[i].links.push(["GitHub",publicRepo+repo]);
+}
+EXHIBITS.analysis.pages[1].links=[...STAVIAN_REPORTS,["GitHub",publicRepo+"sim-report-stavian"]];
