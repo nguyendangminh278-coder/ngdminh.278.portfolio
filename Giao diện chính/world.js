@@ -349,7 +349,7 @@ const signPosition = {
   contact:[745,424],certificates:[1310,634],skills:[158,580]
 };
 function placeMarkers(near) {
-  const navFloor = document.querySelector('.map-top').offsetHeight + 23;
+  const navFloor = document.querySelector('.map-top').offsetHeight + (touchLayout.matches || screen.clientWidth<=680 ? 60 : 23);
   const scaleX = screen.clientWidth / camera.width;
   const scaleY = screen.clientHeight / camera.height;
   for (const point of mapPoints) {

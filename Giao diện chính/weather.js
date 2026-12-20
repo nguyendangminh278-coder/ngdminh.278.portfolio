@@ -29,7 +29,11 @@ const valleyWeather = (() => {
     darkness = automatic ? Math.min(1, Math.max(0, (dusk-5.5)/1.5)) : 0;
     twilight = automatic ? Math.max(0,1-Math.abs(dusk-5.6)/1.4) : 0;
     const stamp = clock.toISOString().slice(11,16);
-    toggle.textContent = !automatic ? selection : temp == null ? "Weather" : Math.round(temp) + "°C";
+    const condition = code>=95 ? "Storm" : code>=71 && code<=77 || code===85 || code===86 ? "Snow" :
+      code>=51 ? "Rain" : code>=45 ? "Fog" : code>=2 ? "Cloudy" : "Clear";
+    const actual = temp == null ? "Offline" : Math.round(temp)+"°C · "+condition;
+    toggle.textContent = "Hanoi  "+stamp+"  ·  "+actual+(!automatic ? "  /  "+selection : "");
+    toggle.setAttribute("aria-label","Weather and seasons · "+toggle.textContent);
     menu.querySelector("h2").textContent = "Hanoi · " + stamp;
     menu.querySelector("#forecast").textContent = temp == null ? "Using the local calendar" :
       temp + "°C · " + (wet ? "Rain" : temp <= 10 ? "Cold" : temp <= 22 ? "Cool" : temp < 29 ? "Warm" : "Hot");
@@ -66,9 +70,9 @@ const valleyWeather = (() => {
   }).observe(document.body,{attributes:true,attributeFilter:["data-room"]});
   update();
   refresh();
-  setInterval(update, 60000);
+  setInterval(update, 10000);
   setInterval(refresh, 900000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { update(); refresh(); } });
 
   // Recolour foliage once per season, leaving paths, roofs and water intact.
   function landscape(image) {
