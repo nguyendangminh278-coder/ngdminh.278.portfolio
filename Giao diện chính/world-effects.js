@@ -124,8 +124,8 @@ function drawWorldEffects(context, time, camera, width, height, animate) {
   if (animate) {
     drawWaterMotion(context, seconds, width, height);
     drawGrass(context, seconds, camera);
-    drawPetals(context, seconds, camera);
-    drawBreezeLife(context, seconds, camera);
+    if(valleyWeather.season === "spring") drawPetals(context, seconds, camera);
+    if(valleyWeather.season !== "winter") drawBreezeLife(context, seconds, camera);
     drawLanternGlow(context, seconds, camera);
   }
   drawTeaSet(context, seconds, camera, animate);

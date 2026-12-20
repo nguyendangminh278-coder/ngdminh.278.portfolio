@@ -39,3 +39,25 @@ body:has(#boot:not(.ready)) :is(.map-game,.map-top){visibility:hidden}
 #boot progress::-webkit-progress-bar{background:#281731}
 #boot progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#72eaca 0 12px,#329e95 12px 15px)}
 #boot button{font:inherit;color:#38223c;background:#ffcd70;padding:10px 22px;clip-path:var(--cut)}
+
+@media(max-width:530px){
+ .map-top .destination-nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:0}
+ .map-top .map-tools{gap:0}
+ .map-top .map-tools .map-zoom{padding-inline:5px}
+}
+[data-room] #weather-toggle{display:none}
+#weather{
+ position:fixed;inset:var(--nav-height,60px) 12px auto auto;margin:0;box-sizing:border-box;
+ width:min(314px,calc(100vw - 24px));max-height:calc(100dvh - var(--nav-height,60px) - 14px);
+ padding:16px 18px;background:#281c3bf7;border:3px solid #ffcf79;border-radius:8px;
+ color:#fff1d3;box-shadow:0 0 0 3px #391b38,0 6px #251330,0 14px 40px #17112970;
+ font:600 14px/1.5 system-ui,sans-serif;text-align:center
+}
+#weather h2{font:400 18px/1.3 var(--game);margin:0;color:#ffd57e}
+#weather p{margin:5px 0 11px}
+#weather a{font-size:12px;color:#9de9f9}
+#weather .seasons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.seasons button{font:400 12px var(--game);border:none;clip-path:var(--cut);color:#fff3d5;background:#514077;box-shadow:inset 0 -4px #362753;padding:10px 4px;cursor:pointer}
+.seasons button:first-child{grid-column:1/-1}
+.seasons button[aria-pressed=true]{background:#fabe59;color:#321b39;box-shadow:inset 0 -4px #ce7244}
+.seasons button:is(:hover,:focus-visible){background:#86e4ee;color:#321b39}

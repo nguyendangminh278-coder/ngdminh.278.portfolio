@@ -309,12 +309,13 @@ function draw(time) {
       canvas.drawImage(terrain,-2*worldWidth,0);
       canvas.restore();
     }
-    canvas.drawImage(terrain, 0, 0, worldWidth, worldHeight);
+    canvas.drawImage(valleyWeather.landscape(terrain), 0, 0, worldWidth, worldHeight);
     swimKoi(canvas,reducedMotion.matches?0:time/1000);
     drawWorldEffects(canvas, time, camera, worldWidth, worldHeight, !reducedMotion.matches);
     skyGate(canvas,reducedMotion.matches?0:time/1000);
     puddleParade(canvas,reducedMotion.matches?0:time/1000);
     drawGuideCat(canvas, time);
+    valleyWeather.draw(canvas, reducedMotion.matches ? 0 : time/1000);
   }
   const x = Math.round(player.x);
   const y = Math.round(player.y);
