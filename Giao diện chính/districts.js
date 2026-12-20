@@ -3,90 +3,114 @@ const districts={
   about:{
     banner:"Under the cherry tree",
     stops:[
-      ["story","Home","My Story",[[192,218],[189,191],[152,174],[117,161],[102,141]]],
-      ["workflow","Guildhall","My Workflow",[[192,218],[189,191],[227,174],[257,161],[279,141]]]
+      ["story","Home","My Story"],
+      ["workflow","Guildhall","My Workflow"]
     ]
   },
   contact:{
     banner:"Where should we meet?",
     stops:[
-      ["letter","Strategy HQ","PM · PO · BA",[[192,218],[159,182],[143,160],[92,145],[72,124]]],
-      ["tarot","Mystic Sanctuary","Tarot",[[192,218],[153,186],[144,152],[157,137],[192,126],[192,101]]],
-      ["radio","Creative Studio","Marketing · Media",[[192,218],[227,182],[241,160],[293,145],[314,124]]]
+      ["letter","Strategy HQ","PM · PO · BA"],
+      ["tarot","Mystic Sanctuary","Tarot"],
+      ["radio","Creative Studio","Marketing · Media"]
     ]
   }
 };
 function enterDistrict(){
-  const room=interior,zone=room.zone=districts[room.id];
-  room.actor.y=218;
-  const wrap=node("section","","district");
-  const landscape=node("div","","landscape");
-  const title=node("h2",zone.banner);
-  const menu=node("div","","district-menu");
-  for(const [i,[key,name,sub,path]] of zone.stops.entries()){
-    const [x,y]=path.at(-1);
-    const door=node("button",name,"district-door");
-    door.style.left=x/3.84+"%";door.style.top=y/2.56+"%";
-    door.onclick=()=>choosePath(i);
-    const tab=node("button","","district-tab");
-    tab.append(relicIcon([5,8,1][i]),node("strong",name),node("small",sub));
-    tab.onclick=door.onclick;
-    tab.setAttribute("aria-label",EXHIBITS[key].title);
-    menu.append(tab);landscape.append(door);
+  const r=interior;
+  r.zone=districts[r.id];
+  r.actor.y=218;
+  r.current=-1;
+
+  r.nodes=[];
+  r.edges=[];
+  // A connected footpath graph lets both taps and movement keys use the same paths.
+  function point(x,y){
+    let n=r.nodes.find(p=>p.x===x && p.y===y);
+    if(!n){n={x,y,links:[]};r.nodes.push(n);}
+    return n;
   }
-  wrap.append(title,landscape,menu);
+  function connect(a,b){
+    if(a.links.includes(b))return;
+    a.links.push(b);b.links.push(a);r.edges.push([a,b]);
+  }
+  const center=point(192,194);
+  r.exit=point(192,244);
+  connect(center,r.exit);
+  const paths=r.id==="about" ?
+    [[[153,172],[117,161],[102,141]],[[227,174],[257,161],[279,141]]] :
+    [[[159,181],[143,160],[92,145],[72,124]],[[159,181],[143,160],[156,133],[192,121],[192,101]],[[227,181],[241,160],[293,145],[314,124]]];
+  const wrap=node("section","","district");
+  const menu=node("div","","district-menu");
+  r.doors=paths.map((points,i)=>{
+    let prev=center;
+    for(const [x,y] of points){
+      const next=point(x,y); connect(prev,next);prev=next;
+    }
+    const [id,name,sub]=r.zone.stops[i];
+    const door=node("button",name,"district-door");
+    const tab=node("button",sub,"district-tab");
+    tab.setAttribute("aria-label",EXHIBITS[id].title);
+    door.onclick=tab.onclick=()=>choosePath(i);
+    wrap.append(door);menu.append(tab);
+    return {door,tab,end:prev,id};
+  });
+
+  wrap.append(menu);
   interiorMarkers.append(wrap);
-  room.landscape=landscape;
-  room.menu=menu;
-  room.current=-1;
-  room.trail=[];
-  room.walked=[];
+  r.edge=r.edges[0];r.trail=[];
+  status.textContent="Walk to a door or choose a sign.";
 }
 function choosePath(index){
-  const room=interior;
-  const [key,,,path]=room.zone.stops[index];
-  if(room.current===index&&!room.trail.length)return openExhibit(key);
-  if(room.trail.length)return;
-  const a=room.actor;
-  const route=room.walked.slice().reverse();
-  if(route.length && Math.hypot(a.x-route[0][0],a.y-route[0][1])<1)route.shift();
-  room.trail=route.concat(path.slice(1));
-  room.current=index;
-  room.walked=[];
-  for(const [i,tab] of [...room.menu.children].entries())tab.setAttribute("aria-pressed",String(index===i));
-  map.focus({preventScroll:true});
+  const r=interior,a=r.actor,goal=r.doors[index];
+  if(Math.hypot(goal.end.x-a.x,goal.end.y-a.y)<4)return openExhibit(goal.id);
+  const queue=r.edge.slice().sort((b,c)=>Math.hypot(a.x-b.x,a.y-b.y)-Math.hypot(a.x-c.x,a.y-c.y)).map(n=>[n]),seen=new Set(r.edge);
+  for(const path of queue){
+    const last=path.at(-1);
+    if(last===goal.end){r.trail=path;break;}
+    for(const n of last.links)if(!seen.has(n)){seen.add(n);queue.push([...path,n]);}
+  }
+  r.current=index;
+  clearInputs();map.focus({preventScroll:true});
 }
 function walkDistrict(dx,dy,dt){
   const r=interior,a=r.actor;
   a.step=0;
-  if(dx||dy){
-    if(dy>0){leaveRoom();return;}
-    const pick=dx<0?0:dx>0?r.zone.stops.length-1:1;
-    if(r.current!==pick||!r.trail.length)choosePath(pick);
-    clearInputs();
-  }
-  if(!r.trail.length)return;
-  const [x,y]=r.trail[0];
-  a.dx=x-a.x;a.dy=y-a.y;
-  const dist=Math.hypot(a.dx,a.dy),n=reducedMotion.matches?1:Math.min(1,dt*205/(dist||1));
-  a.x+=a.dx*n;a.y+=a.dy*n;a.step=1;
-  if(n>=1){
-    r.trail.shift();
-    const path=r.zone.stops[r.current][3];
-    if(r.trail.length<path.length-1)r.walked=path.slice(0,path.length-r.trail.length);
-    if(!r.trail.length){a.step=0;a.dy=-1;a.dx=0;openExhibit(r.zone.stops[r.current][0]);}
+  const manual=dx||dy;
+  if(manual)r.trail=[];
+  let budget=dt*(manual?94:164);
+  while(budget>0){
+    const at=r.edge.find(n=>n.x===a.x && n.y===a.y);
+    const score=n=>(dx*(n.x-a.x)+dy*(n.y-a.y))/Math.hypot(n.x-a.x,n.y-a.y);
+    const options=at?at.links:r.edge;
+    const n=manual ? (dx && !dy && r.edge.includes(r.exit) && !at ? r.nodes[0] : options.filter(o=>score(o)>.12).sort((b,c)=>score(c)-score(b))[0]) : r.trail[0];
+    if(!n)break;
+    if(at && at!==n)r.edge=[at,n];
+    const x=n.x-a.x,y=n.y-a.y,dist=Math.hypot(x,y);
+    if(dist){a.dx=x;a.dy=y;a.step=1;}
+    if(dist>budget){a.x+=x*budget/dist;a.y+=y*budget/dist;break;}
+    budget-=dist;a.x=n.x;a.y=n.y;
+    if(!manual)r.trail.shift();
+    if(n===r.exit){leaveRoom();return;}
+    const i=r.doors.findIndex(d=>d.end===n);
+    if(i>=0){
+      a.step=0;r.current=i;r.trail=[];
+      openExhibit(r.doors[i].id);return;
+    }
   }
 }
 function drawDistrict(time){
-  const r=interior,rect=r.landscape.getBoundingClientRect(),scale=map.width/screen.clientWidth;
-  canvas.setTransform(1,0,0,1,0,0);
+  const r=interior,w=screen.clientWidth,h=screen.clientHeight;
   const img=roomImages[r.room.asset];
-  const scaleBG=Math.max(map.width/img.width,map.height/img.height);
-  const w=img.width*scaleBG,h=img.height*scaleBG;
-  canvas.drawImage(img,(map.width-w)/2,(map.height-h)/2,w,h);
-  pixel(canvas,"#151127d9",0,0,map.width,map.height);
-  canvas.setTransform(scale*rect.width/384,0,0,map.height/screen.clientHeight*rect.height/256,rect.left*scale,rect.top*map.height/screen.clientHeight);
+  const scale=Math.max(w/384,h/256);
+  const left=Math.max(w-384*scale,Math.min(0,w/2-r.actor.x*scale));
+  const top=Math.max(h-256*scale,Math.min(0,h*.77-r.actor.y*scale));
+  canvas.setTransform(map.width/w*scale,0,0,map.height/h*scale,left*map.width/w,top*map.height/h);
   canvas.drawImage(img,0,0,384,256);
+  for(const {door,end} of r.doors){
+    door.style.left=left+end.x*scale+"px";
+    door.style.top=top+(end.y-36)*scale+"px";
+  }
   const t=reducedMotion.matches?0:time*.001;
   if(r.id==="about")for(let i=0;i<27;i++){
     const u=(i*.437+t*.115)%1;
@@ -102,5 +126,6 @@ function drawDistrict(time){
     const u=(j*.362+t*.12)%1;
     if(u>.08&&u<.82)pixel(canvas,"#fff4b0ce",(j*53)%372+5*Math.sin(6*u+j),185-u*125,1.2,1.2);
   }
-  drawHero(canvas,r.actor,time);
+  canvas.save();canvas.translate(r.actor.x,r.actor.y);canvas.scale(.68,.68);
+  drawHero(canvas,{...r.actor,x:0,y:0},time);canvas.restore();
 }

@@ -1,35 +1,12 @@
-body:is([data-room=contact],[data-room=about]) .map-controls{display:none}
-.district{position:absolute;inset:var(--nav-height,60px) 0 10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
-.district h2{font:400 clamp(14px,2vw,25px)/1.15 var(--game);text-align:center;color:#ffe2a1;text-shadow:0 3px #9c4a39,0 6px #291935;margin:0}
-.landscape{position:relative;aspect-ratio:1.5;width:min(98vw,calc((100dvh - var(--nav-height,60px) - 150px)*1.5));box-shadow:0 0 0 2px #ffe596,0 0 0 6px #42213d,0 8px 21px #170e2c;container-type:inline-size;margin:6px 0}
-.district-door{position:absolute;transform:translate(-50%,-50%);background:none;pointer-events:auto;white-space:nowrap;color:#fff5ce;paint-order:stroke fill;-webkit-text-stroke:4px #2c1731;text-shadow:0 3px #4b1d37;font:400 clamp(8px,1.6cqw,18px)/1 var(--game);border:0;padding:12px 3px}
-.district-menu{display:flex;justify-content:center;gap:10px;width:min(100vw,900px);padding:0 6px}
-.district-tab{pointer-events:auto;display:grid;grid-template-columns:40px 1fr;text-align:left;align-items:center;padding:10px 15px 14px;background:linear-gradient(#9172a8 6%,#493362 6% 90%,#2e1d43 90%);color:#fff8e6;border:0;clip-path:var(--cut);flex:1}
-.district-tab .relic-icon{grid-row:1/3}
-.district-tab strong{font:400 clamp(11px,1.2vw,15px)/1.3 var(--game)}
-.district-tab small{font-size:12px}
-.district-tab:is(:hover,:focus-visible,[aria-pressed=true]){background:linear-gradient(#fff2c9 6%,#ffcb6a 6% 90%,#ad5936 90%);color:#36213e}
-.district-door:is(:hover,:focus-visible){color:#ffcb44}
-@media(max-width:680px) and (orientation:portrait){
- .district{gap:18px}
- .landscape{width:96vw}
- .district-menu{flex-direction:column;width:90%;gap:6px}
- .district-tab{min-height:54px}
+body:is([data-room=contact],[data-room=about]) :is(.map-guide,.map-location,#interact){display:none}
+.district{position:absolute;inset:0;overflow:hidden}
+.district-door{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font:400 clamp(10px,1.2vw,18px)/1.25 var(--game);border:none}
+.district-menu{position:absolute;bottom:18px;width:100%;display:flex;justify-content:center;gap:10px}
+.district-tab{pointer-events:auto;padding:12px 20px;background:#241b38ed;color:#ffedb4;clip-path:var(--cut);border:0;font:400 clamp(10px,1.1vw,15px)/1.25 var(--game);box-shadow:inset 0 -4px #955643}
+.district-tab:is(:hover,:focus-visible){background:#ffca79;color:#3c1830}
+@media(max-width:800px),(pointer:coarse){
+ .district-menu{bottom:60px;gap:3px}
+ .district-tab{padding:10px 8px}
+ body:is([data-room=contact],[data-room=about]) .map-controls{justify-content:center}
 }
-@media(max-height:510px) and (orientation:landscape){
- .district{flex-direction:row}
- .district h2{display:none}
- .district-menu{width:31%;flex-direction:column}
- .landscape{width:min(64vw,calc((100dvh - var(--nav-height,60px) - 22px)*1.5))}
- .district-tab{padding:6px 10px 9px;grid-template-columns:30px 1fr}
- .district-tab .relic-icon{width:24px}
-}
-
-body[data-room=about] .artifact-heading .relic-icon{float:left;width:48px;margin:7px 13px 0 0}
-.album{background:linear-gradient(110deg,#e9bc7c,#ffebc3 12%,#ffeec9 90%,#f2c080);padding:12px;border-radius:5px;box-shadow:0 4px #b08761,0 7px #492238}
-.album .artifact-image{background:transparent;border:0;margin:0;padding:0}
-.album .artifact-image img{border:3px solid #fff8dc;box-shadow:0 4px 0 #623f38}
-.album :is(.artifact-enlarge,.artifact-meta,.artifact-text){color:#382036}
-.album .chapter-art{width:min(55%,280px,33vh);margin:auto;clip-path:var(--cut)}
-.album .artifact-meta{font:400 14px var(--game)}
-.album .artifact-text{line-height:1.6}
+@media(max-height:500px){.district-menu{bottom:5px;justify-content:end}.district-tab{font-size:9px}}
