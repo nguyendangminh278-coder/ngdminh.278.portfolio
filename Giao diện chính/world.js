@@ -299,6 +299,7 @@ function draw(time) {
     }
     canvas.drawImage(terrain, 0, 0, worldWidth, worldHeight);
     drawWorldEffects(canvas, time, camera, worldWidth, worldHeight, !reducedMotion.matches);
+    skyGate(canvas,reducedMotion.matches?0:time/1000);
     drawGuideCat(canvas, time);
   }
   const x = Math.round(player.x);

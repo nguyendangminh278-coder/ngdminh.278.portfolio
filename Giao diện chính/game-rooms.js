@@ -108,7 +108,7 @@ function enterRoom(id, options = {}) {
   updateDestinations();
   status.textContent = interior.sky ? "Dùng phím mũi tên để đi, nhấn E để khám phá." : "Đến gần một đồ vật rồi nhấn E.";
   if (!options.deep) history.replaceState(null, "", "#" + id);
-  playThreshold();
+  if(id==="work" && !options.deep) warpClouds(); else playThreshold();
   resizeCamera();
   chime("door");
   map.focus({ preventScroll: true });
