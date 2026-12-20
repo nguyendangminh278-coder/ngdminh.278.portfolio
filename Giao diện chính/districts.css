@@ -25,7 +25,7 @@ body:is([data-room=contact],[data-room=about]) :is(.map-guide,.map-location,#int
 .star:nth-child(even)::after{transform:rotate(22deg)}
 .star:nth-child(even){margin-top:25px}
 .star :is(.school-scene,.chapter-art){width:78%;margin:0 auto 15px;aspect-ratio:1;outline:3px solid #ffc967;border:4px solid #2b123a;box-shadow:0 0 0 6px #833f57,0 0 25px #a366c2;border-radius:50%;image-rendering:pixelated}
-.school-scene{background:url(rooms/school.png) 0 0/300% 200%}
+.school-scene{background:url(rooms/pixel/school.png) 0 0/300% 200%}
 .star.bright :is(.school-scene,.chapter-art){box-shadow:0 0 0 6px #af5b56,0 0 40px #ffc57991}
 .star h3{font:400 clamp(14px,1.4vw,20px)/1.35 var(--game);color:#fff0c3;margin:6px auto}
 .star p{font-size:14px;line-height:1.45;margin:4px auto}

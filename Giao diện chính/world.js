@@ -14,7 +14,7 @@ const keyboard = new Map();
 const touches = new Map();
 const routeAliases = { "layout-1": "", "layout-2": "about", "layout-3": "projects", "layout-4": "work", "layout-5": "skills", "layout-6": "certificates", "layout-7": "contact" };
 const worldWidth = 1536, worldHeight = 1024;
-const terrain = loadImage("rooms/wisteria.png");
+const terrain = loadImage("rooms/pixel/wisteria.png");
 let terrainReady = false;
 const avatar = loadImage("rpg_map_layers/village/assets/player.png");
 const paths = {
@@ -317,8 +317,8 @@ function draw(time) {
       canvas.save();
       canvas.globalAlpha=.35;
       canvas.scale(-1,1);
-      canvas.drawImage(terrain,0,0);
-      canvas.drawImage(terrain,-2*worldWidth,0);
+      canvas.drawImage(terrain,0,0,worldWidth,worldHeight);
+      canvas.drawImage(terrain,-2*worldWidth,0,worldWidth,worldHeight);
       canvas.restore();
     }
     canvas.drawImage(valleyWeather.landscape(terrain), 0, 0, worldWidth, worldHeight);
@@ -425,7 +425,7 @@ resizeCamera();
 document.addEventListener("DOMContentLoaded", async () => {
   const boot=document.getElementById("boot");
   const meter=boot.querySelector("progress"), message=boot.querySelector("strong");
-  const art=[terrain,avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
+  const art=[terrain,loadImage('rooms/pixel/school.png'),avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
     ...["sky","islands","offices","chapters","rest","seoul"].map(skyImage)];
   async function decodeLayer(img){
     try { await img.decode(); }

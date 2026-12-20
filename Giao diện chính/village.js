@@ -81,7 +81,7 @@ function swimKoi(ctx,t){
   // The lilies float above the fish.
   for(const [x,y,r] of [[889,373,53],[492,476,34],[457,561,43],[1086,536,34],[979,632,43]]){
     ctx.save();ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.clip();
-    ctx.drawImage(valleyWeather.landscape(terrain),0,0);ctx.restore();
+    ctx.drawImage(valleyWeather.landscape(terrain),0,0,worldWidth,worldHeight);ctx.restore();
   }
 }
 

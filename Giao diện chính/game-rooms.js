@@ -43,7 +43,7 @@ const sealColors = {
 };
 const roomImages = Object.fromEntries(Object.values(ROOMS).filter(room => room.asset).map(({ asset }) => {
   const img = new Image();
-  img.src = "rooms/" + asset + ".png";
+  img.src = (["orchard","crossroads"].includes(asset) ? "rooms/pixel/" : "rooms/") + asset + ".png";
   return [asset, img];
 }));
 const relicBooks = new Image();
