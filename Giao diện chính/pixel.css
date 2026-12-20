@@ -86,3 +86,8 @@ body.exploration .map-top #weather-toggle:hover{color:#9effff}
 body.exploration .gallery-cup:not(.prize){width:9cqw;font-size:clamp(7px,1.12cqw,16px);height:11cqw}
 body.exploration .gallery-sign{font-size:clamp(7px,1.38cqw,18px);padding:.55cqw .8cqw}
 @media(max-width:600px){body.exploration .gallery-cup:not(.prize){height:15cqw;font-size:clamp(6px,1.7cqw,10px)}}
+
+.feed-sheep{position:absolute;border:0;background:transparent;width:92px;height:65px;pointer-events:auto;color:#fff7c9;text-shadow:1px 2px 2px #240b1c,-1px -1px #240b1c;font:400 10px var(--game);padding:0 0 53px;white-space:nowrap}
+.feed-sheep:hover,.feed-sheep.near{color:#ffe46d;filter:drop-shadow(0 0 5px #67302b)}
+
+.feed-sheep.happy{padding:53px 0 0}

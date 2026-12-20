@@ -21,7 +21,7 @@ const paths = {
   about: [[412,342],[400,310],[356,272]],
   projects: [[751,287],[793,231],[805,196]],
   work: [[1141,361],[1214,299],[1283,262]],
-  skills: [[459,699],[354,787],[254,864]],
+  skills: [[459,699],[254,864]],
   certificates: [[1045,696],[1080,767],[1145,798],[1217,759]],
   contact: [[745,757],[745,564]],
   tea: [[786,231],[640,233]]
@@ -42,7 +42,14 @@ teaSeat.marker.addEventListener("click", () => {
   else status.textContent = "Walk over to the tea table by the guild.";
 });
 markers.append(teaSeat.marker);
-const mapPoints = [...landmarks, teaSeat];
+const pen={id:"sheep",x:467,y:315,radius:75,marker:document.createElement("button")};
+pen.marker.type="button";
+pen.marker.className="feed-sheep";
+pen.marker.hidden=true;
+pen.marker.textContent="Feed sheep";
+pen.marker.onclick=feedSheep;
+markers.append(pen.marker);
+const mapPoints = [...landmarks, teaSeat,pen];
 let standingPosition;
 const camera = { x: 0, y: 0, width: worldWidth / 2, height: worldHeight };
 let frameTime, region, activeDestination, returnDoor;
@@ -193,7 +200,8 @@ function interact() {
     return;
   }
   const point = player.seated ? teaSeat : nearestLandmark();
-  if (point === teaSeat) toggleSeat();
+  if(point===pen) feedSheep();
+  else if (point === teaSeat) toggleSeat();
   else if (point) enterRoom(point.id);
 }
 
@@ -320,6 +328,7 @@ function draw(time) {
     puddleParade(canvas,reducedMotion.matches?0:time/1000);
     drawGuideCat(canvas, time);
     valleyWeather.draw(canvas, reducedMotion.matches ? 0 : time/1000);
+    drawFeeding(canvas,time);
   }
   const x = Math.round(player.x);
   const y = Math.round(player.y);
@@ -345,7 +354,7 @@ function draw(time) {
 }
 
 const signPosition = {
-  about:[295,181],projects:[806,106],work:[1288,111],
+  sheep:[466,244],about:[295,181],projects:[806,106],work:[1288,111],
   contact:[745,424],certificates:[1310,634],skills:[182,585]
 };
 function placeMarkers(near) {
@@ -369,6 +378,7 @@ function placeMarkers(near) {
 
 function overworldPrompt(near) {
   if (journey) return "Follow the cat · " + destinationName[journey.id];
+  if(near===pen)return 'E · Feed the sheep';
   if (near === teaSeat) return player.seated ? "E or arrow keys · Stand up" : "E · Sit for tea";
   if (near) return destinationName[near.id] || "Tea table";
   return "Follow a path to enter, or pick a destination.";

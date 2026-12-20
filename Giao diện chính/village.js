@@ -133,3 +133,41 @@ function puddleParade(ctx,t){
     ctx.restore();
   });
 }
+
+let fedAt=-Infinity;
+function feedSheep(){
+  if(performance.now()-fedAt<3000)return;
+  fedAt=performance.now();
+  pen.marker.textContent="Happy sheep!";
+  pen.marker.classList.add('happy');
+  pen.marker.setAttribute("aria-live","polite");
+  chime("found");
+  setTimeout(()=>{pen.marker.textContent="Feed sheep";pen.marker.classList.remove("happy");},3000);
+}
+function drawFeeding(ctx,time){
+  const elapsed=(time-fedAt)/1000;
+  if(elapsed<0 || elapsed>3)return;
+  const still=reducedMotion.matches;
+  ctx.save();
+  for(const [i,x] of [437,478].entries()){
+    const t=Math.max(0,elapsed-.2*i);
+    const u=still?1:Math.min(1,t/.52);
+    const y=i?250:261;
+    if(t<1.6){
+      const xx=x-38*(1-u),yy=y+45*(1-u)-Math.sin(u*Math.PI)*50;
+      pixel(ctx,"#633422",xx-5,yy-5,13,11);
+      pixel(ctx,"#ff9833",xx-4,yy-4,11,8);
+      pixel(ctx,"#ffd86c",xx+1,yy-3,5,2);
+      pixel(ctx,"#50de54",xx-7,yy-10,5,7);
+      pixel(ctx,"#bbef69",xx-2,yy-12,4,8);
+    }
+    if(t<.5)continue;
+    const h=y-43-(still?0:(t-.5)*23);
+    ctx.globalAlpha=Math.min(1,(3-elapsed)*2);
+    const rows=["0110110","1221221","1322221","1222221","0122210","0012100","0001000"];
+    rows.forEach((row,b)=>[...row].forEach((c,a)=>{
+      if(c!=="0")pixel(ctx,["","#51223d","#ff5282","#fff5dd"][c],x+a*3,h+b*3,3,3);
+    }));
+  }
+  ctx.restore();
+}
