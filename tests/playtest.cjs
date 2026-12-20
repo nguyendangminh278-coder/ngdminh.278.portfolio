@@ -25,6 +25,8 @@ async function run() {
     assert.equal(await page.getByRole("navigation", { name: "Map destinations" }).getByRole("button").count(), 6);
 
     await page.locator("#boot").waitFor({ state:"detached" });
+    await page.locator(".feed-sheep").click();
+    assert.equal(await page.locator(".feed-sheep").textContent(), "Happy sheep!");
     for (const season of ["winter", "spring", "autumn", "summer", "auto"]) {
       await page.locator("#weather-toggle").click();
       await page.locator("[data-season=" + season + "]").click();
@@ -38,6 +40,7 @@ async function run() {
       await page.getByRole("button", { name: book, exact: true }).click();
       await page.getByRole("dialog").waitFor();
       await page.waitForFunction(() => document.querySelector(".source-photo img")?.naturalWidth > 0);
+      assert.equal(await page.locator(".source-photo img").count(), book === "My Story" ? 5 : 2);
       await page.keyboard.press("Escape");
     }
     await page.getByRole("button", { name: "Exit", exact: true }).click();
@@ -153,6 +156,8 @@ async function run() {
       }
     }
     assert.equal(projects,41);
+    await page.locator(".hall-button").click();
+    await page.waitForFunction(() => !interior);
     await page.goto(game + "?playtest#skills");
     await page.locator(".skill-pane").waitFor();
     assert.equal(await tabs.count(),4);
@@ -161,12 +166,17 @@ async function run() {
       assert.equal(await page.locator(".skill-info h3").textContent(),await tab.getAttribute("aria-label"));
       assert(await page.locator(".skill-info li").count());
     }
+    await page.locator(".hall-button").click();
+    await page.waitForFunction(() => !interior);
     await page.goto(game + "?playtest#contact");
     for (const [i,domain] of ["linkedin.com","facebook.com","zalo.me"].entries()) {
       await page.locator(".district-tab").nth(i).click();
       const link = page.locator(".artifact-links a").first();
       await link.waitFor();
       assert(new URL(await link.getAttribute("href")).hostname.endsWith(domain));
+      assert.equal(await page.locator(".copy-channel").count(), [3, 2, 4][i]);
+      const channel = ["zalo.me/", "instagram.com/", "youtube.com/@tailieuonthiTSA"][i];
+      assert.equal(await page.locator('.artifact-links a[href*="' + channel + '"]').count(), 1);
       await page.keyboard.press("Escape");
     }
     await page.goto(game + "?playtest#work");
@@ -241,6 +251,9 @@ async function run() {
     await mobile.locator(".archive-close button").tap();
     await mobile.locator(".gallery-stairs").tap();
     assert.equal(await mobile.locator(".gallery-cup").count(),17);
+    await mobile.goto(game + "?playtest#projects");
+    await mobile.locator(".guild-tabs").waitFor();
+    assert(await mobile.locator(".guild-tabs").evaluate(el => el.scrollWidth <= el.clientWidth));
     await mobile.goto(game + "?playtest#future");
     await mobile.waitForFunction(() => interior?.sky?.scene==="future" && skyImages.seoul?.naturalWidth);
     await mobile.locator(".sky-inspect").tap();

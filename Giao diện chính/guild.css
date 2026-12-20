@@ -56,6 +56,11 @@
  .quests .posting{transform:none}
 }
 @media(max-height:520px){.quests .guild-tabs{margin-right:104px}}
+@media(max-width:520px) and (orientation:portrait){
+ .quests .guild-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .quests .guild-tabs button{min-width:0;flex-direction:row;font-size:clamp(9px,2.55vw,11px);gap:4px;padding:8px 3px 11px}
+ .quests .guild-tabs .relic-icon{width:20px;flex:none}
+}
 
 .shrine{width:min(1220px,99vw);grid-template-columns:55% 1fr;grid-template-rows:auto minmax(0,1fr);align-items:center}
 .grove{position:relative;width:min(100%,65dvh);aspect-ratio:300/270;margin:auto}

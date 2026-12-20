@@ -130,7 +130,7 @@ function positionCamera() {
     return Math.round(Math.min(extent-size,Math.max(0,center-size/2)));
   }
   camera.x = follow(player.x,camera.width,worldWidth);
-  camera.y = follow(wideCamera.getAttribute("aria-pressed")==="true" && camera.height>=805 ? Math.max(454,Math.min(512,player.y-camera.height/2+110)) : player.y-65,camera.height,worldHeight);
+  camera.y = follow(wideCamera.getAttribute("aria-pressed")==="true" && camera.height>=805 ? Math.max(489,Math.min(512,player.y-camera.height/2+110)) : player.y-65,camera.height,worldHeight);
 }
 
 function readRoute() {
