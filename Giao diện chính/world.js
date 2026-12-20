@@ -136,6 +136,8 @@ function positionCamera() {
 function readRoute() {
   const hash = location.hash.slice(1);
   const id = routeAliases[hash] ?? hash;
+  const target = roomForHash(id);
+  if (waitForRoom(target,readRoute)) return;
   if (id === "work-book") {
     enterRoom("work", { deep:true });
     readChapter(0);
@@ -217,7 +219,7 @@ function held(key) {
 }
 
 window.addEventListener("keydown", (event) => {
-  if (!terrainReady || dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (!terrainReady || loadingRoom || dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
   const direction = movementKeys[event.code] ?? event.key;
   if (arrowKeys.includes(direction)) {
     if(event.repeat && !keyboard.has(event.code || event.key))return;
@@ -387,7 +389,7 @@ function overworldPrompt(near) {
 function frame(time) {
   const dt = Math.min(0.05, (time - (frameTime ?? time)) / 1000);
   frameTime = time;
-  updatePlayer(dt);
+  if (!loadingRoom) updatePlayer(dt);
   if (interior) {
     renderRoom(time);
     requestAnimationFrame(frame);
@@ -422,38 +424,92 @@ new ResizeObserver(([entry])=>document.body.style.setProperty("--nav-height",Mat
 touchLayout.addEventListener("change", resizeCamera);
 document.querySelector("#room-back").addEventListener("click", () => leaveRoom());
 resizeCamera();
-document.addEventListener("DOMContentLoaded", async () => {
-  const boot=document.getElementById("boot");
-  const meter=boot.querySelector("progress"), message=boot.querySelector("strong");
-  const art=[terrain,loadImage('rooms/pixel/school.webp'),avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages),
-    ...["sky","islands","offices","chapters","rest","seoul"].map(skyImage)];
-  async function decodeLayer(img){
-    try { await img.decode(); }
-    catch (error) {
-      if (!/^https?:/.test(img.src)) throw error;
-      const retry=new URL(img.src);
-      retry.searchParams.set("retry",Date.now());
-      img.src=retry.href;
-      await img.decode();
-    }
+// The initial meter only waits for visible layers. Prepare other rooms in the
+// background, reusing the same decodes if the player reaches a door early.
+const bootTemplate=document.getElementById("boot").cloneNode(true);
+const layerLoads=new Map(), roomLoads=new Map();
+let loadingRoom=null;
+
+function roomForHash(id){
+  if(id==="work-book" || id==="future")return "work";
+  if(id==="my-story" || id==="my-workflow")return "about";
+  return id;
+}
+async function decodeLayer(img){
+  if(!img.src)img.src=img.dataset.src;
+  try { await img.decode(); }
+  catch (error) {
+    if (!/^https?:/.test(img.src)) throw error;
+    const retry=new URL(img.src);
+    retry.searchParams.set("retry",Date.now());
+    img.src=retry.href;
+    await img.decode();
   }
-  const pending=[document.fonts.load("14px Bungee"),...art.map(decodeLayer)];
+}
+function prepareRoom(id){
+  if(!Object.hasOwn(ROOMS,id))return;
+  if(roomLoads.has(id))return roomLoads.get(id);
+  const art=id==="work" ? ["sky","islands","offices","chapters","rest","seoul"].map(skyImage)
+    : id==="about" ? [roomImages.orchard,loadImage("rooms/pixel/school.webp"),skyImage("chapters")]
+    : id==="contact" ? [roomImages.crossroads] : [];
+  if(!art.length)return;
+  const layers=art.map(img=>{
+    if(!layerLoads.has(img))layerLoads.set(img,decodeLayer(img));
+    return layerLoads.get(img);
+  });
+  const state={layers,ready:false};
+  Promise.all(layers).then(()=>{state.ready=true;},()=>{ /* Report on entry. */ });
+  roomLoads.set(id,state);
+  return state;
+}
+async function showProgress(boot,pending,name){
+  const meter=boot.querySelector("progress"), message=boot.querySelector("strong");
   let loaded=0;
+  message.textContent="Loading "+name+" · 0%";
   const results=await Promise.allSettled(pending.map(async ready=>{
     await ready;
     meter.value=Math.floor(100*++loaded/pending.length);
-    message.textContent="Loading the valley · "+meter.value+"%";
+    message.textContent="Loading "+name+" · "+meter.value+"%";
   }));
   if(results.some(item=>item.status==="rejected")){
     message.textContent="A layer could not load. Check your connection.";
     boot.querySelector("button").hidden=false;
-    return;
+    return false;
   }
+  return true;
+}
+function waitForRoom(id,enter){
+  if(loadingRoom){
+    loadingRoom.remove();
+    loadingRoom=null;
+  }
+  const state=prepareRoom(id);
+  if(!state || state.ready)return false;
+  clearInputs();
+  const boot=loadingRoom=bootTemplate.cloneNode(true);
+  document.body.prepend(boot);
+  showProgress(boot,state.layers,ROOMS[id].name).then(ok=>{
+    if(!ok || boot!==loadingRoom)return;
+    loadingRoom=null;
+    boot.remove();
+    enter();
+  });
+  return true;
+}
+document.addEventListener("DOMContentLoaded", async () => {
+  const boot=document.getElementById("boot");
+  const art=[terrain,avatar,explorerSheets,relicBooks,furnitureSheets,...Object.values(roomImages).filter(img=>img.src)];
+  const hash=location.hash.slice(1);
+  const initial=prepareRoom(roomForHash(routeAliases[hash]??hash));
+  const pending=[document.fonts.load("14px Bungee"),...art.map(decodeLayer),...(initial?.layers??[])];
+  if(!await showProgress(boot,pending,"the valley"))return;
   terrainReady=true;
   boot.classList.add("ready");
+  // Keep the final 100% visible while the first frame is painted.
   readRoute();
   requestAnimationFrame(frame);
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   if(!reducedMotion.matches)await boot.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:380}).finished;
   boot.remove();
+  for(const id of ["about","contact","work"])prepareRoom(id);
 }, {once:true});

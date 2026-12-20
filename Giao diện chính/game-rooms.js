@@ -43,7 +43,8 @@ const sealColors = {
 };
 const roomImages = Object.fromEntries(Object.values(ROOMS).filter(room => room.asset).map(({ asset }) => {
   const img = new Image();
-  img.src = ["orchard","crossroads"].includes(asset) ? "rooms/pixel/"+asset+".webp" : "rooms/"+asset+".png";
+  if (["orchard","crossroads"].includes(asset)) img.dataset.src="rooms/pixel/"+asset+".webp";
+  else img.src="rooms/"+asset+".png";
   return [asset, img];
 }));
 const relicBooks = new Image();
@@ -59,6 +60,7 @@ let interior = null;
 function enterRoom(id, options = {}) {
   const room = ROOMS[id];
   if (!room) return;
+  if (waitForRoom(id, () => enterRoom(id,options))) return;
   if (interior?.sky) exitSky();
   if (dialog.open && !options.exhibit) dialog.close();
   cancelJourney();

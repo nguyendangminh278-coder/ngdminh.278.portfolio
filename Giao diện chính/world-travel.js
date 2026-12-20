@@ -132,6 +132,7 @@ function cancelJourney() {
 function startJourney(id) {
   const destination = landmarks.find((place) => place.id === id);
   if (!destination || interior?.id === id) return;
+  prepareRoom(id);
   if (interior) leaveRoom(false);
   if (player.seated) toggleSeat();
   clearInputs();
