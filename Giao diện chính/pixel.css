@@ -1,0 +1,24 @@
+/* Shared lettering for signs and actions. Keep long copy in a reading face. */
+body.exploration :is(.map-location strong,.map-guide kbd,.touch-controls button,.relic-marker,.artifact-link,.gallery-sign,.gallery-stairs,.gallery-cup,.journal-room strong,.artifact-kicker,.artifact-heading h2,.tea-marker,#page-label){
+ font-family:var(--game);font-weight:400;letter-spacing:.01em;
+}
+body.exploration .map-location strong{color:#ffdf82;text-shadow:0 2px #502336,1px 0 #291734}
+body.exploration .gallery-cup{font-size:clamp(8px,1.23cqw,16px)}
+body.exploration .gallery-sign,body.exploration .gallery-stairs{font-size:clamp(8px,1.55cqw,18px);padding:.6cqw 1.1cqw;clip-path:var(--cut);border:0;background:#522137;color:#ffe396}
+body.exploration .gallery-stairs{background:#913454;box-shadow:inset 0 -4px #57214a}
+body.exploration .gallery-stairs:is(:hover,:focus-visible){background:#e7723d;color:#201330}
+body.exploration .artifact-heading h2{font-size:clamp(18px,2.45vw,29px);line-height:1.25;color:#ffe495;text-shadow:0 3px #9a4245}
+.game-archive:not([data-mode=chronicle]){background:linear-gradient(145deg,#3e2852,#211d3c);border:3px solid #ffce82;box-shadow:0 0 0 4px #482443,0 7px #1b1431,0 20px 70px #201530ab;border-radius:12px;color:#fff5df}
+.game-archive:not([data-mode=chronicle]) :is(.artifact-link,.close),.touch-controls button{
+ font-size:12px;background:linear-gradient(#afedfa 9%,#328caa 9% 80%,#26527d 80%);color:#fffbe6;text-shadow:0 2px #351b43;
+ border:none;clip-path:var(--cut);padding:9px 12px 12px;
+}
+.game-archive:not([data-mode=chronicle]) .close{background:#b63b52;padding:0;font-size:21px;width:38px;height:38px}
+.game-archive:not([data-mode=chronicle]) :is(.artifact-link,.close):hover{filter:brightness(1.2)}
+.game-archive:not([data-mode=chronicle]) #page-controls,.journal-room{background:#281937;border-color:#8f5667}
+.game-archive:not([data-mode=chronicle]) #page-picker{background:#473057;color:#ffecc5;border-color:#975e77}
+.journal-room strong{color:#ffe39b;font-size:13px;line-height:1.4}
+@media(max-width:600px){
+ body.exploration .gallery-stairs,body.exploration .gallery-sign{font-size:clamp(8px,2.25cqw,12px);padding:5px 8px}
+ .game-archive:not([data-mode=chronicle]) .artifact-link{font-size:10px}
+}
