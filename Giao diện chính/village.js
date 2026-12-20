@@ -50,3 +50,54 @@ function warpClouds(){
     {opacity:.82,background:"#67cbff",clipPath:"circle(80%)",offset:.35},
     {opacity:0,background:"#9483ff",clipPath:"circle(0%)"}],{duration:680,easing:"ease-in-out"});
 }
+
+// Replace the four painted koi with water samples from the same bend.
+const koiBeds=[[523,495,-.45,488,601],[1005,494,.43,1041,600],[617,774,.34,487,614],[882,785,-.38,1041,615]];
+const koiPixels=[
+ "o......ww.....",
+ "wo....wwwo....",
+ ".ww..owwrowww.",
+ "..wooowwrowrwo",
+ ".ww..owwrowww.",
+ "wo....wwwo....",
+ "o......ww....."
+];
+function swimKoi(ctx,t){
+  for(const [x,y,rotation,sx,sy] of koiBeds){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(rotation);
+    ctx.beginPath();ctx.ellipse(0,0,32,12,0,0,Math.PI*2);ctx.clip();
+    ctx.drawImage(terrain,sx-18,sy-9,36,18,-33,-13,66,26);
+    ctx.restore();
+  }
+  for(let i=0;i<5;i++){
+    const dir=i%2?-1:1;
+    const a=dir*t*(.17+.013*i)+i*1.28+.4;
+    const lane=dir*10+4*Math.sin(t+i);
+    const x=761+(280+lane)*Math.cos(a),y=596+(208+lane)*Math.sin(a);
+    if((y>715&&Math.abs(x-767)<74)||(y<485&&Math.abs(x-762)<128))continue;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(Math.atan2(dir*208*Math.cos(a),-dir*280*Math.sin(a)));
+    ctx.scale(2.8,2.8);
+    ctx.fillStyle="#062c7966";ctx.fillRect(-6,-.4,12,4);
+    for(let col=0;col<14;col++){
+      const wave=Math.round(Math.sin(t*8+col*.41)*Math.pow(1-col/14,2)*2);
+      for(let row=0;row<7;row++){
+        const c=koiPixels[row][col];
+        if(c===".")continue;
+        ctx.fillStyle=c==="o"?"#ff831f":c==="r"?"#ee3818":"#fffbe7";
+        ctx.fillRect(col-7,wave+row-3,1.15,1.15);
+      }
+    }
+    ctx.fillStyle="#422346";ctx.fillRect(4,-1,1,1);ctx.fillRect(4,1,1,1);
+    ctx.fillStyle="#cdffffbd";ctx.fillRect(-10,-3,4,.6);ctx.fillRect(-9,4,4,.6);
+    ctx.restore();
+  }
+  // The lilies float above the fish.
+  for(const [x,y,r] of [[489,534,20],[1023,535,22],[495,686,20],[1040,668,20],[595,424,32],[949,433,32],[483,547,33],[525,713,29],[984,735,28],[1044,552,32],[657,803,19]]){
+    ctx.save();ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.clip();
+    ctx.drawImage(terrain,0,0);ctx.restore();
+  }
+}

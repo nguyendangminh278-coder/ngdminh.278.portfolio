@@ -298,6 +298,7 @@ function draw(time) {
       canvas.restore();
     }
     canvas.drawImage(terrain, 0, 0, worldWidth, worldHeight);
+    swimKoi(canvas,reducedMotion.matches?0:time/1000);
     drawWorldEffects(canvas, time, camera, worldWidth, worldHeight, !reducedMotion.matches);
     skyGate(canvas,reducedMotion.matches?0:time/1000);
     drawGuideCat(canvas, time);
