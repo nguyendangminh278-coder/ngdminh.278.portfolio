@@ -13,7 +13,7 @@ Mở `index.html` hoặc `Nền portfolio/index.html` rồi bấm **START**. Đ�
 | Esc | Đóng sách hoặc ra ngoài |
 | ← và → khi đọc | Lật trang |
 
-Nhật ký lưu tiến độ tìm **41 kỷ vật** trên trình duyệt. Khi trình duyệt hạn chế lưu dữ liệu từ file cục bộ, tiến độ vẫn hoạt động trong phiên hiện tại. Liên kết tới các website, email và tài liệu trực tuyến mở bằng trình duyệt.
+Nhật ký lưu tiến độ tìm **42 kỷ vật** trên trình duyệt. Khi trình duyệt hạn chế lưu dữ liệu từ file cục bộ, tiến độ vẫn hoạt động trong phiên hiện tại. Liên kết tới các website, email và tài liệu trực tuyến mở bằng trình duyệt.
 
 - **Thư phòng Trăng** có hai sách My Story và My Workflow. Một sách giữ năm trang ảnh gốc. Sách còn lại có hai trang Visual Story và các mốc Work Journey.
 - **Kho bản thảo** có dự án nhóm, dự án cá nhân, truyền thông, phân tích và website.

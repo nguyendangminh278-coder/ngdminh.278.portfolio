@@ -71,6 +71,7 @@ function createMarker(id) {
   button.hidden = true;
   button.setAttribute("aria-label", "Vào " + destinationName[id]);
   button.dataset.door = id;
+  if(id==="contact")button.title="Strategy HQ · Mystic Sanctuary · Creative Studio";
   button.addEventListener("click", () => enterRoom(id, { atDoor: true }));
   markers.append(button);
   return button;
@@ -394,6 +395,7 @@ wideCamera.addEventListener("click", () => {
 });
 
 new ResizeObserver(resizeCamera).observe(screen);
+new ResizeObserver(([entry])=>document.body.style.setProperty("--nav-height",Math.ceil(entry.target.offsetHeight+6)+"px")).observe(document.querySelector(".map-top"));
 touchLayout.addEventListener("change", resizeCamera);
 document.querySelector("#room-back").addEventListener("click", () => leaveRoom());
 resizeCamera();

@@ -123,7 +123,7 @@ async function run() {
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
     await page.keyboard.press("j");
     await page.getByRole("heading", { name: "Nhật ký khám phá" }).waitFor();
-    assert.equal(await page.locator("#discovery-count").textContent(), "22/41");
+    assert.equal(await page.locator("#discovery-count").textContent(), "22/42");
     await page.keyboard.press("Escape");
 
     const game = pathToFileURL(path.join(__dirname, "..", "Giao diện chính", "index.html")).href;

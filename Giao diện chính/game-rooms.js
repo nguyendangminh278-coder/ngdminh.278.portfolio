@@ -35,11 +35,7 @@ const ROOMS = {
     props: trophies
   },
   contact: {
-    name: "Trạm bưu tín", asset: "post", color: "#101d26", floor: 120,
-    props: [
-      { id: "letter", x: 112, y: 152, shape: "papers" },
-      { id: "radio", x: 271, y: 152, shape: "radio" }
-    ]
+    name: "Contact Square", asset:"crossroads",props:districts.contact.stops.map(([id])=>({id}))
   }
 };
 const sealColors = {
@@ -85,7 +81,7 @@ function enterRoom(id, options = {}) {
   clearInputs();
   interior = {
     id, room, actor: { x: 192, y: 213, dx: 0, dy: -1, step: 0 },
-    props: (id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
+    props: (districts[id] || id === "certificates" || id === "work" ? [] : room.props).map((prop) => ({ ...prop, marker: document.createElement("button") }))
   };
   markDiscovery("rooms", id);
   for (const point of mapPoints) point.marker.hidden = true;
@@ -103,6 +99,7 @@ function enterRoom(id, options = {}) {
   roomBack.hidden = false;
   document.body.dataset.room = id;
   regionName.textContent = room.name;
+  if (districts[id]) enterDistrict();
   if (id === "work") enterSky(options.future);
   if (id === "certificates") displayGallery(trophies.some(t => t.id === options.exhibit && t.award));
   updateDestinations();
@@ -154,6 +151,7 @@ function nearestRelic() {
 }
 
 function interiorInteraction() {
+  if (interior.zone) return choosePath(Math.max(0,interior.current));
   if (interior.sky) return inspectSky();
   if (interior.id === "certificates" && atStairs()) return changeFloor();
   const prop = nearestRelic();
@@ -172,6 +170,7 @@ function walkInside(x, y) {
 }
 
 function moveInRoom(dx, dy, dt) {
+  if (interior.zone) return walkDistrict(dx,dy,dt);
   if (interior.sky) return moveSky(dx || -dy,dt);
   if (interior.id === "certificates") return galleryMove(dx,dy,dt);
   const actor = interior.actor;
@@ -248,6 +247,7 @@ function drawRelic(context, prop, time, highlighted) {
 }
 
 function renderRoom(time) {
+  if (interior.zone) return drawDistrict(time);
   if (interior.sky) return paintSky(time);
   if (interior.id === "certificates") return renderGallery(time);
   const { room, actor, props } = interior;

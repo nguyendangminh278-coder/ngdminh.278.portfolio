@@ -101,19 +101,20 @@ const EXHIBITS = {
     ]
   },
   letter: {
-    title: "Bàn viết thư", seal: "sun", kind: "post",
-    pages: [{ title: "Gửi lời nhắn cho Minh", text: "Nếu bạn muốn trao đổi về công việc hoặc dự án, hãy chọn một địa chỉ liên hệ.", links: [
-      ["Email", "mailto:nguyendang.minh.2785@gmail.com"],
-      ["LinkedIn", "https://www.linkedin.com/in/nguy%E1%BB%85n-%C4%91%C4%83ng-minh-428874286/"],
-      ["Zalo cho công việc", "https://zalo.me/0819472550"],
-      ["Zalo cá nhân", "https://zalo.me/0912421336"]
-    ] }]
+    title:"Strategy HQ",seal:"teal",kind:"post",
+    pages:[{title:"PM · PO · BA",text:"Hiring for project management, product ownership or business analysis? Connect with me on LinkedIn.",links:[
+      ["Message on LinkedIn","https://www.linkedin.com/in/nguy%E1%BB%85n-%C4%91%C4%83ng-minh-428874286/"],
+      ["Email","mailto:nguyendang.minh.2785@gmail.com"]]}]
+  },
+  tarot: {
+    title:"Mystic Sanctuary",seal:"moon",kind:"post",
+    pages:[{title:"Tarot readings",text:"For a tarot reading, send me a message on my personal Facebook account.",links:[
+      ["Message on Facebook","https://web.facebook.com/dminh2785"]]}]
   },
   radio: {
-    title: "Đài tín hiệu", seal: "teal", kind: "post",
-    pages: [{ title: "Theo dõi và kết nối", links: [
-      ["Facebook cá nhân", "https://web.facebook.com/dminh2785"], ["LiMiE", "https://web.facebook.com/LiMiE.onthidaihoc"],
-      ["Instagram", "https://www.instagram.com/rinteru_d/"], ["TikTok", "https://www.tiktok.com/@limiedemo1"]
-    ] }]
+    title:"Creative Studio",seal:"rose",kind:"post",
+    pages:[{title:"Creative work",text:"For marketing, media or content projects, reach me on my work Zalo.",links:[
+      ["Work Zalo","https://zalo.me/0819472550"],["LiMiE","https://web.facebook.com/LiMiE.onthidaihoc"],
+      ["Instagram","https://www.instagram.com/rinteru_d/"],["TikTok","https://www.tiktok.com/@limiedemo1"]]}]
   }
 };
