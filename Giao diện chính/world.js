@@ -22,7 +22,7 @@ const paths = {
   projects: [[751,287],[793,231],[805,196]],
   work: [[1141,361],[1214,299],[1283,262]],
   skills: [[416,675],[381,782],[334,805],[250,797]],
-  certificates: [[1065,686],[1097,767],[1156,808],[1231,754]],
+  certificates: [[1045,696],[1080,767],[1145,798],[1231,754]],
   contact: [[745,757],[745,564]],
   tea: [[786,231],[640,233]]
 };
@@ -53,7 +53,7 @@ function crossThreshold(){
       if(gap>41)returnDoor=null;
       else continue;
     }
-    if(gap<=30){ enterRoom(door.id); return; }
+    if(gap<=(door.id==='certificates'?40:30)){ enterRoom(door.id); return; }
   }
 }
 
@@ -96,7 +96,7 @@ function canWalk(x,y) {
   y = Math.round(y);
   const radius = Math.hypot((x-750)/451, (y-510)/(y>510?248:222));
   if (Math.abs(radius-1) <= .075) return true;
-  return Object.values(paths).some(path => nearRoute(x,y,path,19));
+  return Object.values(paths).some(path => nearRoute(x,y,path,path===paths.certificates ? 32 : 19));
 }
 
 function resizeCamera() {
