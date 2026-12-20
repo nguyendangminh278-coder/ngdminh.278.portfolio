@@ -47,7 +47,7 @@ async function run() {
         const observed = () => {
           frames += 1;
           if (!canWalk(player.x, player.y)) invalid += 1;
-          if (!journey) return resolve({ frames, invalid, leadFrames, catBlocked, waiting: !!restingCat, x: player.x, room: nearestLandmark()?.id });
+          if (!journey) return resolve({ frames, invalid, leadFrames, catBlocked, entered: !!interior, x: player.x, room: nearestLandmark()?.id });
           if (journey.cat.distance - journey.runner.distance > 18) leadFrames += 1;
           if (!canWalk(journey.cat.x, journey.cat.y)) catBlocked += 1;
           requestAnimationFrame(observed);
@@ -57,8 +57,7 @@ async function run() {
       assert.equal(result.room, id);
       assert.equal(result.invalid, 0, id + " entered blocked terrain: " + JSON.stringify(result));
       assert(result.frames > 3 && Math.abs(result.x - startX) > 10);
-      assert(result.leadFrames > 3 && result.catBlocked === 0 && result.waiting, id + " cat guide did not complete safely");
-      await page.locator('[data-door="' + id + '"]').click();
+      assert(result.leadFrames > 3 && result.catBlocked === 0 && result.entered, id + " cat guide did not complete safely");
       await page.waitForFunction((name) => interior?.id === name, id);
       steps.push(places[id]);
       await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
@@ -77,15 +76,13 @@ async function run() {
       try { await page.waitForFunction(condition, null, { timeout }); }
       finally { await page.keyboard.up(key); }
     }
-    await walk("ArrowUp", () => nearestLandmark()?.id === "contact");
-    await page.keyboard.press("e");
+    await walk("ArrowUp", () => interior?.id === "contact");
     await page.waitForFunction(() => interior?.id === "contact");
     await page.getByRole("button", { name: "Ra ngoài", exact: true }).click();
     await walk("ArrowDown", () => player.y >= 755);
     await walk("ArrowRight", () => player.x > 1055);
     await walk("ArrowDown", () => player.y > 780);
-    await walk("ArrowRight", () => nearestLandmark()?.id === "certificates");
-    await page.keyboard.press("e");
+    await walk("ArrowRight", () => interior?.id === "certificates");
     await page.waitForFunction(() => interior?.id === "certificates");
     const inspectFloor = async (count) => {
       // Every trophy must be reachable on foot, even behind the velvet ropes.
@@ -193,13 +190,11 @@ async function run() {
     }
     await mobile.locator('[data-travel="about"]').tap();
     await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "about");
-    await mobile.locator('[data-door="about"]').tap();
     await mobile.waitForFunction(() => interior?.id === "about");
 
     await mobile.getByRole("button", {name:"Ra ngoài"}).tap();
     await mobile.locator('[data-travel="certificates"]').tap();
     await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "certificates");
-    await mobile.locator('[data-door="certificates"]').tap();
     await mobile.locator(".gallery-stairs:not(.pmo-wing)").tap();
     await mobile.getByRole("button", {name:"Top 10 MISTalent"}).tap();
     await mobile.locator(".artifact-image img").waitFor();
@@ -221,7 +216,7 @@ async function run() {
     await mobile.waitForFunction(() => interior.sky.pos===7);
     assert.equal(await mobile.locator(".sky-flag.here").textContent(),"FPT IS");
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ desktopAndMobile: "edge to edge", visited: steps, automaticWalk: "cat led all six routes without crossing blocked terrain", directDoor: "all six", manualRoute: "My Cer and Contact entered with arrow keys and E", localFileOffline: true }, null, 2));
+    console.log(JSON.stringify({ desktopAndMobile: "edge to edge", visited: steps, automaticWalk: "cat led all six routes without crossing blocked terrain", directDoor: "all six", manualRoute: "My Cer and Contact entered automatically with arrow keys", localFileOffline: true }, null, 2));
   } finally {
     await browser.close();
   }

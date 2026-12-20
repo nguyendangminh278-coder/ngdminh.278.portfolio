@@ -117,6 +117,7 @@ function enterRoom(id, options = {}) {
 
 function leaveRoom(animate = true) {
   if (!interior) return;
+  returnDoor=interior.id;
   if (interior.id === "work") exitSky();
   interiorMarkers.removeAttribute("style");
   interior = null;

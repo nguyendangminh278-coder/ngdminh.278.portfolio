@@ -189,8 +189,9 @@ function followJourney(dt) {
     cat.moving = false;
   }
   if (runner.index === path.length) {
-    restingCat = { ...cat, dx: 0, dy: 1 };
+    const id=journey.id;
     cancelJourney();
+    enterRoom(id);
   }
 }
 

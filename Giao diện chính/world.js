@@ -48,7 +48,17 @@ markers.append(teaSeat.marker);
 const mapPoints = [...landmarks, teaSeat];
 let standingPosition;
 const camera = { x: 0, y: 0, width: worldWidth / 2, height: worldHeight };
-let frameTime, region, activeDestination;
+let frameTime, region, activeDestination, returnDoor;
+function crossThreshold(){
+  for(const door of landmarks){
+    const gap=Math.hypot(player.x-door.x,player.y-door.y);
+    if(returnDoor===door.id){
+      if(gap>41)returnDoor=null;
+      else continue;
+    }
+    if(gap<=30){ enterRoom(door.id); return; }
+  }
+}
 
 function loadImage(path) {
   const image = new Image();
@@ -199,6 +209,7 @@ window.addEventListener("keydown", (event) => {
   if (dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
   const direction = movementKeys[event.code] ?? event.key;
   if (arrowKeys.includes(direction)) {
+    if(event.repeat && !keyboard.has(event.code || event.key))return;
     event.preventDefault();
     cancelJourney();
     keyboard.set(event.code || event.key, direction);
@@ -280,6 +291,7 @@ function updatePlayer(dt) {
   player.dx = dx;
   player.dy = dy;
   player.walk = oldX !== player.x || oldY !== player.y ? player.walk + dt : 0;
+  crossThreshold();
 }
 
 function draw(time) {
@@ -347,8 +359,8 @@ function placeMarkers(near) {
 function overworldPrompt(near) {
   if (journey) return "Đi theo mèo · " + destinationName[journey.id];
   if (near === teaSeat) return player.seated ? "E hoặc phím mũi tên · Đứng dậy" : "E · Ngồi uống trà";
-  if (near) return "E · Vào " + ROOMS[near.id].name;
-  return "Đi theo lối mòn. Đến gần cửa rồi nhấn E.";
+  if (near) return destinationName[near.id] || "Tea table";
+  return "Follow a path to enter, or pick a destination.";
 }
 
 function frame(time) {
