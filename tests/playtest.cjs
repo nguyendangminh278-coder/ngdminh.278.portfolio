@@ -116,6 +116,9 @@ async function run() {
       }
     };
     await inspectFloor(13);
+    await page.locator(".pmo-wing").click();
+    await inspectFloor(4);
+    await page.locator(".pmo-wing").click();
     await walk("ArrowUp", () => interior.upper);
     await inspectFloor(3);
     await walk("ArrowDown", () => !interior.upper);
@@ -123,7 +126,7 @@ async function run() {
     assert(await page.evaluate(() => canWalk(player.x, player.y)));
     await page.keyboard.press("j");
     await page.getByRole("heading", { name: "Nhật ký khám phá" }).waitFor();
-    assert.equal(await page.locator("#discovery-count").textContent(), "18/37");
+    assert.equal(await page.locator("#discovery-count").textContent(), "22/41");
     await page.keyboard.press("Escape");
 
     const game = pathToFileURL(path.join(__dirname, "..", "Giao diện chính", "index.html")).href;
@@ -197,11 +200,11 @@ async function run() {
     await mobile.locator('[data-travel="certificates"]').tap();
     await mobile.waitForFunction(() => !journey && nearestLandmark()?.id === "certificates");
     await mobile.locator('[data-door="certificates"]').tap();
-    await mobile.locator(".gallery-stairs").tap();
+    await mobile.locator(".gallery-stairs:not(.pmo-wing)").tap();
     await mobile.getByRole("button", {name:"Top 10 MISTalent"}).tap();
     await mobile.locator(".artifact-image img").waitFor();
     await mobile.locator(".archive-close button").tap();
-    await mobile.locator(".gallery-stairs").tap();
+    await mobile.locator(".gallery-stairs:not(.pmo-wing)").tap();
     assert.equal(await mobile.locator(".gallery-cup").count(),13);
     await mobile.goto(game + "?playtest#future");
     await mobile.waitForFunction(() => interior?.sky?.scene==="future" && skyImages.seoul?.naturalWidth);

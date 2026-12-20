@@ -1,5 +1,6 @@
 // The sprite origin is the centre of the pedestal at floor level.
 const trophyStyles = {
+  pmo: ["#ffffdc","#fdac42","#9f3b32","#402249"],
   chip: ["#c8ffff","#36d7e2","#116587","#142345"],
   crystal: ["#f7deff","#c48aff","#7436bc","#421956"],
   excel: ["#e2ffed","#49d795","#0b825e","#093b3c"],
@@ -11,13 +12,36 @@ const trophyStyles = {
   "z-hack": ["#d7fff3","#68deb3","#248685","#133847"]
 };
 function trophyStyle(id) {
+  if (["scrum","atlassian","pendo-pm","pendo-analytics"].includes(id)) return "pmo";
   if (["claude","google","ibm-ai","openai"].includes(id)) return "chip";
   if (["agile","pwc","deloitte","cbap"].includes(id)) return "crystal";
   return ["ielts","korean"].includes(id) ? "flag" : id;
 }
 function insignia(rect,style,id) {
   const [light,body,dark,ink]=trophyStyles[style];
-  if (style==="chip") {
+  if(style==="pmo"){
+    if(id==="scrum"){
+      for(let i=0;i<12;i++)rect("#105289",Math.cos(i*.524)*9-3,Math.sin(i*.524)*9-29,6,6);
+      rect("#75bc52",-7,-33,14,14);
+      for(const [x,y] of [[-5,-26],[-3,-24],[-1,-26],[1,-28],[3,-30]])rect(light,x,y,3,3);
+      return;
+    }
+    if(id==="atlassian"){
+      rect("#3278b1",-14,-29,28,10);rect("#3278b1",-8,-37,16,14);
+      rect("#fffef5",-12,-28,24,7);rect("#fffef5",-6,-35,12,10);return;
+    }
+    if(id==="pendo-analytics"){
+      for(let i=0;i<3;i++)rect(["#68ffee","#db55a2","#f5f0ff"][i],-10+i*7,-27-i*5,6,10+i*5);
+      return;
+    }
+    rect(ink,-10,-37,20,22);
+    rect(light,-8,-35,16,18);
+    rect(dark,-5,-39,10,6);
+    for(let n=0;n<3;n++){
+      rect("#278670",-6,-30+n*5,3,3);
+      rect(body,-1,-30+n*5,7,2);
+    }
+  } else if (style==="chip") {
     // A smiling processor with gold pins and a pair of antennae.
     for (let i=-7;i<=7;i+=4) {
       rect("#ffc458",i,-37,2,22);
