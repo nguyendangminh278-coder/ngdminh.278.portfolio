@@ -136,18 +136,18 @@ const EXHIBITS = {
     title:"Strategy HQ",seal:"teal",kind:"post",
     pages:[{title:"PM · PO · BA",text:"Hiring for project management, product ownership or business analysis? Connect with me on LinkedIn.",links:[
       ["Message on LinkedIn","https://www.linkedin.com/in/nguy%E1%BB%85n-%C4%91%C4%83ng-minh-428874286/"],
-      ["Email","mailto:nguyendang.minh.2785@gmail.com"]]}]
+      ["Email","mailto:nguyendang.minh.2785@gmail.com"],["Work Zalo","https://zalo.me/0819472550"]]}]
   },
   tarot: {
     title:"Mystic Sanctuary",seal:"moon",kind:"post",
     pages:[{title:"Tarot readings",text:"For a tarot reading, send me a message on my personal Facebook account.",links:[
-      ["Message on Facebook","https://web.facebook.com/dminh2785"]]}]
+      ["Message on Facebook","https://web.facebook.com/dminh2785"],["Instagram","https://www.instagram.com/rinteru_d/"]]}]
   },
   radio: {
     title:"Creative Studio",seal:"rose",kind:"post",
     pages:[{title:"Creative work",text:"For marketing, media or content projects, reach me on my work Zalo.",links:[
       ["Work Zalo","https://zalo.me/0819472550"],["LiMiE","https://web.facebook.com/LiMiE.onthidaihoc"],
-      ["Instagram","https://www.instagram.com/rinteru_d/"],["TikTok","https://www.tiktok.com/@limiedemo1"]]}]
+      ["YouTube · TSA","https://www.youtube.com/@tailieuonthiTSA"],["TikTok","https://www.tiktok.com/@limiedemo1"]]}]
   }
 };
 
@@ -160,3 +160,7 @@ for(const [i,repo] of ["reader-bandosao-tuvi","prompt_and_html_collection_by_LiM
   EXHIBITS.sites.pages[i].links.push(["GitHub",publicRepo+repo]);
 }
 EXHIBITS.analysis.pages[1].links=[...STAVIAN_REPORTS,["GitHub",publicRepo+"sim-report-stavian"]];
+
+const channels=EXHIBITS.media.pages.filter(p=>p.links[0]?.[1].includes("youtube.com"));
+channels[0].title="YouTube · TSA Exam Prep";
+channels[1].title="YouTube · HỌC IZ School";

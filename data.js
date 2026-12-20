@@ -118,7 +118,7 @@ DANH SÁCH DOANH NGHIỆP
     ],
     youtube: [
       {
-        url: "https://www.youtube.com/@qlTSAonHSAEDUCATION",
+        url: "https://www.youtube.com/@tailieuonthiTSA",
         ariaLabel: "YouTube channel 1",
         imagePath: "https://raw.githubusercontent.com/nguyendangminh278-coder/portfolio/dfb7ea688d2370c05535a15751bb1244e7a1134a/%E1%BA%A2nh%20main/Project/Social%20Media/5.png",
         fitContain: true

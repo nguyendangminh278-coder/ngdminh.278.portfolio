@@ -178,7 +178,8 @@ function renderReader() {
     for (const item of entry.evidence) putImage(details, item.url, item.fallback, item.label);
     sheet.append(details);
   }
-  addLinks(sheet, entry.links);
+  if(exhibit.kind==="post")contactBook(sheet,entry.links);
+  else addLinks(sheet, entry.links);
   archiveBody.replaceChildren(heading, sheet);
   pagePicker.value = String(reading.page);
   pageLabel.textContent = (reading.page + 1) + " / " + exhibit.pages.length;
@@ -298,3 +299,41 @@ document.addEventListener("keydown", (event) => {
   event.preventDefault();
   turnPage(offset);
 });
+
+function contactBook(sheet,links){
+  const icons={
+    "linkedin.com":["in","#1269ac"],"facebook.com":["f","#316aec"],
+    "zalo.me":["Z","#1887e7"],"youtube.com":["▶","#c43140"],
+    "instagram.com":["◎","#b34287"],"tiktok.com":["♪","#161525"],
+    "mail":["✉","#b75632"]
+  };
+  const list=node("div","","artifact-links contacts");
+  for(const [label,url] of links){
+    const [symbol,ink]=icons[Object.keys(icons).find(k=>url.includes(k))] || ["↗","#604381"];
+    const text=url.replace(/^mailto:/,"");
+    const address=decodeURIComponent(text).replace(/^https:\/\/(www\.|web\.)?/,"");
+    const row=node("div","","contact-address");
+    const link=linkTo("",url,"channel");
+    const icon=node("span",symbol);
+    icon.style.backgroundColor=ink;
+    icon.setAttribute("aria-hidden","true");
+    const name=node("strong",label);
+    name.append(node("small",address));
+    link.append(icon,name);
+    const copy=node("button","Copy","copy-channel");
+    copy.setAttribute("aria-label","Copy "+label);
+    copy.onclick=async()=>{
+      try {await navigator.clipboard.writeText(text);}
+      catch {
+        const field=node("textarea");
+        field.value=text;row.append(field);field.select();
+        if(!document.execCommand("copy")){copy.textContent="Select";return;}
+        field.remove();
+      }
+      copy.textContent="Copied!";
+      setTimeout(()=>copy.textContent="Copy",1700);
+    };
+    row.append(link,copy);list.append(row);
+  }
+  sheet.append(list);
+}
