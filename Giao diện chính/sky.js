@@ -68,10 +68,10 @@ function enterSky(future=false) {
   sky.next=ui.querySelector(".sky-next");
   sky.inspect=ui.querySelector(".sky-inspect");
   sky.prev.onclick=()=>walkToSky(sky.index-1);
-  sky.next.onclick=()=>walkToSky(sky.index===lastSky ? 0 : sky.index+1);
+  sky.next.onclick=()=>walkToSky(sky.index+1);
   sky.inspect.onclick=inspectSky;
   sky.cover=ui.querySelector(".sky-cover");
-  sky.cover.onclick=()=>readChapter(sky.index);
+  sky.cover.onclick=inspectSky;
   sky.buttons=skyStops.map(({name,role},i)=>{
     const title=chapters[i][0]+" · "+name+" · "+role;
     const dot=node("button");
@@ -91,6 +91,12 @@ function enterSky(future=false) {
   sky.resize.observe(sky.route);
   sky.resize.observe(document.querySelector(".map-top"));
   sky.resize.observe(ui.querySelector(".sky-caption"));
+  sky.returns=[-1,lastSky+1].map(n=>{
+    const flag=node("button",n<0?"← Main hall":"Return tower →","sky-flag return-flag");
+    flag.onclick=()=>walkToSky(n);
+    ui.querySelector(".sky-labels").append(flag);
+    return flag;
+  });
   sizeSky(sky);
   skyCaption(start);
   if(future) inspectSky();
@@ -108,8 +114,8 @@ function sizeSky(sky) {
 function walkToSky(index) {
   const sky=interior.sky;
   sky.inspectOnArrival=false;
-  sky.target=Math.max(0,Math.min(lastSky,index));
-  if(reducedMotion.matches) sky.pos=sky.target;
+  sky.target=Math.max(-1,Math.min(lastSky+1,index));
+  if(reducedMotion.matches && index>=0 && index<=lastSky) sky.pos=sky.target;
   map.focus({preventScroll:true});
 }
 function skyCaption(index) {
@@ -122,9 +128,10 @@ function skyCaption(index) {
   ui.querySelector(".sky-date").textContent="Chapter 0"+(index+1)+"   ·   "+stop.role+(date?"   /   "+(index===1?"2023 – 2024":date):"");
   ui.querySelector("h2").textContent=chapters[index][0];
   ui.querySelector("p").textContent=chapters[index][1];
-  sky.inspect.textContent=stop.id==="future"?"Enter Future":stop.id==="pause"?"Take a break":"Read book";
-  sky.next.textContent=index===lastSky?"Restart ↶":"Onward →";
-  sky.prev.disabled=index===0;
+  sky.inspect.textContent=stop.id==="future"?"E · Future":stop.id==="pause"?"E · Take a break":"E · Read book";
+  sky.next.textContent=index===lastSky?"Tower →":"Onward →";
+  sky.prev.textContent=index===0?"← Hall":"←";
+  sky.prev.setAttribute("aria-label",index===0?"Return to main hall":"Previous stop");
   sky.buttons.forEach(({dot,flag},i)=>{
     dot.setAttribute("aria-current",i===index?"step":"false");
     flag.classList.toggle("here",i===index);
@@ -139,13 +146,15 @@ function moveSky(direction,dt) {
   if(direction){
     sky.inspectOnArrival=false;
     sky.target=direction>0 ? Math.floor(old)+1 : Math.ceil(old)-1;
-    sky.target=Math.max(0,Math.min(lastSky,sky.target));
+    sky.target=Math.max(-1,Math.min(lastSky+1,sky.target));
   }
   const step=Math.min(Math.abs(sky.target-old),dt*(direction?1.04:1.42));
   sky.pos=step===Math.abs(sky.target-old)?sky.target:old+Math.sign(sky.target-old)*step;
   sky.walk=old!==sky.pos;
   if(sky.walk) sky.direction=Math.sign(sky.pos-old);
-  if(sky.index!==Math.round(sky.pos)) skyCaption(Math.round(sky.pos));
+  if(sky.pos<=-1 || sky.pos>=lastSky+1){leaveRoom();return;}
+  const index=Math.max(0,Math.min(lastSky,Math.round(sky.pos)));
+  if(sky.index!==index)skyCaption(index);
   if(sky.pos===sky.target) {
     if(old!==sky.pos) chime("select");
     if(sky.inspectOnArrival) inspectSky();
@@ -154,6 +163,7 @@ function moveSky(direction,dt) {
 function inspectSky() {
   const sky=interior.sky;
   if(sky.scene) return closeVista();
+  if(sky.pos<0 || sky.pos>lastSky)return;
   if(sky.pos!==sky.index) {
     walkToSky(sky.index);
     sky.inspectOnArrival=true;
@@ -171,7 +181,7 @@ function inspectSky() {
   if(future) history.replaceState(history.state,"","#future");
   sky.ui.querySelector(".sky-date").textContent=future?"FUTURE HORIZON   ·   SEOUL":"HỌC IZ   /   AFTER THE FIRST CLIMB";
   sky.ui.querySelector("h2").textContent=future?"See You in Seoul":"A pause above the clouds";
-  sky.ui.querySelector("p").textContent=future?chapters[lastSky].slice(2,4).join(" "):stop.note;
+  sky.ui.querySelector("p").textContent=future?chapters[lastSky].slice(2,4).join(" "):chapters[3].slice(2,4).join(" ");
   sky.inspect.textContent=future?"Back to gate":"Continue";
   playThreshold();
   chime("found");
@@ -190,6 +200,8 @@ function closeVista() {
 
 // Path height is shared by the planks and the actor's feet.
 function skyGround(position) {
+  if(position<0)return position*1.15;
+  if(position>lastSky)return skyStops[lastSky].height-(position-lastSky)*1.35;
   const i=Math.floor(position);
   const t=Math.max(0,Math.min(1,(position-i-.23)/.54));
   const a=skyStops[i].height,b=skyStops[Math.min(i+1,lastSky)].height;
@@ -270,14 +282,26 @@ function paintSky(time) {
   const distance=Math.min(Math.max(245,w*.32),size*1.64);
   const climb=Math.min(span*.12,size*.31);
   const focus=Math.max(0,Math.min(lastSky,pos));
-  const bias=Math.min(.23*w, distance*.73);
+  const bias=Math.min(.06*w, distance*.22);
   const cx=w/2+bias*(Math.max(0,1-focus)-Math.max(0,focus-lastSky+1))*-1;
   const average=skyGround(pos);
   const xAt=t=>cx+(t-pos)*distance;
   const yAt=t=>sky.top+span*.60-(skyGround(t)-1.62)*climb*.66+average*climb*.34-skyGround(t)*climb*.34;
-  for(let i=0;i<lastSky;i++){
+  for(let i=-1;i<=lastSky;i++){
     if(xAt(i)>w || xAt(i+1)<0) continue;
-    skyBridge(xAt(i+.22),xAt(i+.78),t=>yAt(i+.22+t*.56),size/245);
+    const a=i+(i<0 ? .17 : .22),b=i+(i===lastSky ? .83 : .78);
+    skyBridge(xAt(a),xAt(b),t=>yAt(a+t*(b-a)),size/245);
+  }
+  for(const [j,i] of [-1,lastSky+1].entries()){
+    const x=xAt(i),y=yAt(i),flag=sky.returns[j];
+    flag.hidden=x<-10 || x>w+10;
+    if(x<-size || x>w+size)continue;
+    // The valley tower shares the gold-roofed castle silhouette.
+    const [key,sx,sy,sw,sh,ground]=skySprites[j?"castle":"gate"];
+    const k=size*.84/sw;
+    canvas.drawImage(skyImage(key),sx,sy,sw,sh,x-sw*k/2,y-ground*k,sw*k,sh*k);
+    flag.style.setProperty("--island-x",x+"px");
+    flag.style.top=Math.max(sky.top+4,y-ground*k-38)+"px";
   }
   for(const [i,stop] of skyStops.entries()){
     const x=xAt(i),y=yAt(i);

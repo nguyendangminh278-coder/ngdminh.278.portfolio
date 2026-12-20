@@ -69,6 +69,17 @@ function chapterArt(i){
 }
 function readChapter(i,step=0){
   if(i<0 || i>lastSky) return;
+  const sky=interior.sky;
+  // Milestones open the full landscape, including when swiping through the book.
+  if(i===3 || i===lastSky){
+    if(dialog.open)dialog.close();
+    sky.pos=sky.target=i;
+    skyCaption(i);
+    return inspectSky();
+  }
+  if(sky.scene)closeVista();
+  sky.pos=sky.target=i;
+  skyCaption(i);
   const stop=skyStops[i];
   const [title,line,first,second,label,stat,...captions]=chapters[i];
   markDiscovery("found",stop.id);
@@ -125,20 +136,6 @@ function readChapter(i,step=0){
       shelf.append(logo);
     }
     if(page.links) addLinks(shelf,page.links);
-  }
-  if(i===lastSky || i===3){
-    const jump=node("button",i===3?"Take a break":"Enter Future","memory");
-    jump.onclick=()=>{
-      dialog.close();
-      const sky=interior.sky;
-      sky.scene=null;
-      delete document.body.dataset.vista;
-      history.replaceState(history.state,"","#work");
-      sky.pos=sky.target=i;
-      skyCaption(i);
-      inspectSky();
-    };
-    shelf.append(jump);
   }
   right.append(shelf);
   spread.append(left,right);

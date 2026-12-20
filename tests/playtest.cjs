@@ -195,11 +195,9 @@ async function run() {
     await page.locator("#page-next").click();
     await page.locator(".memory").click();
     await page.waitForFunction(() => document.querySelector('img[src$="work-63.png"]')?.naturalWidth);
-    await page.keyboard.press("Escape");
-    await route.nth(3).click();
+    await page.locator("#page-next").click();
     await arrived(3);
     const inspect = page.locator(".sky-inspect");
-    await inspect.click();
     await page.waitForFunction(() => interior.sky.scene==="pause" && skyImages.rest?.naturalWidth);
     await inspect.click();
     await arrived(4);
@@ -253,8 +251,7 @@ async function run() {
     await mobile.waitForFunction(() => interior.sky.pos===7);
     await mobile.locator(".sky-inspect").tap();
     await mobile.locator("#page-next").tap();
-    assert.equal(await mobile.locator("#entry-title").textContent(),"See You in Seoul");
-    await mobile.locator(".memory").tap();
+
     await mobile.waitForFunction(() => interior.sky.scene==="future");
     await mobile.locator(".sky-inspect").tap();
     await mobile.locator(".sky-prev").tap();
