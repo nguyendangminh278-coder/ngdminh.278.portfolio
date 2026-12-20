@@ -14,15 +14,15 @@ const keyboard = new Map();
 const touches = new Map();
 const routeAliases = { "layout-1": "", "layout-2": "about", "layout-3": "projects", "layout-4": "work", "layout-5": "skills", "layout-6": "certificates", "layout-7": "contact" };
 const worldWidth = 1536, worldHeight = 1024;
-const terrain = loadImage("rooms/valley.png");
+const terrain = loadImage("rooms/knowledge.png");
 let terrainReady = false;
 const avatar = loadImage("rpg_map_layers/village/assets/player.png");
 const paths = {
   about: [[412,342],[400,310],[356,272]],
   projects: [[751,287],[793,231],[805,196]],
   work: [[1141,361],[1214,299],[1283,262]],
-  skills: [[416,675],[381,782],[334,805],[250,797]],
-  certificates: [[1045,696],[1080,767],[1145,798],[1231,754]],
+  skills: [[491,710],[422,749],[369,765]],
+  certificates: [[1045,696],[1080,767],[1145,798],[1217,759]],
   contact: [[745,757],[745,564]],
   tea: [[786,231],[640,233]]
 };
@@ -67,7 +67,9 @@ function createMarker(id) {
   const button = document.createElement("button");
   button.className = "marker";
   button.type = "button";
-  button.textContent = destinationName[id];
+  const plaque = document.createElement('span');
+  plaque.textContent = destinationName[id];
+  button.append(plaque);
   button.hidden = true;
   button.setAttribute("aria-label", "Enter " + destinationName[id]);
   button.dataset.door = id;
@@ -342,12 +344,19 @@ function draw(time) {
   canvas.restore();
 }
 
+const signPosition = {
+  about:[295,181],projects:[806,106],work:[1288,111],
+  contact:[745,424],certificates:[1310,634],skills:[158,580]
+};
 function placeMarkers(near) {
+  const navFloor = document.querySelector('.map-top').offsetHeight + 23;
   const scaleX = screen.clientWidth / camera.width;
   const scaleY = screen.clientHeight / camera.height;
   for (const point of mapPoints) {
-    const x = Math.round((point.x - camera.x) * scaleX) - (point === teaSeat ? 39 : 0);
-    const y = Math.round((point.y - camera.y) * scaleY) + (point === teaSeat ? -15 : -5);
+    const [sx,sy]=signPosition[point.id] || [point.x-40,point.y-20];
+    const x = Math.round((sx - camera.x) * scaleX);
+    const raw = Math.round((sy - camera.y) * scaleY);
+    const y = raw > 0 ? Math.max(navFloor,raw) : raw;
     const visible = x >= 18 && x <= screen.clientWidth - 18 && y >= 18 && y <= screen.clientHeight - 18;
     point.marker.hidden = !visible;
     if (visible) {

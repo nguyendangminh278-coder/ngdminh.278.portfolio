@@ -23,14 +23,24 @@ body.exploration .artifact-heading h2{font-size:clamp(18px,2.45vw,29px);line-hei
  .game-archive:not([data-mode=chronicle]) .artifact-link{font-size:10px}
 }
 
-.map-game .marker[data-door]:not(.tea-marker),.map-game .marker[data-door]:not(.tea-marker):is(:hover,.near,.pinned){
- font:400 clamp(10px,1.08vw,17px)/1.2 var(--game);width:max-content;min-width:48px;white-space:nowrap;padding:5px;
- color:#fff2c5;-webkit-text-stroke:4px #28172e;paint-order:stroke fill;
- text-shadow:0 3px #552736,0 5px 5px #1a1227;
-}
-.map-game .marker[data-door]:not(.tea-marker):is(:hover,.near,.pinned){color:#ffcf54;filter:drop-shadow(0 0 4px #ffb52c)}
-.map-game .marker[data-door]::after{content:"";position:absolute;bottom:-1px;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#ffcf63;box-shadow:0 0 0 2px #442442,inset 2px 2px #fff7b8}
 
+.map-game .marker[data-door]:not(.tea-marker),.map-game .marker[data-door]:not(.tea-marker):is(:hover,.near,.pinned){
+ width:max-content;min-width:54px;padding:0;font:400 clamp(10px,1vw,16px)/1.2 var(--game);
+ filter:drop-shadow(0 3px 0 #28172e) drop-shadow(0 4px 4px #200d1a9c);
+}
+.marker[data-door] span,.district-door{
+ --oak:#612f22;
+ position:relative;display:block;white-space:nowrap;clip-path:var(--cut);
+ background:linear-gradient(#fff0a8 0 2px,#da873a 2px 4px,transparent 4px calc(100% - 4px),#d78a35 calc(100% - 4px) calc(100% - 2px),#9f4c29 calc(100% - 2px)),
+ repeating-linear-gradient(#ffffff09 0 2px,#24122519 2px 4px),var(--oak);
+ color:#ffefc3;text-shadow:0 2px #2c1222;box-shadow:inset 0 0 0 3px #ffc059,inset 0 0 0 5px #36182a;
+ padding:.64em 1.4em .73em;
+}
+.marker[data-door] span:before,.marker[data-door] span:after{content:"";background:#ffe586;box-shadow:1px 1px #a44c24;position:absolute;left:8px;top:43%;width:5px;height:5px;transform:rotate(45deg)}
+.marker[data-door] span:after{left:auto;right:8px}
+.marker[data-door]:is(:hover,:focus-visible,.near,.pinned) span,.district-door:hover{--oak:#933f26;color:#ffe283}
+.map-game .marker[data-door]:after{content:"";position:absolute;bottom:0;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#ffca62;box-shadow:0 0 0 2px #4d2327,inset 2px 2px #fff7b8}
+@media(max-width:700px){.marker[data-door] span{padding:8px 16px}}
 #boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:radial-gradient(ellipse at 50% 55%,#50375b,#241834 54%,#121124);color:#fff5cc;font:400 clamp(11px,1.5vw,16px)/1.5 var(--game);text-align:center}
 body:has(#boot:not(.ready)) :is(.map-game,.map-top){visibility:hidden}
 #boot .camp{font-size:clamp(16px,3.1vw,40px);text-shadow:0 4px #9b4344,0 7px #230e2c}
