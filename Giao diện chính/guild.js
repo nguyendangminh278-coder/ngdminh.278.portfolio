@@ -68,7 +68,7 @@ function drawPanel(){
 }
 
 function enterShrine(){
-  const panel=guildFrame("Skill Shrine","shrine");
+  const panel=guildFrame("Tree of Knowledge","shrine");
   const tabs=node("div","","guild-tabs");
   const pane=node("section","","skill-pane");
   pane.setAttribute("aria-live","polite");
@@ -80,8 +80,7 @@ function enterShrine(){
     [...tabs.children].forEach((btn,j)=>btn.setAttribute("aria-pressed",String(i===j)));
     seen.add(i);
     if(skills.every((skill,j)=>skill.id!==id || seen.has(j)))markDiscovery("found",id);
-    const hero=node("div","","skill-hero");
-    hero.append(chapterArt([7,1,2,4][i]),relicIcon([5,1,2,4][i]));
+
     const info=node("div","","skill-info");
     const list=node("ul");
     page.list.forEach(name=>list.append(node("li",name)));
@@ -91,16 +90,22 @@ function enterShrine(){
       page.tools.forEach(name=>tools.append(node("span",name)));
       info.append(node("h4","Toolkit"),tools);
     }
-    pane.replaceChildren(hero,info);
+    pane.replaceChildren(info);
     pane.scrollTop=0;
   }
   skills.forEach(({page},i)=>{
     const tab=node("button");
     tab.append(relicIcon([5,1,2,4][i]),node("span",["Analysis","Creative","Leadership","Soft skills"][i]));
+    tab.style.left=boughs[i][0]/3+"%";
+    tab.style.top=boughs[i][1]/2.7+"%";
     tab.setAttribute("aria-label",page.title);
     tab.onclick=()=>{equip(i);chime("select");};
     tabs.append(tab);
   });
-  panel.append(tabs,pane);
+  const tree=node("div","","grove");
+  tree.append(knowledgeTree(),tabs);
+  const back=node("button","← Main hall","hall-button");
+  back.onclick=()=>leaveRoom();
+  panel.append(tree,pane,back);
   equip(0);
 }
